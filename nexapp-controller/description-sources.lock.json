@@ -1,20 +1,21 @@
 {
   "/devices": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
-    "frontend/src/components/ApplyTemplateDrawer.jsx": "155afc663ad92c59",
+    "frontend/src/components/ApplyTemplateDrawer.jsx": "50f736937b0b6112",
     "frontend/src/components/ChangeGroupDrawer.jsx": "764a06d91a53b05c",
     "frontend/src/components/DeviceImportDrawer.jsx": "2f44e86fd95e8f52",
     "frontend/src/components/DeviceRecoverModal.jsx": "ca155ec9f65d24a9",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
     "frontend/src/components/HealthDot.jsx": "2b27674448360da6",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
     "frontend/src/components/StatusBadge.jsx": "ff3fbf0631fce66c",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/DeviceList.jsx": "22c5691e42758270",
+    "frontend/src/pages/DeviceList.jsx": "28e705972d03cbbf",
     "frontend/src/utils/datetime.js": "c6d013767e6e3d91"
   },
   "/radius/nas": {
@@ -35,11 +36,11 @@
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/RecoverModal.jsx": "a2f71971aa1286c9",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
-    "frontend/src/components/crud/ColumnPicker.jsx": "8d63d3aca6fc44df",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useCurrentUser.js": "07ae92f70002218d",
@@ -47,52 +48,52 @@
     "frontend/src/pages/GroupList.jsx": "9dc2aa6bb149b576"
   },
   "/policy-engine/qos": {
-    "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/pages/PolicyEngine.jsx": "9d586eaf506d5145",
-    "frontend/src/pages/policy/tabs.js": "4bd4a4f0300e71fa"
+    "frontend/src/pages/policy/tabs.js": "f025090615a8acdf"
   },
   "/policy-engine/rip": {
-    "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/pages/PolicyEngine.jsx": "9d586eaf506d5145",
-    "frontend/src/pages/policy/tabs.js": "4bd4a4f0300e71fa"
+    "frontend/src/pages/policy/tabs.js": "f025090615a8acdf"
   },
   "/policy-engine/bgp": {
-    "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/pages/PolicyEngine.jsx": "9d586eaf506d5145",
-    "frontend/src/pages/policy/tabs.js": "4bd4a4f0300e71fa"
+    "frontend/src/pages/policy/tabs.js": "f025090615a8acdf"
   },
   "/policy-engine/ospf": {
-    "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/pages/PolicyEngine.jsx": "9d586eaf506d5145",
-    "frontend/src/pages/policy/tabs.js": "4bd4a4f0300e71fa"
+    "frontend/src/pages/policy/tabs.js": "f025090615a8acdf"
   },
   "/policy-engine/pim": {
-    "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/pages/PolicyEngine.jsx": "9d586eaf506d5145",
-    "frontend/src/pages/policy/tabs.js": "4bd4a4f0300e71fa"
+    "frontend/src/pages/policy/tabs.js": "f025090615a8acdf"
   },
   "/policy-engine/vrf": {
-    "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/pages/PolicyEngine.jsx": "9d586eaf506d5145",
-    "frontend/src/pages/policy/tabs.js": "4bd4a4f0300e71fa"
+    "frontend/src/pages/policy/tabs.js": "f025090615a8acdf"
   },
   "/policy-engine/sla": {
-    "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/pages/PolicyEngine.jsx": "9d586eaf506d5145",
-    "frontend/src/pages/policy/tabs.js": "4bd4a4f0300e71fa"
+    "frontend/src/pages/policy/tabs.js": "f025090615a8acdf"
   },
   "/policy-engine/steering": {
-    "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/pages/PolicyEngine.jsx": "9d586eaf506d5145",
-    "frontend/src/pages/policy/tabs.js": "4bd4a4f0300e71fa"
+    "frontend/src/pages/policy/tabs.js": "f025090615a8acdf"
   },
   "/security/threatshield-ip": {
     "frontend/src/components/crud/ResourceTable.jsx": "789c490191501d5b",
@@ -187,57 +188,58 @@
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
     "frontend/src/components/Field.jsx": "4ec9e7c56ae4fcf3",
     "frontend/src/components/HealthDot.jsx": "2b27674448360da6",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/InfoTip.jsx": "b3dfc4eb5c07d585",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useCurrentUser.js": "07ae92f70002218d",
-    "frontend/src/pages/Sdlan.jsx": "d1fca0e72d31edbe"
+    "frontend/src/pages/Sdlan.jsx": "264e433bcf9f7f8a"
   },
   "/vpn": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useSelection.js": "746ecd8b82ef85ae",
-    "frontend/src/pages/VpnList.jsx": "5a198c4852383b3b"
+    "frontend/src/pages/VpnList.jsx": "da05bea3057c5ed6"
   },
   "/templates": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
-    "frontend/src/components/BackupTemplateTable.jsx": "c0078d52861582f1",
+    "frontend/src/components/BackupTemplateTable.jsx": "bee2bd10cb181c94",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
     "frontend/src/components/Tabs.jsx": "665505d64888a341",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useSelection.js": "746ecd8b82ef85ae",
-    "frontend/src/pages/TemplateList.jsx": "f06e2972ab15fe1f",
+    "frontend/src/pages/TemplateList.jsx": "79a4f888569e4aca",
     "frontend/src/utils/backends.js": "410f30b01a8a381a"
   },
   "/ha/devices": {
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/ha/HaSetupDrawer.jsx": "b07e66563df110a4",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/HaDevices.jsx": "7b1a0237d9b29de0",
+    "frontend/src/pages/HaDevices.jsx": "b3b5e6ce1fdf1470",
     "frontend/src/utils/datetime.js": "c6d013767e6e3d91"
   },
   "/ha/controller": {
@@ -274,28 +276,30 @@
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/IpAddressList.jsx": "e004e16018bd6f30",
+    "frontend/src/pages/IpAddressList.jsx": "d473a68407a54fab",
     "frontend/src/utils/datetime.js": "c6d013767e6e3d91"
   },
   "/ipam/subnets": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
     "frontend/src/components/SubnetImportModal.jsx": "e1c9495c63d1522c",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/SubnetList.jsx": "9583fdcb8e068a81",
+    "frontend/src/pages/SubnetList.jsx": "f13aa15539021e8c",
     "frontend/src/utils/datetime.js": "c6d013767e6e3d91"
   },
   "/": {
@@ -304,26 +308,26 @@
     "frontend/src/components/GaugeCard.jsx": "078c5651928dfe44",
     "frontend/src/components/InteractiveChart.jsx": "a7313539620b9f93",
     "frontend/src/components/Panel.jsx": "94019000e9a6fd06",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
     "frontend/src/components/SiteMap.jsx": "277616f1b862906d",
     "frontend/src/components/TrafficBars.jsx": "3627e81755976e02",
-    "frontend/src/components/dash/OnlineUsers.jsx": "371a7b790b17e7f9",
-    "frontend/src/components/dash/UplinkTable.jsx": "a067b8c2bbad9e30",
+    "frontend/src/components/dash/OnlineUsers.jsx": "228744584a25e9ad",
+    "frontend/src/components/dash/UplinkTable.jsx": "2080bfd13fb9fca9",
     "frontend/src/components/dash/UsageTiles.jsx": "4a9a325c446256d2",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/hooks/useReveal.js": "d86914f07957b64f",
-    "frontend/src/pages/Dashboard.jsx": "e92b203164a9b873"
+    "frontend/src/pages/Dashboard.jsx": "39602559201bad0e"
   },
   "/users": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RecoverModal.jsx": "a2f71971aa1286c9",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
-    "frontend/src/components/crud/ColumnPicker.jsx": "8d63d3aca6fc44df",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useCurrentUser.js": "07ae92f70002218d",
@@ -335,10 +339,10 @@
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
-    "frontend/src/components/crud/ColumnPicker.jsx": "8d63d3aca6fc44df",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useSelection.js": "746ecd8b82ef85ae",
@@ -349,41 +353,41 @@
     "frontend/src/components/BoolPill.jsx": "e0bc4e75cf666a3a",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
-    "frontend/src/features/serials/AllowedSerialDrawer.jsx": "8a0c2a582c907afd",
+    "frontend/src/features/serials/AllowedSerialDrawer.jsx": "c06626ca9ed227ba",
     "frontend/src/features/serials/SerialCsvDrawer.jsx": "01668d58f05b18e1",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useSelection.js": "746ecd8b82ef85ae",
-    "frontend/src/pages/AllowedSerialList.jsx": "40ba4ad24ec32aa6"
+    "frontend/src/pages/AllowedSerialList.jsx": "eda3e2b1d7b9a09c"
   },
   "/device-groups": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
-    "frontend/src/components/crud/ColumnPicker.jsx": "8d63d3aca6fc44df",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/devicegroups/DeviceGroupDrawer.jsx": "45c279aa570a0323",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useSelection.js": "746ecd8b82ef85ae",
-    "frontend/src/pages/DeviceGroupList.jsx": "6d9cd2a05d540204",
+    "frontend/src/pages/DeviceGroupList.jsx": "699cc77d084129f4",
     "frontend/src/utils/format.js": "5b6467ca8589d460"
   },
   "/hierarchy": {
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/PanZoomCanvas.jsx": "e33a332beb45fc5a",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
-    "frontend/src/pages/Hierarchy.jsx": "a75996650d0de354"
+    "frontend/src/pages/Hierarchy.jsx": "07a03738a45e09dd"
   },
   "/license": {
     "frontend/src/components/Drawer.jsx": "6865cc948eb1692e",
@@ -423,13 +427,13 @@
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/nettopo/NodeDrawer.jsx": "09e1a54cb512df2d",
-    "frontend/src/features/nettopo/nettopoModel.js": "798558eb6b96edaf",
+    "frontend/src/features/nettopo/nettopoModel.js": "414a5d865a163699",
     "frontend/src/features/nettopo/useNetTopologies.js": "fd291ec6cdf5f9f9",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useSelection.js": "746ecd8b82ef85ae",
@@ -440,13 +444,13 @@
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/nettopo/LinkDrawer.jsx": "63c5ed6512945c79",
-    "frontend/src/features/nettopo/nettopoModel.js": "798558eb6b96edaf",
+    "frontend/src/features/nettopo/nettopoModel.js": "414a5d865a163699",
     "frontend/src/features/nettopo/useNetTopologies.js": "fd291ec6cdf5f9f9",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useSelection.js": "746ecd8b82ef85ae",
@@ -524,7 +528,7 @@
   "/tacacs/servers": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
@@ -532,7 +536,7 @@
     "frontend/src/features/tacacs/TacacsServerDrawer.jsx": "5eb4dc4b7cbaa1b6",
     "frontend/src/features/tacacs/tacacsModel.js": "616c6f9f09c01f42",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/TacacsServers.jsx": "348a0acbf59ce1fe"
+    "frontend/src/pages/TacacsServers.jsx": "d643e96e54aa99d4"
   },
   "/tacacs/client": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
@@ -562,13 +566,13 @@
   "/tacacs/group-secrets": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/tacacs/TacacsGroupSettingsDrawer.jsx": "4129a3ac577023c4",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/TacacsGroupSettings.jsx": "50c0a199c7299ce7"
+    "frontend/src/pages/TacacsGroupSettings.jsx": "601838be5df48206"
   },
   "/tacacs/sessions": {
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
@@ -602,38 +606,38 @@
   "/monitoring/wifi-sessions": {
     "frontend/src/components/BoolPill.jsx": "e0bc4e75cf666a3a",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
-    "frontend/src/pages/MonitoringWifiSessions.jsx": "a14d76811f0c51c4",
+    "frontend/src/pages/MonitoringWifiSessions.jsx": "a7a4e53c8da1e1bf",
     "frontend/src/utils/datetime.js": "c6d013767e6e3d91"
   },
   "/monitoring/metrics": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/MonitoringMetrics.jsx": "9a600260ebd04b2e",
+    "frontend/src/pages/MonitoringMetrics.jsx": "cdb46bad2b3ef46b",
     "frontend/src/utils/datetime.js": "c6d013767e6e3d91"
   },
   "/monitoring/checks": {
     "frontend/src/auth/MeContext.js": "e807c9285a246c33",
     "frontend/src/components/BulkBar.jsx": "c184216a393254f0",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
     "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
-    "frontend/src/components/Select.jsx": "03f5fa6ca2bb54f1",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/MonitoringChecks.jsx": "1f5a42d85b4fbe66",
+    "frontend/src/pages/MonitoringChecks.jsx": "92b29ae2d549033e",
     "frontend/src/utils/datetime.js": "c6d013767e6e3d91"
   },
   "/firmware": {
@@ -665,9 +669,9 @@
   },
   "/settings/notifications": {
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/NotificationPreferences.jsx": "ce32a0d1de31505b"
+    "frontend/src/pages/NotificationPreferences.jsx": "141295b41e37113a"
   },
   "/reports": {
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
@@ -699,26 +703,28 @@
   },
   "/devices/:id": {
     "frontend/src/components/BoolPill.jsx": "e0bc4e75cf666a3a",
-    "frontend/src/components/DatePicker.jsx": "8b3da3f229c1d54d",
+    "frontend/src/components/DatePicker.jsx": "dee65634e71acc12",
     "frontend/src/components/DeviceAlertsPanel.jsx": "231d0753effc5156",
     "frontend/src/components/DeviceChecksPanel.jsx": "bb3c6d7dd148ed5f",
     "frontend/src/components/DeviceCommandsPanel.jsx": "fc0d27423d65b4b6",
     "frontend/src/components/DeviceConfigPanel.jsx": "e592d317453cf2c9",
     "frontend/src/components/DeviceConsoleModal.jsx": "87925331874b1e12",
     "frontend/src/components/DeviceCredentialsPanel.jsx": "e407942e6536344a",
-    "frontend/src/components/DeviceDiagnosticsPanel.jsx": "f5a3cb32fa47d02c",
+    "frontend/src/components/DeviceDiagnosticsPanel.jsx": "2da63571d2d401ee",
     "frontend/src/components/DeviceEditDrawer.jsx": "a82ae07e8b71d3aa",
     "frontend/src/components/DeviceEventsPanel.jsx": "1b70db3998ef45c5",
     "frontend/src/components/DeviceFirmwarePanel.jsx": "a081ce638f27f2b1",
     "frontend/src/components/DeviceMapPanel.jsx": "3fcc09065acbba9a",
-    "frontend/src/components/DeviceStatusPanel.jsx": "e27df098795cbcd7",
+    "frontend/src/components/DeviceStatusPanel.jsx": "3eb1d2510add7970",
     "frontend/src/components/DeviceTrafficPanel.jsx": "4d57507d8157b28a",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
     "frontend/src/components/HealthDot.jsx": "2b27674448360da6",
     "frontend/src/components/HealthGauge.jsx": "04b3283e8ff8aac4",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/InteractiveChart.jsx": "a7313539620b9f93",
     "frontend/src/components/Panel.jsx": "94019000e9a6fd06",
+    "frontend/src/components/Select.jsx": "2df43021d111a006",
+    "frontend/src/components/SignalBars.jsx": "a3ff74d1deb63201",
     "frontend/src/components/SiteMap.jsx": "277616f1b862906d",
     "frontend/src/components/StatusBadge.jsx": "ff3fbf0631fce66c",
     "frontend/src/components/cpe/CpeShell.jsx": "4bfeb4cf59e73b84",
@@ -726,7 +732,7 @@
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
     "frontend/src/hooks/useCurrentUser.js": "07ae92f70002218d",
-    "frontend/src/pages/DeviceDetail.jsx": "74c7e49c52f2bed3",
+    "frontend/src/pages/DeviceDetail.jsx": "61feaa90ece7162d",
     "frontend/src/utils/backends.js": "410f30b01a8a381a",
     "frontend/src/utils/format.js": "5b6467ca8589d460"
   },
@@ -743,22 +749,24 @@
   },
   "/device-groups/tree": {
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/PanZoomCanvas.jsx": "e33a332beb45fc5a",
     "frontend/src/components/useConfirm.jsx": "87c3a6a711de2391",
     "frontend/src/features/devicegroups/DeviceGroupDrawer.jsx": "45c279aa570a0323",
     "frontend/src/features/scope/useScopeOrg.js": "a50387cfc59e7a83",
     "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
-    "frontend/src/pages/DeviceGroupTree.jsx": "b150065678a26493",
-    "frontend/src/pages/Hierarchy.jsx": "a75996650d0de354"
+    "frontend/src/pages/DeviceGroupTree.jsx": "67a8064740eb0fa1",
+    "frontend/src/pages/Hierarchy.jsx": "07a03738a45e09dd"
   },
   "/network-topology/topologies/:id/graph": {
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
-    "frontend/src/features/nettopo/PropertyList.jsx": "30228f26c69b4c0b",
-    "frontend/src/features/nettopo/TopologyGraph.jsx": "060c4f5f43f11f1b",
+    "frontend/src/components/DatePicker.jsx": "dee65634e71acc12",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
+    "frontend/src/components/RowMenu.jsx": "0ff46f5a2da5539c",
+    "frontend/src/features/nettopo/PropertyList.jsx": "42bd47ebefb7c4bc",
+    "frontend/src/features/nettopo/TopologyGraph.jsx": "3291d47352b05c7c",
     "frontend/src/features/nettopo/labels.js": "4b9232e33b2f83c1",
-    "frontend/src/features/nettopo/nettopoModel.js": "798558eb6b96edaf",
-    "frontend/src/pages/NetTopologyGraph.jsx": "76e14f65b6206ba6",
+    "frontend/src/features/nettopo/nettopoModel.js": "414a5d865a163699",
+    "frontend/src/pages/NetTopologyGraph.jsx": "1946750cc83ad3d7",
     "frontend/src/utils/format.js": "5b6467ca8589d460"
   },
   "/monitoring/metrics/recover": {
@@ -769,11 +777,11 @@
     "frontend/src/utils/datetime.js": "c6d013767e6e3d91"
   },
   "/reports/:slug": {
-    "frontend/src/components/DatePicker.jsx": "8b3da3f229c1d54d",
+    "frontend/src/components/DatePicker.jsx": "dee65634e71acc12",
     "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
-    "frontend/src/components/Icon.jsx": "1892c18e9d704c96",
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/components/Pagination.jsx": "a829142e90847db2",
-    "frontend/src/components/crud/ColumnPicker.jsx": "8d63d3aca6fc44df",
+    "frontend/src/components/crud/ColumnPicker.jsx": "4ff5765e8218c907",
     "frontend/src/pages/ReportView.jsx": "689d2d8a3abed9ba",
     "frontend/src/utils/reports.js": "06f7ebe38efc9306"
   },
@@ -800,6 +808,9 @@
   },
   "cpe:CpeNetRoutesPage.jsx": {
     "frontend/src/components/cpe/CpeNetRoutesPage.jsx": "2cd1b4a072f59a42"
+  },
+  "cpe:CpeNetPbrPage.jsx": {
+    "frontend/src/components/cpe/CpeNetPbrPage.jsx": "4dad5c69e9be1443"
   },
   "cpe:CpeNetMwanPage.jsx": {
     "frontend/src/components/cpe/CpeNetMwanPage.jsx": "510b75565358bb5d"
@@ -834,8 +845,17 @@
   "cpe:CpeVpnOobmPage.jsx": {
     "frontend/src/components/cpe/CpeVpnOobmPage.jsx": "9f5b4e662e42038d"
   },
+  "cpe:CpeVpnGoaheadPage.jsx#CpeVpnL2tpPage": {
+    "frontend/src/components/cpe/CpeVpnGoaheadPage.jsx": "61a00c546459d7a6"
+  },
   "cpe:CpeVpnGoaheadPage.jsx#CpeVpnVxlanPage": {
     "frontend/src/components/cpe/CpeVpnGoaheadPage.jsx": "61a00c546459d7a6"
+  },
+  "cpe:CpeNetHotspotPage.jsx": {
+    "frontend/src/components/cpe/CpeNetHotspotPage.jsx": "541ae3f9d3cf2878"
+  },
+  "cpe:CpeQosSectionPage.jsx": {
+    "frontend/src/components/cpe/CpeQosSectionPage.jsx": "90d35f07e6b6f7bd"
   },
   "admin:/users": {
     "frontend/src/pages/UserList.jsx": "a232134f2cddf99d",
@@ -1467,5 +1487,16 @@
     "nexapp_firmware/api/pagination.py": "641f24f7d522fb02",
     "nexapp_firmware/constants.py": "336f446444a7b6aa",
     "nexapp_firmware/models.py": "9ce03fac983b7911"
+  },
+  "/path-labels": {
+    "frontend/src/components/BoolPill.jsx": "e0bc4e75cf666a3a",
+    "frontend/src/components/crud/ResourceTable.jsx": "dfc65a850d9895b4",
+    "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
+    "frontend/src/pages/PathLabels.jsx": "4c5703f8d109731a"
+  },
+  "/settings/compliance": {
+    "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
+    "frontend/src/data/rbiControls.js": "585416ba8717ddbe",
+    "frontend/src/pages/Compliance.jsx": "78a926dafa17c032"
   }
 }

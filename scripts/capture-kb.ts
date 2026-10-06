@@ -156,7 +156,14 @@ const MASK_TEXT = (cpe: boolean) => {
   // IDs OOBM uses (a device can be asked to join one by it).
   const mac = /\b[0-9a-fA-F]{2}(?:[:-][0-9a-fA-F]{2}){5}\b/g;
   const netid = /\b[0-9a-f]{16}\b/g;
-  const fix = (s: string) => s.replace(email, 'user@example.com').replace(phone, '+91 00000 00000')
+  // A customer's name is not ours to publish: the organization and its routers
+  // are renamed consistently (case kept, so slugs stay slugs).
+  const customer = /trent[-_ ]?ltd([-_ ]?headoffice)?/gi;
+  const rename = (m: string, head?: string) => {
+    const t = head ? 'BRANCH-ROUTER-02' : 'CUSTOMER-ORG';
+    return m === m.toLowerCase() ? t.toLowerCase() : t;
+  };
+  const fix = (s: string) => s.replace(customer, rename).replace(email, 'user@example.com').replace(phone, '+91 00000 00000')
     .replace(mac, 'xx:xx:xx:xx:xx:xx').replace(netid, (m) => (cpe ? 'xxxxxxxxxxxxxxxx' : m))
     // Off the router's own screens, a public IPv4 is a person's address (who
     // signed in, from where): replaced. Private and loopback ranges are kept —
@@ -390,6 +397,28 @@ async function main() {
       },
     },
     // Each click below was checked in source to open a form or switch a view only.
+    // Read-only: opening a tab or following a "view" menu item changes nothing.
+    'settings/email-alerts': {
+      'history.png': async () => {
+        await page.goto(app('/settings/email-alerts')); await settle(2000);
+        await page.getByRole('tab', { name: /alert history/i }).or(page.getByText('Alert History', { exact: true })).first().click();
+        await settle(2500);
+      },
+    },
+    'topology/graph': {
+      'graph.png': async () => {
+        await page.goto(app('/network-topology/topologies')); await settle(2000);
+        await page.locator('[aria-label^="Actions for"]').first().click(); await sleep(400);
+        await page.getByRole('menuitem', { name: /view topology graph/i }).first().click(); await settle(3000);
+      },
+    },
+    'network/templates': {
+      'backups.png': async () => {
+        await page.goto(app('/templates')); await settle(2000);
+        await page.getByRole('tab', { name: /backup templates/i }).or(page.getByText('Backup templates', { exact: true })).first().click();
+        await settle(2000);
+      },
+    },
     'network/sdlan': {
       'form-new.png': async () => {
         await page.goto(app('/sdlan')); await settle(2000);

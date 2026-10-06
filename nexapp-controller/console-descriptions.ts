@@ -55,15 +55,15 @@ export const CURATED: Record<string, CuratedDescription> = {
   '/devices': {
     text:
       'The device inventory, and the page most operational work starts from. Each row is one router: whether it is reachable, whether its pushed configuration applied cleanly, which organization owns it, and what firmware it runs. The status tiles across the top (All / Online / Problem / Offline / Unknown) filter the table, and search covers name, MAC, model and IP.\n\n' +
-      'Twelve columns exist; eleven are shown by default. `Group` is the one that is off, which is why the picker reads \u201cColumns 11\u201d against a twelve-row list. `Status` and `Device` cannot be switched off at all.\n\n' +
-      'The toolbar is in two halves, and the difference matters. **Apply template**, **Back up config**, **Change group** and **Delete** are BULK: they stay disabled until rows are ticked, then act on the whole selection, so the page serves one device and forty the same way. **Import devices**, **Export CSV** and **Recover deleted** sit in a separate \u201cmore actions\u201d menu and need no selection \u2014 they are always available. **SDLAN Access** is the exception in the other direction: it works on exactly one device and is disabled at zero and at more than one.',
+      'Thirteen columns exist; twelve are shown by default. `Group` is the one that is off, which is why the picker reads \u201cColumns 12\u201d against a thirteen-row list. `Status` and `Device` cannot be switched off at all. **Admission** shows a **Pending** badge for a device held at the serial-number admission gate, and a dash for every other device.\n\n' +
+      'The toolbar is in two halves, and the difference matters. **Apply template**, **Backup template**, **Change group**, **Admit selected devices** (all four in the gear menu) and **Delete** (the bin icon) are BULK: they stay disabled until rows are ticked, then act on the whole selection, so the page serves one device and forty the same way. **Import devices**, **Export CSV** and **Recover deleted** sit in a separate \u201cmore actions\u201d menu and need no selection \u2014 they are always available. **SDLAN Access** is the exception in the other direction: it works on exactly one device and is disabled at zero and at more than one.',
     from:
-      'reads pages/DeviceList.jsx (status tiles, COLUMNS/ESSENTIALS model, auto-refresh, selection gating, both overflow menus, sdlanHref) and the four components it opens; endpoints from api/client.js',
+      'reads pages/DeviceList.jsx (status tiles, COLUMNS/ESSENTIALS model, auto-refresh, selection gating, both overflow menus, AdmissionCell, sdlanHref), the shared components/crud/ColumnPicker.jsx, and the four components it opens; endpoints from api/client.js',
     alsoOnPage: {
       'SDLAN access':
         'Opens the SD-LAN access view for a device, at `/devices/<id>/sdlan`. It is a link, not a call, which is why it does not appear among the operations above. Available two ways: from a row\u2019s own menu, and from the toolbar button \u2014 but the toolbar one acts on exactly one device, so it stays disabled at zero selected and at more than one, and says which in its tooltip. The access cards on the destination page are single-device, which is the reason for the restriction.',
       'Open device':
-        'The row menu\u2019s first entry, to `/devices/<id>` \u2014 the device detail page and its fourteen tabs. Clicking the device name in the table goes to the same place.',
+        'The row menu\u2019s first entry, to `/devices/<id>` \u2014 the device detail page and its fifteen tabs. Clicking the device name in the table goes to the same place.',
     },
     notes: {
       'Browse and search devices':
@@ -81,7 +81,7 @@ export const CURATED: Record<string, CuratedDescription> = {
       'Back up config (in bulk)':
         'Queues a configuration snapshot per selected device via `POST /controller/device/bulk-backup/`. The task skips writing one when nothing has changed since the last backup, so a snapshot appears under Templates \u203a Backup Templates only if the config actually differs. Queued, not created \u2014 the toast is careful about that distinction and so is this page.',
       'Apply or push template (in bulk)':
-        'Attaches one or more templates to every selected device (`POST /controller/device/bulk-apply-template/`), which the controller then renders per device. Two rules are enforced up front rather than as a 400 afterwards: the selection must sit in a single organization, because templates are org-scoped and a mixed selection has no valid template list; and `add` unions with what each device already has while `replace` overwrites it. Replace is the destructive one, so it is not the default.',
+        'Attaches one or more templates to every selected device (`POST /controller/device/bulk-apply-template/`), which the controller then renders per device. Two rules are enforced up front rather than as a 400 afterwards: the selection must sit in a single organization, because templates are org-scoped and a mixed selection has no valid template list; and `add` unions with what each device already has while `replace` overwrites it. Replace is the destructive one, so it is not the default. Submitting asks for confirmation naming the devices; in replace mode the button reads **Replace templates** and warns that configuration from dropped templates goes away with them.',
       'Apply or push backup (in bulk)':
         'A different operation from applying a template, despite sitting in the same drawer. This takes a stored backup and pushes its raw UCI over SSH (`POST /controller/device/bulk-apply-backup/`), overwriting the running configuration of every device listed. A template is attached and rendered; a backup is pushed as-is.',
       'Browse and search backup templates':
@@ -470,16 +470,16 @@ export const CURATED: Record<string, CuratedDescription> = {
   },
   "/templates": {
     text:
-      "Configuration templates \u2014 the units of config that get pushed to devices. Each row shows the backend it targets, whether it is tied to a VPN, its tags, and how many devices it is applied on, so a template nobody uses is visible as such.\n\n**Two different things live here, and the tabs keep them apart.** A **template** is authored by you and rendered per device \u2014 the controller fills in that device's variables at push time. A **backup template** is a snapshot taken FROM a device, stored as raw config; it is what Devices \u2192 *Back up config* writes into, and what Devices \u2192 *Apply backup* pushes back out. One is generated for a device, the other was captured from one.\n\nTwo flags change how a template attaches: *default* attaches it to new devices automatically, and *required* means it cannot be detached from a device that has it.",
+      "Configuration templates \u2014 the units of config that get pushed to devices. Each row shows the backend it targets, whether it is tied to a VPN, its tags, and how many devices it is applied on, so a template nobody uses is visible as such.\n\n**Two different things live here, and the tabs keep them apart.** A **template** is authored by you and rendered per device \u2014 the controller fills in that device's variables at push time. A **backup template** is a snapshot taken FROM a device, stored as raw config; it is what Devices \u2192 *Backup template* writes into, and what Devices \u2192 *Apply backup* pushes back out. One is generated for a device, the other was captured from one.\n\nTwo flags change how a template attaches: *default* attaches it to new devices automatically, and *required* means it cannot be detached from a device that has it.",
     from:
-      "pages/TemplateList.jsx \u2014 headers Name, Type, Backend, VPN, Tags, Default, Required, Applied on, Modified; type filter All / VPN-client / Generic / Required; tabs Templates and Backup templates; calls api.listTemplates (which passes kind=manual), api.deleteTemplate, and BackupTemplateTable's api.getPushedConfig, api.bulkApplyBackup, useListBackupTemplatesQuery, useDeleteBackupTemplateMutation",
+      "pages/TemplateList.jsx \u2014 headers Name, Type, Backend, VPN, Tags, Default, Required, Applied on, Modified; type filter All / VPN-client / Generic / Required; tabs Templates and Backup templates; calls api.listTemplates (which passes kind=manual), api.deleteTemplate, and BackupTemplateTable's api.getPushedConfig, api.bulkApplyBackup, useListBackupTemplatesQuery, useDeleteBackupTemplateMutation, useDownloadBackupMutation; BackupConfigModal (View configuration, Copy / Encrypted / Download config, passphrase of at least 8 characters)",
     notes: {
       "Browse and search templates":
         "The authored templates, from `GET /controller/template/` with `kind=manual` \u2014 which is what keeps backups out of this tab even though both are templates to the backend.",
       "Delete template":
         "Removes a template (`DELETE /controller/template/<id>/`). The *Applied on* column is the thing to read first: it says how many devices lose this config.",
       "Browse and search backup templates":
-        "The snapshots taken from devices, listed in the second tab. Devices \u2192 *Back up config* is what creates them, and only when the config has actually changed since the last one.",
+        "The snapshots taken from devices, listed in the second tab. Devices \u2192 *Backup template* is what creates them, and only when the config has actually changed since the last one. Clicking a backup's name, or **View configuration** in its row menu, opens the stored config: **Copy** it, **Download config** as plain text, or **Encrypted** for a copy locked with a passphrase of at least 8 characters, which is not stored. **Download config file** in the row menu saves the plain text directly.",
       "Delete backup template":
         "Removes a stored snapshot. Nothing on a device changes \u2014 a backup is a record, not an attachment.",
       "Apply or push backup (in bulk)":
@@ -583,7 +583,7 @@ export const CURATED: Record<string, CuratedDescription> = {
       "View dashboard charts":
         "The fleet traffic chart and the Total-traffic sparkline, from `/monitoring/dashboard/?time=…`. The health, model and firmware rings are computed from the device list and have no time window.",
       "View wan uplinks":
-        "The uplinks-up count, from `/monitoring/wan-uplinks/`. Distinct from device health: a device can be online while one of its WAN links is down.",
+        "The uplinks-up count and the **WAN uplinks** table, from `/monitoring/wan-uplinks/`. Distinct from device health: a device can be online while one of its WAN links is down. Once the organization has path labels, each row has a **Path label** picker that sets the uplink's label in place (`\u2014 None \u2014` clears it), and a **Filter by path label** dropdown offers **All path labels**, **Unassigned** and each label; until then the column shows a dash.",
       "View data usage":
         "Fleet traffic over the window, from `/monitoring/data-usage/`.",
     },
@@ -998,7 +998,7 @@ export const CURATED: Record<string, CuratedDescription> = {
   },
   "/settings/notifications": {
     text:
-      "Per-user notification preferences \u2014 which notifications you personally receive, as switches rather than checkboxes so each is a single tap target.",
+      "Per-user notification preferences \u2014 which notifications you personally receive, as switches rather than checkboxes so each is a single tap target. Each notification type has a **Web**, **Email** and **SMS** switch, and each organization's group has a bulk switch per channel. **SMS** is not saved yet: the switches flip, but nothing is sent to the server, and a refresh puts every SMS switch back to off.",
     from:
       "pages/NotificationPreferences.jsx \u2014 its header comment: \"A switch is clearer than a checkbox for an on/off preference and reads as one tap target\"",
     notes: {
@@ -1074,9 +1074,9 @@ export const CURATED: Record<string, CuratedDescription> = {
 },
   "/devices/:id": {
     text:
-      "One device, in depth \u2014 reached by opening a row in [Devices](/controller/network/devices), not from the menu.\n\nThe page is mostly its fourteen tabs, and they run roughly in the order you would ask questions in: is it healthy, what is it carrying, what has it been doing, then what is it configured with. Most of them are the corresponding section of the old Django admin device page, rebuilt.\n\nThe device payload is fetched once with `GET /monitoring/device/<id>/?status=true` \u2014 the `?status=true` matters, because without it the response carries no `data` key and the Status tab has nothing to render. Tabs that need something outside that payload (availability, DPI, commands) fetch it themselves when opened.",
+      "One device, in depth \u2014 reached by opening a row in [Devices](/controller/network/devices), not from the menu.\n\nThe page is mostly its fifteen tabs, and they run roughly in the order you would ask questions in: is it healthy, what is it carrying, what has it been doing, then what is it configured with. Most of them are the corresponding section of the old Django admin device page, rebuilt.\n\nThe device payload is fetched once with `GET /monitoring/device/<id>/?status=true` \u2014 the `?status=true` matters, because without it the response carries no `data` key and the Status tab has nothing to render. Tabs that need something outside that payload (availability, DPI, commands) fetch it themselves when opened.",
     from:
-      "pages/DeviceDetail.jsx \u2014 the TABS literal (14 entries) and the RANGES literal; each tab's body from the panel component it mounts, described from that component's own header comment",
+      "pages/DeviceDetail.jsx \u2014 the TABS literal (15 entries) and the RANGES literal; each tab's body from the panel component it mounts, described from that component's own header comment",
     notes: {
       "View device system context":
         "The system-defined variables for this device \u2014 the values the controller fills in when it renders a template, shown on the Configuration tab so you can see what a variable will actually resolve to.",
@@ -1149,7 +1149,7 @@ export const CURATED: Record<string, CuratedDescription> = {
     },
     tabs: {
       "Summary":
-        "The landing tab: a Health card built from the device's checks, alongside its identity and current state \u2014 model, platform, firmware, addresses, config backend and whether it is registered.",
+        "The landing tab: a Health card built from the device's checks, alongside its identity and current state \u2014 model, platform, firmware, addresses, config backend and whether it is registered. The **Interfaces** table has a **Path label** column: a dropdown on each interface assigns one of the organization's path labels or clears it (`\u2014 None \u2014`), and the change saves immediately.",
       "Status":
         "The NetJSON the device itself last reported, grouped as the admin page grouped it \u2014 System, Network, Cellular and the rest. It renders from the payload the page already holds, so opening it costs no extra request.",
       "Traffic":
@@ -1163,7 +1163,7 @@ export const CURATED: Record<string, CuratedDescription> = {
       "Commands":
         "Every command run against this device, newest first. The API orders oldest-first and paginates, so the page requests it in reverse instead of re-sorting a page of results that might not be the newest.",
       "Diagnostics":
-        "Ping, traceroute and the rest. Every tool is a Command: the type and input are POSTed, then the row is polled until it leaves `in-progress`. Execution is SSH throughout \u2014 each tool resolves to a shell string that runs on the router.",
+        "Ping, traceroute and the rest. Every tool is a Command: the type and input are POSTed, then the row is polled until it leaves `in-progress`. Execution is SSH throughout \u2014 each tool resolves to a shell string that runs on the router. The throughput test also has **Schedule\u2026**, which turns the form's current values into a repeating test: how often (default **Hourly**) and how many times (default 3 runs, or **Run indefinitely**).",
       "Charts":
         "Metric graphs over a chosen window. The ranges are 24 hours, 3 days, 7 days, 30 days and 1 year, or a start and end you pick yourself.",
       "Map":
@@ -1236,7 +1236,7 @@ export const CURATED: Record<string, CuratedDescription> = {
       "Create device group":
         "Adds a group directly in the tree, under the branch you are looking at, so the parent is chosen by position rather than from a dropdown.",
       "Edit device group":
-        "Renames a group or moves it. The tree supports drag and drop, so moving a branch reparents it \u2014 and everything under it moves too.",
+        "Renames a group or moves it, in the same drawer the list uses, opened from the node. Changing the parent there moves the branch on the tree without a reload \u2014 and everything under it moves too.",
       "Delete device group":
         "Removes a branch. Its devices lose whatever that group passed down, so check what is under it before deleting.",
     },
@@ -1246,9 +1246,10 @@ export const CURATED: Record<string, CuratedDescription> = {
     text:
       'One topology, drawn — the React counterpart of the admin’s “View topology graph” button, reached from the row menu on Topologies.\n\n' +
       'It is a route rather than a popup window, deliberately: a popup cannot be linked to, bookmarked or reached with the back button, and inside a single-page app it would have to re-authenticate itself. The page fills the viewport and does not scroll, because the wheel belongs to the canvas — a graph you must scroll the page to see the bottom of is one you cannot pan around.\n\n' +
-      'Three things the admin’s visualiser does are kept: live updates, pushed over `ws/network-topology/topology/<pk>/` whenever the record changes; history, where choosing a date returns that day’s snapshot; and download of the NetJSON payload as a file. Choosing a date also freezes the live updates — a websocket frame overwriting the history you just asked for would be the graph quietly answering a different question.',
+      'Three things the admin’s visualiser does are kept: live updates, pushed over `ws/network-topology/topology/<pk>/` whenever the record changes; history, where choosing a date returns that day’s snapshot; and download of the NetJSON payload as a file. Choosing a date also freezes the live updates — a websocket frame overwriting the history you just asked for would be the graph quietly answering a different question. Picking today counts as live, so it returns to the live graph rather than asking for a snapshot.\n\n' +
+      'Nodes are coloured by what they are: **Controller**, **Hub / Gateway**, **Device up**, **Device down**, or **No link data** for a node with no links; a device counts as down only when every one of its links is down. The **Topology** legend in the corner lists only the kinds present on the graph. Hovering a node lights its own links and the shortest path back to the centre of the fabric. Two toolbar menus change only how the graph looks, and the browser remembers both: **Canvas background** (`Default`, `Plain`, `Slate`, `Blueprint`) and **Link animation** (`Pulse` by default, `Dashes`, `Comet`, `Glow`, `Off`).',
     from:
-      'reads pages/NetTopologyGraph.jsx — the leading note, the live/`date` snapshot toggle and why it freezes updates, the websocket subscription, and the history and download paths',
+      'reads pages/NetTopologyGraph.jsx — the leading note, the live/`date` snapshot toggle and why it freezes updates, the websocket subscription, the history and download paths, and the **Canvas background** / **Link animation** menus (`PAPERS`, `FLOWS`); node kinds and the legend from features/nettopo/nettopoModel.js `NODE_KINDS` and TopologyGraph.jsx',
     notes: {
       "View net topology":
         "Fetches one topology and draws it \u2014 `/network-topology/topology/<id>/?include_unpublished=true`. The flag is what lets an unpublished topology be viewed at all, so a parse can be checked before anyone else sees it.",
@@ -1285,6 +1286,20 @@ export const CURATED: Record<string, CuratedDescription> = {
     },
 },
 
+  "/path-labels": {
+    text:
+      "The names for the kinds of WAN path in the fleet — MPLS, broadband, LTE — that can be put on any uplink. This page only defines the labels; they are applied elsewhere, in the **Path label** column of a device's interface table and of the Dashboard's WAN uplinks. Each label has a **Name**, an optional **Description**, a **Colour** (shown as the dot beside the label wherever an uplink carries it; new labels start at `#2563eb`) and **Direct internet access**, a Yes/No choice that starts at No.\n\n" +
+      "Deleting a label is not contained to this page: every uplink currently carrying it becomes unlabelled, which the delete dialog says before you confirm.",
+    from:
+      "pages/PathLabels.jsx — PATH_LABEL_MODEL: columns Name, Colour, Description, Direct internet access; fields name (required), description, color (default #2563eb, help text), direct_internet_access (choice no/yes, default no); consequence text; resource `nsbond/pathlabel`; the comment pointing at UplinkTable's path-label column",
+  },
+  "/settings/compliance": {
+    text:
+      "A read-only statement of where the Controller stands against the baseline control families of the RBI Cyber Security Framework. Nothing here changes configuration, and the content is built into the page rather than read from the fleet, so it is the same for every organization.\n\n" +
+      "The banner comes first for a reason: the requirements apply to the **bank**, and RBI does not certify products — *Complied* means the Controller gives the bank what it needs for that control, not that the product is certified. The counts across the top (**Complied**, **Partial**, **Not complied**, **Bank scope**) filter the list, as does **Filter controls…**; picking a control shows what RBI requires, where the product stands, the supporting evidence and any action needed.",
+    from:
+      "pages/Compliance.jsx — header and source line, the bank-not-vendor banner, the status counts (filter on click), the Filter controls… search, the list and the detail panel (What RBI requires / Where we stand / Supporting evidence / Action needed); data/rbiControls.js — RBI_CONTROLS, STATUS_META labels",
+  },
   "/settings/maintenance": {
     text:
       "Planned maintenance windows \u2014 periods when a device or the fleet is expected to be down, so the alerting does not treat scheduled work as a fault. Each row shows when the window starts and ends, how long it runs, its current state, and who was notified.",

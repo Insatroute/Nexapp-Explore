@@ -570,7 +570,7 @@ export const CPE_NOTES: Record<string, CpeScreenNotes> = {
           '**IPv4 routes** and **IPv6 routes** at the top are separate tabs: each shows only its own family, and **Add route** adds to the tab you are on — the drawer says **Add IPV4 route** or **Add IPV6 route**.',
           '**Active Routing Table** is read-only: every route the router is using right now — its own interfaces, what BGP or OSPF learned, and the static routes below — with the **Protocol** that put it there. Its ⟳ button re-reads it.',
           '**Static Routes** is the part you edit: only the routes added here. A row marked **System** instead of a menu was put there by the router itself and cannot be edited or deleted from this screen.',
-          'Changes are written straight to the router — the page’s own heading says they apply as soon as they are saved, and there is no Apply step.',
+          'Adding a route is written straight to the router — the page’s own heading says changes apply as soon as they are saved. **Deleting** one is not: the delete is only staged, the yellow **Unsaved changes on the router (network)** bar appears, and the route stays in the router’s saved configuration until you press **Apply changes**. **Revert** on that bar brings the deleted route back.',
         ],
       },
     ],
@@ -626,8 +626,23 @@ export const CPE_NOTES: Record<string, CpeScreenNotes> = {
       ],
       [
         'Traffic for a deleted route stopped arriving',
-        'It now follows the default route, as the delete dialog warns — and the change was immediate.',
+        'It now follows the default route, as the delete dialog warns.',
         'Add the route again.',
+      ],
+      [
+        'A route you deleted is back in **Static Routes**',
+        'The delete was only staged, and **Revert** on the yellow bar discarded it — or the bar was left and the delete never applied.',
+        'Delete it again and press **Apply changes** on the yellow bar.',
+      ],
+    ],
+  },
+  'CpeNetPbrPage.jsx': {
+    from: 'frontend/src/components/cpe/CpeNetPbrPage.jsx — PolicyDrawer (Status toggle, payload `disabled`), the Policy routes table’s Status column, RowActions toggle; checked against the router’s own list-policies answer',
+    trouble: [
+      [
+        'A policy route saved with **Status** off shows **Enabled** in the list',
+        'The router reports a policy’s state in a field the console does not read, so the **Status** column — and the **Status** switch in **Edit** — always show it as on. The policy itself is saved disabled and routes nothing.',
+        'Do not save a disabled policy from **Edit** unless you mean to switch it on: the switch starts on, so saving enables it. Report the display to the controller team.',
       ],
     ],
   },
@@ -808,7 +823,7 @@ export const CPE_NOTES: Record<string, CpeScreenNotes> = {
     walkthrough: {
       title: 'Worked example: keep a hostname on a branch router',
       intro:
-        'Keep `branch1.duckdns.org` pointed at this router’s WAN address. The provider and names are examples — create the hostname at your provider first and have its username and token to hand.',
+        '**At present the final Save fails with *Some fields need attention* — see the first row under troubleshooting.** Keep `branch1.duckdns.org` pointed at this router’s WAN address. The provider and names are examples — create the hostname at your provider first and have its username and token to hand.',
       steps: [
         {
           title: 'Add the service',
@@ -830,6 +845,11 @@ export const CPE_NOTES: Record<string, CpeScreenNotes> = {
       ],
     },
     trouble: [
+      [
+        '**Save** shows *Failed: Some fields need attention* although every required field is filled',
+        'The console sends the service name and hostname as `name` and `hostname`, but the router reads them as `service_name` and `domain`, so it sees both as empty and refuses the save. Nothing is written to the router.',
+        'A service cannot be added from this screen until the console is fixed — report it to the controller team.',
+      ],
       [
         '**Username / Email** and **Password** are already filled in — `admin` and dots — on a new service',
         'The browser has autofilled your saved controller login; the drawer itself starts them empty.',
@@ -1505,6 +1525,16 @@ export const CPE_NOTES: Record<string, CpeScreenNotes> = {
       ['*Could not read the OOBM overlay.*', 'The controller could not reach the device over SSH, or ZeroTier reported an error.', 'Press **Retry**; check the device is online.'],
     ],
   },
+  'CpeVpnGoaheadPage.jsx#CpeVpnL2tpPage': {
+    from: 'frontend/src/components/cpe/CpeVpnGoaheadPage.jsx — the L2TP client drawer’s save() (set-config with a one-item list, then a get-config read-back and the “did not store it” error), remove(); checked on a test router, where the client tunnel was accepted and not stored',
+    trouble: [
+      [
+        '*The router accepted the request but did not store it. L2TP client configuration is not working on this firmware.*',
+        'The router answers the save with success but keeps nothing, so the drawer reads the list back and finds no tunnel. Nothing is written.',
+        'A client tunnel cannot be added from this screen on that firmware. Update the router firmware, or report it to the controller team with the router’s firmware version.',
+      ],
+    ],
+  },
   'CpeVpnGoaheadPage.jsx#CpeVpnVxlanPage': {
     from: 'frontend/src/components/cpe/CpeVpnGoaheadPage.jsx — CpeVpnVxlanPage, VxlanDrawer (defaults, validate table incl. ipv4()/range(1,32) on every IP version, IPsec transport), IPSEC_PROPOSALS, remove()',
     fields: {
@@ -1553,6 +1583,138 @@ export const CPE_NOTES: Record<string, CpeScreenNotes> = {
       ['*Must be an IPv4 address* with IPv6 selected', 'The form checks addresses as IPv4 whatever **IP Version** says.', 'Use IPv4 Unicast or IPv4 Multicast; IPv6 cannot be saved from this screen yet.'],
       ['*Must be between 1 and 16777215* under VID', 'The VXLAN ID is out of range.', 'Use a number from 1 to 16777215, the same on both ends.'],
       ['Large frames are lost', 'VXLAN adds about 50 bytes of header, more with IPsec.', 'Lower the MTU of the interfaces bridged into the segment, or of the path.'],
+      ['After deleting the last tunnel, **Firewall › Zones and policies** still lists a zone named `vxlan`', 'Creating a tunnel adds that firewall zone on the router, and deleting the tunnel does not remove it.', 'An empty zone has no effect on traffic. To remove it, delete the `vxlan` zone on **Zones and policies** and press **Apply changes**.'],
+    ],
+  },
+  'CpeNetHotspotPage.jsx': {
+    from: 'frontend/src/components/cpe/CpeNetHotspotPage.jsx — SettingsTab save() (a 250 ms timer, no RPCD call), the page-level form state and its starting values, StatusTab’s `enabled && ssid` test',
+    fields: {
+      'Settings › Settings': {
+        'Enable hotspot': { what: 'Only changes what the **Status** tab on this page shows. Nothing is sent to the router.' },
+        'Network name (SSID)': { what: 'Marked required, but **Save** does not check it: an empty name saves without complaint.' },
+        'WiFi password (WPA2)': { what: 'The 8-character minimum is not checked on save either.' },
+      },
+    },
+    sections: [
+      {
+        title: 'Read this first: nothing here reaches the router',
+        body: [
+          '<Callout type="warn">Changes made on this screen are not applied to the router. **Save** calls nothing on the device: the controller does not yet expose a hotspot method through its bridge to the router, so the screen waits a quarter of a second and shows *Hotspot settings saved* regardless.</Callout>',
+          'What you type is held only by the open page. Leave the screen — for another CPE screen, another device, or a reload — and the form is back to its starting values: hotspot off, no SSID, no password, portal title `Nexapp WiFi`, session timeout 8 hours.',
+          'The **Status** tab does not read the router either. It says **Hotspot is running** whenever **Enable hotspot** is on and **Network name (SSID)** is filled in on this page, and **No hotspot configured** otherwise — whatever the router is actually doing.',
+          'The line *Guest network — DHCP pool — 2.4 GHz* under the fields is fixed text on the screen, not something read from the router.',
+          'This is a product gap: until the controller can reach a hotspot service on the router, this screen can neither set up a hotspot nor report one.',
+        ],
+      },
+    ],
+    trouble: [
+      ['*Hotspot settings saved*, but no guest network appears', 'Save sends nothing to the router.', 'This screen cannot create a hotspot yet; do not rely on it.'],
+      ['Settings you saved are gone when you come back', 'They were only kept by the open page, never stored on the router or the controller.', 'Nothing to recover — nothing was stored.'],
+      ['**Status** says **Hotspot is running**', 'It reflects the form on this page (Enable hotspot on and an SSID typed), not the router.', 'Do not take it as the router’s state.'],
+      ['An empty SSID or a short password saves without an error', 'Neither the required mark nor the 8-character hint is checked.', 'No effect on the router, since nothing is sent.'],
+    ],
+  },
+  'CpeQosSectionPage.jsx': {
+    from: 'frontend/src/components/cpe/CpeQosSectionPage.jsx (QOS_TABS, the 15 s status poll); CpeQosPage.jsx — ServiceBanner, CpeQosOverviewPage, InterfaceDrawer, CpeQosInterfacesPage, RuleDrawer, CpeQosRulesPage; CpeQosMorePage.jsx — MappingDrawer, CpeQosAppMappingPage, SaveProfileDrawer, CpeQosProfilesPage, CpeQosClassConfigPage, TunnelDrawer, CpeQosTunnelPage, CpeQosAlertsPage; cpeKit.jsx STAGING_SERVICES',
+    fields: {
+      'Interfaces › Add interface': {
+        Status: { what: 'Off keeps the interface listed as **Disabled** but takes it out of the capacity totals. The row menu’s **Enable** / **Disable** flips it without opening the drawer.' },
+        Interface: { what: 'Picked from the interfaces the router reports when the drawer opens, shown as the name and its device. Greyed out on **Edit**: to move shaping to another interface, delete the row and add the other one.' },
+        'Download speed (Mbps)': { example: '100' },
+        'Upload speed (Mbps)': { what: 'The same, for traffic leaving the router.', example: '20' },
+      },
+      'Rules › Add classification rule': {
+        'Rule type': { what: 'What **Match** is compared against; the hint under **Match** changes with it.' },
+        Match: { what: 'For a TCP or UDP port rule, it is checked as a port, range or list.', example: 'netify.zoom' },
+        'Priority class': { what: 'Sent to the router as `+voice`, `+video`, `+besteffort` or `+bulk`; the list shows it without the `+`.' },
+      },
+      'App Mapping › Add App Mapping': {
+        Application: { what: 'Suggestions come from the router’s DPI application list plus the applications already mapped. A name that is not suggested is accepted as typed.', example: 'netify.zoom_voice' },
+        'Traffic class': { what: 'The **Mapping Preview** under it shows the application, the class and the mark it gets.' },
+        Enabled: { what: 'Shown as the row’s **Status**.' },
+      },
+      'Profiles › Save Current Configuration as Profile': {
+        'Profile Name': { what: 'The name on the profile’s card.', example: 'Branch office' },
+        Description: { what: 'The line under the name on the card.' },
+      },
+      'Class Config › Settings': {
+        'Guaranteed Bandwidth (%)': { what: 'Set on each of the four class cards. The four guarantees together may not exceed 100 — **Total Guaranteed** above the cards adds them up. Used only in Enterprise mode.' },
+        'Maximum Bandwidth (%)': { what: 'What the class may borrow up to; checked on save to be at least its own guarantee and at most 100. Used only in Enterprise mode.' },
+        Priority: { what: '**Priority 0 (Highest)** to **Priority 7**: which class wins when the link is full. Used only in Enterprise mode.' },
+        'Per-IP Fairness': { what: 'Set per class card, not for the whole mode.' },
+      },
+      'Tunnel QoS › Add Tunnel QoS': {
+        'Tunnel name': { what: 'Typed, not picked: the name of an SD-WAN tunnel interface on this router.' },
+        'Upload bandwidth': { what: 'In Mbps.', example: '50' },
+        'Download bandwidth': { what: 'In Mbps.', example: '100' },
+        'Traffic class': { what: 'Also offers Voice, Video, Best effort and Bulk.' },
+        Priority: { what: 'Not checked on save; the box’s own arrows stop at 0 and 7.' },
+      },
+      'Alerts › Settings': {
+        'QoS Alerts': { what: 'Turns the drop-rate check on or off. Saved only with **Save Alert Config**, unlike the service switch above the tabs.' },
+        'Drop Threshold (%)': { what: 'Checked on save: required, between 0 and 100.', example: '1' },
+        'Check Interval (seconds)': { what: 'Checked on save: required, between 5 and 3600.', example: '30' },
+        'Alert Cooldown (seconds)': { what: 'Checked on save: required, between 0 and 86400.', example: '300' },
+      },
+    },
+    sections: [
+      {
+        title: 'How the eight tabs fit together',
+        body: [
+          '**The service switch** sits above the tab strip on every tab. **Adaptive QoS** saves the moment you flip it — a pop-up says *Adaptive QoS enabled* or *Adaptive QoS disabled* — and the badge beside it reads **Running**, **Enabled, not running** or **Stopped**. While it is off the switch’s hint says *Everything on these pages is stored but inert until the service is on.* The status is re-read every 15 seconds.',
+          '**Interfaces** says which links are shaped and at what rate. With none, nothing is shaped — the tab reads *No interfaces shaped*.',
+          'Traffic is sorted into four classes: **Voice**, **Video**, **Best effort** and **Bulk**. Two tabs decide which class a flow lands in: **Rules** match by application, DNS pattern, TCP or UDP port, or IPv4/IPv6 address; **App Mapping** matches by the application name the DPI engine reports. Its second view, **Category Fallbacks**, is read-only — the built-in category-to-class list the DPI engine falls back on.',
+          'Rules and mappings the router ships with show **Built-in** instead of a row menu and cannot be removed here. Your own can only be deleted — neither tab has an **Edit** — so to change one, delete it and add it again. The same goes for **Tunnel QoS** rows.',
+          '**Class Config** decides how the bandwidth is divided between the classes. **Standard Mode** (CAKE) does it automatically with fixed priority tiers; **Enterprise Mode** uses each class card’s guaranteed and maximum share, priority and burst. Picking a mode button changes nothing until you press **Save Class Configuration**, which sends the mode and all four cards together.',
+          '**Profiles** are named sets of rules and app mappings. **Save as Profile** stores what is configured now — every rule you added (built-in rules are left out) and every app mapping listed, all ticked to start with. **Apply Profile** replaces the rules and mappings in place with the profile’s; the active profile’s button reads **Applied**.',
+          '**Tunnel QoS** gives one SD-WAN tunnel its own upload and download budget instead of sharing the interface’s. **Alerts** watches each class for dropped packets and lists alerts that cross the threshold; the list re-reads every 30 seconds.',
+          '**Overview** only reads: the bandwidth bar shows each class’s guaranteed share from Class Config, the class cards show the marks each class carries, and **Packet Distribution** counts packets per class live every 5 seconds — **Pause** stops it, **Resume** restarts it.',
+        ],
+      },
+      {
+        title: 'What each save sends',
+        body: [
+          'Every write goes to the router’s `ns.qos` service straight away. The console does not count `ns.qos` among the services it stages, so its pop-ups say only what was saved and there is no Apply step for this screen. A refused write shows *Failed: ‹the router’s reason›*.',
+          '| Tab | You press | Method on `ns.qos` | Pop-up |\n| --- | --- | --- | --- |\n| Above the tabs | **Adaptive QoS** switch | `set-service-enabled` | *Adaptive QoS enabled* / *Adaptive QoS disabled* |\n| Interfaces | **Add interface** · **Save changes** | `add` · `edit` | *Interface added* · *Interface updated* |\n| Interfaces | **Enable** / **Disable** · **Delete** | `set-status` · `delete` | *Interface enabled* / *Interface disabled* · *Interface removed* |\n| Rules | **Add rule** · **Delete** | `add-rule` · `remove-rule` | *Rule added* · *Rule deleted* |\n| App Mapping | **Add App Mapping** · **Delete** | `add-app-mapping` · `delete-app-mapping` | *App mapping added* · *Mapping deleted* |\n| Profiles | **Save Profile** | `create-profile` (name, description, the ticked rules and mappings) | *Profile "‹name›" saved* |\n| Profiles | **Apply Profile**, then **Apply profile** in the dialog | `apply-profile`, always clearing what is in place | *Profile "‹name›" applied* |\n| Class Config | **Save Class Configuration** | `set-htb-config` (the mode and all four classes) | *Class configuration saved* |\n| Tunnel QoS | **Add Tunnel QoS** · **Delete** | `set-tunnel-qos` · `delete-tunnel-qos` | *Tunnel shaping saved* · *Tunnel shaping removed* |\n| Alerts | **Save Alert Config** · **Clear alerts** | `set-alert-config` · `clear-alerts` | *Alert configuration saved* · *Alerts cleared* |',
+          'The method count at the foot of this page covers only the status read the tab strip makes. Each tab makes its own reads when opened: Overview `get-stats`, `list-classes` and `get-htb-config`; Interfaces `list`, plus `ns.bonding` `get-available-interfaces` for the drawer’s picker; Rules `list-rules`; App Mapping `list-app-mappings` and, from `ns.dpi`, `list-applications` and `list-dpi-categories`; Profiles `list-profiles`, `get-active-profile`, `list-rules` and `list-app-mappings`; Class Config `get-htb-config` and `get-burst-config`; Tunnel QoS `list-tunnel-qos`; Alerts `get-alert-config` and `get-alerts`.',
+        ],
+      },
+    ],
+    walkthrough: {
+      title: 'Worked example: shape the WAN and put Zoom calls first',
+      intro: 'Shape a 100/20 Mbps WAN and put Zoom voice in the Voice class. The interface name and speeds are examples — use your own link’s measured speeds.',
+      steps: [
+        {
+          title: 'Shape the link',
+          body: ['On **Interfaces**, press **Add interface**. Leave **Status** on, pick your WAN in **Interface** (for example `wan`), **Download speed (Mbps)** `100`, **Upload speed (Mbps)** `20`. Press **Add interface**; a pop-up says *Interface added*.'],
+        },
+        {
+          title: 'Turn the service on',
+          body: ['Flip **Adaptive QoS** above the tab strip. A pop-up says *Adaptive QoS enabled*.'],
+        },
+        {
+          title: 'Map the application',
+          body: ['On **App Mapping**, press **Add App Mapping**. **Application** `netify.zoom_voice`, **Traffic class** Voice (EF/CS6), **Enabled** on. Press **Add App Mapping**; a pop-up says *App mapping added* and the **Voice** count rises by one.'],
+        },
+      ],
+      verify: [
+        'The badge beside the switch reads **Running** (it is re-read every 15 seconds).',
+        'On **Overview**, **Packet Distribution** shows the **Voice** count climbing during a Zoom call.',
+      ],
+    },
+    trouble: [
+      ['**Enabled, not running** and *Enabled, but the daemon is not running.*', 'Nothing is being shaped. The console’s own hint: qosify usually stops because no interface has a bandwidth set.', 'Add the link under **Interfaces** with its download and upload speed, then watch the badge.'],
+      ['Overview says *No class configuration reported* or *No statistics available*', 'The router reported no traffic classes.', 'Shape at least one interface and make sure the service is **Running**.'],
+      ['Class Config changes make no difference', 'The mode is Standard: the screen says *Standard mode uses automatic shaping*, and guarantees, maximums and priority apply only in Enterprise mode.', 'Press **Enterprise Mode**, then **Save Class Configuration**.'],
+      ['*Guaranteed shares add up to ‹n›% — they cannot exceed 100%*', 'The four classes’ guarantees total more than 100.', 'Lower them until **Total Guaranteed** is 100% or less.'],
+      ['*Must be at least the guaranteed share* under a class', 'Its maximum is below its guarantee.', 'Raise the maximum or lower the guarantee.'],
+      ['*Fix the highlighted values*', 'A class’s guarantee or maximum is outside 0–100 or below its guarantee.', 'Correct the values marked on the class cards.'],
+      ['*Port, range (80-90) or list (80,443)* under **Match**', 'The rule type is TCP port or UDP port and the match is not a port spec.', 'Type one port, a range like `5060-5061`, or a comma-separated list.'],
+      ['A rule or mapping shows **Built-in** and has no menu', 'It is the router’s own.', 'It cannot be removed from this screen.'],
+      ['No **Edit** on a rule, mapping or tunnel', 'Those tabs only add and delete.', 'Delete the row and add it again with the new values.'],
+      ['Your own rules and mappings vanished after **Apply Profile**', 'Applying a profile always clears what is in place; the dialog says so.', 'Before applying, keep the current set with **Save as Profile**; apply that profile to get it back.'],
+      ['The **Interface** list in **Add interface** is empty', 'The router did not return its interface list when the drawer opened.', 'Close the drawer and open it again.'],
+      ['*Must be between 5 and 3600* under **Check Interval (seconds)**', 'The sampling interval is outside what the form accepts.', 'Use 5 to 3600 seconds; the threshold takes 0–100 and the cooldown 0–86400.'],
     ],
   },
 };

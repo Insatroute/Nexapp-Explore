@@ -443,7 +443,11 @@ async function main() {
         await writeFile(path.join(gdir, 'index.mdx'), idx.join('\n') + '\n');
         await writeFile(
           path.join(gdir, 'meta.json'),
-          JSON.stringify({ title: item.label, pages: ['index', ...kidOrder] }, null, 2),
+          // No 'index' in the list: listed, the group's overview showed up as
+          // a child carrying the group's own name ("Monitoring › Monitoring").
+          // Unlisted, it is what opens when the group itself is clicked —
+          // which matches the controller, whose groups have no such entry.
+          JSON.stringify({ title: item.label, pages: kidOrder }, null, 2),
         );
         pageOrder.push(slug(item.label));
         links.push({ label: item.label, href: `${URL_BASE}/${sslug}/${slug(item.label)}` });
@@ -961,12 +965,18 @@ const ORPHANS: {
   crumbs: string;
   /** The page it is placed after in that folder's meta.json. */
   after: string;
+  /**
+   * Leave it out of the sidebar. The controller reaches it from inside its
+   * parent page, not from the menu, so listing it promoted a sub-page to a
+   * sibling; the parent page's guide links to it instead.
+   */
+  hidden?: boolean;
 }[] = [
   { to: '/devices/map', label: 'Fleet map', dir: 'network', crumbs: 'Network › Devices › Map', after: 'device-detail' },
   { to: '/devices/:id/sdlan', label: 'SDLAN Access', dir: 'network', crumbs: 'Network › Devices › SDLAN Access', after: 'fleet-map' },
   { to: '/device-groups/tree', label: 'Device group tree', dir: 'administration', crumbs: 'Administration › Device Groups › Tree', after: 'device-groups' },
   { to: '/network-topology/topologies/:id/graph', label: 'Topology graph', dir: 'network-topology', crumbs: 'Network Topology › Topologies › Graph', after: 'topologies' },
-  { to: '/monitoring/metrics/recover', label: 'Recover deleted metrics', dir: 'intelligence/monitoring', crumbs: 'Intelligence › Monitoring › Metrics › Recover', after: 'metrics' },
+  { to: '/monitoring/metrics/recover', label: 'Recover deleted metrics', dir: 'intelligence/monitoring', crumbs: 'Intelligence › Monitoring › Metrics › Recover', after: 'metrics', hidden: true },
   { to: '/reports/:slug', label: 'Report', dir: 'reports-logs', crumbs: 'Reports & Logs › Reports › one report', after: 'reports' },
 ];
 
@@ -1012,7 +1022,7 @@ async function emitOrphans(table: RouteTable): Promise<{ total: number; grounded
       path.join(dir, `${slug(o.label)}.mdx`),
       `${frontmatter(o.label, o.crumbs)}${body.md}\n${await extrasFor(o.to)}`,
     );
-    await placeInMeta(dir, slug(o.label), o.after);
+    if (!o.hidden) await placeInMeta(dir, slug(o.label), o.after);
 
     total++;
     if (body.grounded) grounded++;

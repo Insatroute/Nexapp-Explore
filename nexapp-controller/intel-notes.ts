@@ -460,7 +460,7 @@ const METRICS: AdminNotes = {
       title: 'Delete or recover a metric',
       steps: [
         '**⋮ › Delete** and confirm — its charts and alert settings go with it. Or tick several rows and use **Delete** on the bar above the table.',
-        'Deleted by mistake: press **Recover deleted**, find it in the list (with when it was deleted) and press **Recover**.',
+        'Deleted by mistake: press **Recover deleted**, find it in the list (with when it was deleted) and press **Recover** — see [Recover deleted metrics](/controller/intelligence/monitoring/recover-deleted-metrics).',
       ],
       after: [
         'Although the delete dialog says *This cannot be undone*, the metric itself can be recovered — under its original id — but its **charts and alert settings are not restored**; add them again after recovering.',
