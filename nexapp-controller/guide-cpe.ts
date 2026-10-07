@@ -55,6 +55,23 @@ const cardForms = (d: CpePageDetail) =>
     .filter((x): x is { card: CpeCard; form: Form } => Boolean(x.form));
 
 /**
+ * The add buttons a screen's notes record, as card/drawer pairs — for a tab
+ * with several add buttons, which the extractor reads as one. Only when the
+ * notes name at least two buttons whose drawers exist; otherwise undefined,
+ * and the caller keeps its own pairing.
+ */
+function notedPairs(d: CpePageDetail, notes: CpeScreenNotes | undefined, tab?: string): { card: CpeCard; form: Form }[] | undefined {
+  const pairs = (notes?.addButtons ?? [])
+    .filter((b) => b.tab === tab)
+    .map((b) => ({
+      card: { ...(d.cards.find((c) => c.title === b.list) ?? {}), title: b.list, addLabel: b.button } as CpeCard,
+      form: d.forms.find((f) => f.title === b.form && !f.inline),
+    }))
+    .filter((x): x is { card: CpeCard; form: Form } => Boolean(x.form));
+  return pairs.length > 1 ? pairs : undefined;
+}
+
+/**
  * Does a save on this screen stage UCI, or take effect at once?
  *
  * Only the services cpeKit lists as staging leave anything for the pending bar.
@@ -180,7 +197,29 @@ export interface ShotPlace {
 /** Pictures already placed beside a step, per screen — so the closing section shows only the rest. */
 const placed = new Map<string, Set<string>>();
 
+/** Every screen a picture was looked up for, so unused files can be reported at the end. */
+const seenPlaces = new Map<string, ShotPlace>();
+
+/**
+ * Image files on disk that no step placed and no registry entry declares —
+ * a capture that matched nothing (a renamed drawer, a second mode of one
+ * drawer). Reported, never rendered, so a page that never asked for a form
+ * shot does not sprout a capture request.
+ */
+export function unmatchedCpeShots(): string[] {
+  const out: string[] = [];
+  for (const [dir, place] of seenPlaces) {
+    const used = placed.get(dir) ?? new Set<string>();
+    for (const f of place.have) {
+      if (!f.endsWith('.png') || used.has(f) || place.shots.some((x) => x.file === f)) continue;
+      out.push(`public/img/cpe/${dir}/${f}`);
+    }
+  }
+  return out.sort();
+}
+
 function figure(place: ShotPlace | undefined, file: string): string[] {
+  if (place) seenPlaces.set(place.dir, place);
   if (!place?.have.has(file)) return [];
   if (!placed.has(place.dir)) placed.set(place.dir, new Set());
   placed.get(place.dir)!.add(file);
@@ -192,6 +231,27 @@ function figure(place: ShotPlace | undefined, file: string): string[] {
     '',
     ...(sh ? [`*${sh.what}*`, ''] : []),
   ];
+}
+
+/**
+ * A picture placed only when it exists, with its own caption — for shots no
+ * registry entry asks for, so a screen without one gets no capture request.
+ */
+function figureIf(place: ShotPlace | undefined, file: string, alt: string, what: string): string[] {
+  if (place) seenPlaces.set(place.dir, place);
+  if (!place?.have.has(file)) return [];
+  if (!placed.has(place.dir)) placed.set(place.dir, new Set());
+  placed.get(place.dir)!.add(file);
+  return [`<img src="/kb/img/cpe/${place.dir}/${file}" alt=${JSON.stringify(alt)} />`, '', `*${what}*`, ''];
+}
+
+/**
+ * The add drawer's picture: the expected name first, else one named after the
+ * drawer's own title (form-add-dns-record.png) — how several were captured.
+ */
+function addFigure(place: ShotPlace | undefined, file: string, title: string | undefined): string[] {
+  if (place?.have.has(file) || !title) return figure(place, file);
+  return figureIf(place, `form-${slug(title)}.png`, `The ${title} form`, `The **${cell(title)}** drawer, open on a new record.`);
 }
 
 /**
@@ -803,9 +863,12 @@ export function cpePageGuide(
     }
     L.push('</Tabs>', '');
   } else if (!d.shell && !onlyInline && (d.rowActions.length || d.addLabel)) {
-    const form = perCard[0]?.form ?? d.forms.find((f) => !f.inline);
+    const drawers = d.forms.filter((f) => !f.inline);
+    const form = perCard[0]?.form ?? (drawers.length ? addOpens(d.addLabel, drawers) : undefined);
     L.push('## Adding, editing and deleting', '');
-    L.push(...crudSteps(d, perCard[0]?.card, form, notes, place, 1));
+    const noted = notedPairs(d, notes);
+    if (noted) for (const x of noted) L.push(...crudSteps(d, x.card, x.form, notes, place, noted.length));
+    else L.push(...crudSteps(d, perCard[0]?.card, form, notes, place, 1));
     if (writes && stages) {
       L.push(
         '<Callout type="warn">None of the three has reached the device yet. Every one of them is staged — see below.</Callout>',
@@ -834,6 +897,13 @@ export function cpePageGuide(
   }
   for (const x of notes?.sections ?? []) {
     L.push(`## ${x.title}`, '', ...x.body.flatMap((b) => [b, '']));
+    // A picture written into a hand-made section is placed too.
+    for (const b of x.body) {
+      for (const m of b.matchAll(/\/kb\/img\/cpe\/([^"]+)\/([^/"]+\.png)/g)) {
+        if (!placed.has(m[1])) placed.set(m[1], new Set());
+        placed.get(m[1])!.add(m[2]);
+      }
+    }
   }
 
   // ---- the thing every writable screen has to say
@@ -1004,7 +1074,7 @@ function crudSteps(
         ? `Press **${cell(addLabel)}**${card && !addOnly ? ` in the **${cell(card.title)}** header` : addOnly ? ' at the top of the screen' : ''}. A drawer opens${form?.title ? ` titled **${cell(form.title)}**` : ''}, with the starting values from the field table already filled in.`
         : 'Open the form from the button above the list.',
       '',
-      ...figure(place, shot),
+      ...addFigure(place, shot, form?.title),
       form
         ? `Fill in ${required.length ? list(required) : 'the fields you need'}${required.length && !refused.length && !requiredWhen.length ? ` — ${required.length === 1 ? 'it is' : 'they are'} the only required ${required.length === 1 ? 'field' : 'fields'}` : ''}${
             requiredWhen.length
@@ -1039,6 +1109,15 @@ function crudSteps(
           ]
         : []),
       ...(form?.savedToast?.edit ? [`A pop-up says *${cell(form.savedToast.edit)}*.`, ''] : []),
+      // Named after this list's add drawer, so every list — on a screen with
+      // several, or on each sub-tab — has its own; the plain name only where
+      // the screen has one list and no sub-tabs.
+      ...(() => {
+        const file = [form?.title ? `form-edit-${slug(form.title)}.png` : '', !listShown && lists <= 1 ? 'form-edit.png' : '']
+          .find((f) => f && place?.have.has(f));
+        return file ? figureIf(place, file, 'Editing an existing row',
+          `The same drawer opened with **Edit** on an existing ${card && (lists > 1 || listShown) ? `**${cell(card.title)}** ` : ''}row, showing that record’s current values.`) : [];
+      })(),
       '</Step>',
       '',
     );
@@ -1065,7 +1144,10 @@ function crudSteps(
         ? `Open the row’s menu and choose **Delete**. A dialog asks${title ? ` **${cell(title)}**` : ' first'}: *${cell(del.message)}* Confirm with **${cell(del.confirmLabel)}**, or cancel to keep it.`
         : 'Open the row’s menu and choose **Delete**. It asks for confirmation first.',
       '',
-      ...figure(place, 'delete.png'),
+      ...(form?.title && place?.have.has(`delete-${slug(form.title)}.png`)
+        ? figureIf(place, `delete-${slug(form.title)}.png`, 'The delete confirmation',
+          `The confirmation shown before ${card ? `a **${cell(card.title)}** row` : 'a row'} is deleted.`)
+        : figure(place, 'delete.png')),
       '</Step>',
       '',
     );
@@ -1236,7 +1318,42 @@ export function cpeOverviewGuide(apply: CpeApplyFacts | undefined): string[] {
 export const notesKeyFor = (pg: CpePage): string | undefined =>
   pg.component ? (pg.exportName ? `${pg.component}#${pg.exportName}` : pg.component) : undefined;
 
-export function cpeSubPagesGuide(subs: CpeSubPage[], staged: boolean, notes?: CpeScreenNotes): string[] {
+/**
+ * The drawer a sub-tab's add button opens — but only where that is knowable.
+ *
+ * Source order alone was wrong: "Add peer tunnel" opened "Import peer tunnel"
+ * because the import drawer is declared first. Word-matching the button
+ * against the titles is wrong too, and more dangerously, because it is
+ * confident when it should not be: AntiSpam's Rules tab carries THREE add
+ * buttons — two "Add Rule" opening the domain drawer, and "Add Keyword"
+ * opening "Add keyword rule" — so scoring "Add Rule" against the titles picks
+ * the keyword drawer on the strength of one shared noun, and is simply wrong.
+ * The onClick wiring is what decides, and nothing here can read it.
+ *
+ * So: take the exact title when there is one, take the only Add/Create/New
+ * drawer when there is only one, and otherwise keep source order rather than
+ * guess. A tab with several add buttons and several drawers gets the first,
+ * which is no worse than before and at least is not confidently wrong.
+ */
+function addOpens(addLabel: string | undefined, drawers: Form[]): Form {
+  const title = (f: Form) => (f.title ?? '').toLowerCase();
+  const exact = addLabel && drawers.find((f) => title(f) === addLabel.toLowerCase());
+  if (exact) return exact;
+  const adders = drawers.filter((f) => /^(add|create|new)\b/i.test(f.title ?? ''));
+  return adders.length === 1 ? adders[0] : drawers[0];
+}
+
+export function cpeSubPagesGuide(
+  subs: CpeSubPage[],
+  staged: boolean,
+  notes?: CpeScreenNotes,
+  /**
+   * Where this screen's pictures live. Sub-pages used to pass `undefined`
+   * through to `crudSteps`, so a sub-tabbed screen could never place a drawer
+   * beside its "Add one" step — the shots were captured and rendered nowhere.
+   */
+  place?: ShotPlace,
+): string[] {
   if (!subs.length) return [];
 
   // A form the SHELL renders — the service toggle above the tab strip — is
@@ -1350,15 +1467,15 @@ export function cpeSubPagesGuide(subs: CpeSubPage[], staged: boolean, notes?: Cp
     // add / change / remove walkthrough a whole page does — NAT's two lists
     // lost their steps and examples when the screen was split into tabs.
     const drawerForms = d.forms.filter((f) => !f.inline);
-    const pairs = cardForms(d).length
+    const pairs = notedPairs(d, notes, label) ?? (cardForms(d).length
       ? cardForms(d)
       : drawerForms.length && (d.addLabel || d.rowActions.length)
-        ? [{ card: undefined as CpeCard | undefined, form: drawerForms[0] }]
-        : [];
+        ? [{ card: undefined as CpeCard | undefined, form: addOpens(d.addLabel, drawerForms) }]
+        : []);
     if (pairs.length) {
       for (const { card, form } of pairs) {
         if (pairs.length > 1 && card) L.push(`**${cell(card.title)}**`, '');
-        L.push(...crudSteps(d, card, form, notes, undefined, pairs.length, false, true));
+        L.push(...crudSteps(d, card, form, notes, place, pairs.length, false, true));
       }
     } else {
       if (d.rowActions.length) {

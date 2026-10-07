@@ -42,8 +42,19 @@ export async function withStepFigures(md: string, figures: Record<string, StepFi
     if (!ok) continue;
     const at = out.indexOf(`### ${heading}\n`);
     if (at < 0) continue;
-    const end = out.indexOf('</Step>', at);
-    if (end < 0) continue;
+    // Where this section stops: the next heading of this level or higher, or
+    // the end. A picture must not slide past it into the following section.
+    const nexts = ['\n### ', '\n## ', '\n---\n']
+      .map((m) => out.indexOf(m, at + 1))
+      .filter((i) => i >= 0);
+    const stop = nexts.length ? Math.min(...nexts) : out.length;
+    // Inside a <Step>, the picture goes before its close. A plain section has
+    // no close, and the heading-to-heading span is the whole of it — anchoring
+    // on the next `</Step>` would have dropped the figure into a later step,
+    // so such a heading used to be skipped and its screenshot rendered
+    // nowhere. Fall back to the end of the section instead.
+    const close = out.indexOf('</Step>', at);
+    const end = close >= 0 && close < stop ? close : stop;
     const fig = `<img src="/kb/img/${f.src}" alt=${JSON.stringify(f.alt)} />\n\n*${f.caption}*\n\n`;
     out = out.slice(0, end) + fig + out.slice(end);
   }

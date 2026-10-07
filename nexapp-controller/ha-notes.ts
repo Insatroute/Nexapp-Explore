@@ -44,7 +44,7 @@ const HA_DEVICES: AdminNotes = {
         'Open **Network › High Availability › HA Devices** and press **Set up HA**. The **Set up high availability** panel opens at step 1 of 5.',
         '**Requirements** — read the four site requirements and press **Continue ›**. Nothing is checked here.',
         '**Devices** — choose the **Organization**, then the **Primary device**, then the **Secondary (peer) device**. Choosing each router makes the controller read its interfaces, to fill in the LAN addresses on the next step. **Continue ›** stays grey until all three are chosen.',
-        '**Node config** — check the **Primary LAN IP** and **Secondary LAN IP** (fill them in by hand if a router did not answer — its LAN address, not its management IP), adjust the **Hostname** if you want, and type a **Cluster password**. Press **Continue ›**.',
+        '**Node config** — check the **Primary LAN IP** and **Secondary LAN IP** (fill them in by hand if a router did not answer — its LAN address, not its management IP), adjust the **Hostname** if you want, and type a **Cluster password**. Two routers fresh from the factory often both report the same LAN address (for example `192.168.8.1`); give the secondary its own address in the same subnet, because the pair cannot share one. Press **Continue ›**.',
         '**HA interface** — choose the **HA interface** the routers exchange heartbeats on and type the **Virtual IP (CIDR)**. Press **Continue ›**.',
         '**Review** — check the summary. The panel warns: *This creates the pair and pushes the configuration to both routers. The secondary node reboots.* Press **Create & deploy**.',
         'Wait. The panel shows *Creating the HA pair…*, then *Configuring both nodes… the secondary reboots, so this takes a while.* It cannot be closed while it works. On success it closes with *HA configured on ‹primary› and ‹secondary›.* and the row shows **enabled** / **master**.',
@@ -53,7 +53,13 @@ const HA_DEVICES: AdminNotes = {
         '**This changes both live routers.** There is no dry run and no undo on this page; see *What Create & deploy does* below for each step.',
         '**Create & deploy is two operations.** First the controller saves the pair (the row appears, *unconfigured*), then it configures the routers. If the second part fails, the row stays: the panel stays open with a red message, says *The pair was created but the routers were not configured.*, and the button becomes **Retry setup**, which reuses the saved row. If you close the panel instead, the primary is no longer offered on a new panel — see *When it does not work*.',
       ],
-      shot: 'form-new.png',
+      stepShots: {
+        1: 'setup-requirements.png',
+        2: 'setup-devices.png',
+        3: 'setup-nodes.png',
+        4: 'setup-interface.png',
+        5: 'setup-review.png',
+      },
     },
     {
       title: 'Ask a router for its HA state now',
@@ -188,7 +194,11 @@ const HA_DEVICES: AdminNotes = {
   shotDir: 'ha-devices',
   shots: [
     { file: 'list.png', what: 'The HA devices list with a pair — Device, Organization, Role, Status, VRRP state, Peer, Virtual IP, Last sync and Last polled.', alt: 'The HA devices list' },
-    { file: 'form-new.png', what: 'The Set up high availability panel on the Devices step, with organization, primary and secondary chosen. Taken before Create & deploy is pressed.', alt: 'Setting up an HA pair' },
+    { file: 'setup-requirements.png', what: 'Step 1 of 5, Requirements — the four site requirements: identical hardware, a dedicated LAN interface, the same broadcast domain, and interface monitoring.', alt: 'HA setup step 1, Requirements' },
+    { file: 'setup-devices.png', what: 'Step 2 of 5, Devices — the organization, the primary device and the secondary (peer) device chosen.', alt: 'HA setup step 2, Devices' },
+    { file: 'setup-nodes.png', what: 'Step 3 of 5, Node config — the hostname from the primary’s name, the two LAN addresses on the same subnet, and the cluster password.', alt: 'HA setup step 3, Node config' },
+    { file: 'setup-interface.png', what: 'Step 4 of 5, HA interface — the heartbeat interface read from the primary, its address, and the virtual IP on the same subnet.', alt: 'HA setup step 4, HA interface' },
+    { file: 'setup-review.png', what: 'Step 5 of 5, Review — the pair summary and the warning that the secondary node reboots, just before Create & deploy.', alt: 'HA setup step 5, Review' },
   ],
 };
 

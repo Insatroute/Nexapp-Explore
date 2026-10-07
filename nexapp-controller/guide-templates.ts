@@ -11,6 +11,9 @@ import { readTemplateFacts } from './extract-templates.ts';
 import { describeField } from './read-form-fields.ts';
 import { cell } from './mdx.ts';
 import { shotSection } from './page-shots.ts';
+import { existsSync } from 'node:fs';
+import * as path from 'node:path';
+import { APP_ROOT } from './config.ts';
 
 
 export async function templatesGuide(): Promise<string> {
@@ -46,14 +49,21 @@ export async function templatesGuide(): Promise<string> {
 
   // ---- 4a. the wizard
   // A stepper rather than a numbered list: this is the part of the page someone
-  // reads with the console open beside them, and a list of four long paragraphs
-  // does not show where they are in it.
+  // reads with the console open beside them. Each step is the actions in order,
+  // then the picture of that step — taken on the live console with nothing saved.
+  const fig = (file: string, alt: string, caption: string) =>
+    existsSync(path.join(APP_ROOT, 'public', 'img', 'network', 'templates', file))
+      ? [`<img src="/kb/img/network/templates/${file}" alt=${JSON.stringify(alt)} />`, '', `*${caption}*`, '']
+      : [];
+  const vpnT = vpnPurpose ? cell(vpnPurpose.title) : 'Connect to a VPN';
+  const blankT = blank ? cell(blank.title) : 'Start from blank';
   L.push('### Create one with the wizard', '', '<Steps>', '');
   t.steps.forEach((s, i) => {
     L.push('<Step>', '', `### ${cell(s)}`, '');
     if (i === 0) {
       L.push(
-        'Pick the closest match to what the template is for. Every choice stays editable later, and each one pre-selects a different set of configuration sections.',
+        '1. Open **Network › Configuration › Templates** and press **Add template**.',
+        `2. Pick the card closest to what the template is for. **${vpnT}** is selected when the wizard opens. Every choice stays editable later, and each one pre-selects a different set of configuration sections:`,
         '',
         '<Cards>',
       );
@@ -61,25 +71,46 @@ export async function templatesGuide(): Promise<string> {
         const extra = p.sections.length ? ` Offers ${p.sections.length} sections.` : '';
         L.push(`  <Card title="${cell(p.title)}" description="${cell(p.desc + extra)}" />`);
       }
-      L.push('</Cards>', '');
+      L.push('</Cards>', '', '3. Press **Continue ›**.', '');
+      L.push(...fig('wizard.png', 'Step 1, Purpose', `Step 1 of 4 — Purpose, with ${vpnT} selected.`));
     } else if (i === 1) {
       L.push(
-        'Name the template and say who it is for. The name is required, and **Continue** stays disabled without it. Choose an organization, or leave it shared across all of them. This is also where you say whether it applies to new devices automatically.',
+        '1. **Template name** (required) — what the template is called in the list, for example `Branch VPN access`. Until it is filled in, *Required.* shows under the field and **Continue** stays disabled.',
+        '2. **Organization** — starts at **Shared (all organizations)**, which makes the template available to every organization. Pick one to keep it to that organization.',
+        '3. **Apply automatically?** — **Yes, to new devices** is selected at the start: the template is auto-assigned to every device that registers from now on. Choose **No, assign manually** to attach it to devices yourself.',
+        '4. Press **Continue ›**.',
         '',
       );
+      L.push(...fig('wizard-target.png', 'Step 2, Target', 'Step 2 of 4 — Target: the name filled in, shared across organizations, applying to new devices.'));
     } else if (i === 2) {
       L.push(
-        'Choose the configuration sections the template carries.' +
-          (vpnPurpose
-            ? ` A **${cell(vpnPurpose.title)}** template instead asks for the VPN server it joins, and cannot continue until one is chosen.`
-            : '') +
-          (blank
-            ? ` **${cell(blank.title)}** has nothing pre-selected, so it must carry at least one section before you can continue — an empty configuration is rejected on save.`
-            : ''),
+        `**For a ${vpnT} template** the step is titled **VPN settings** and asks only for what this type needs:`,
+        '',
+        '1. **VPN server** (required) — the server the devices join. If the list is empty, the step says *No VPN servers configured yet* with a link to create one; **Continue** stays disabled until a server is chosen.',
+        '2. **Provisioning** — *Generate a certificate and key per device* is ticked by default, so each device gets its own credentials. Untick it only when the devices already carry credentials issued elsewhere.',
+        '3. Press **Continue ›**.',
         '',
       );
+      L.push(...fig('wizard-settings-vpn.png', 'Step 3, VPN settings', 'Step 3 of 4 — VPN settings: a VPN server chosen, a certificate and key generated per device.'));
+      L.push(
+        '**For the other purposes** the step lists the configuration sections that purpose offers:',
+        '',
+        '1. Tick each section the template should carry. A ticked section opens its real form right below the list, the same form the advanced editor uses.',
+        `2. You can leave everything unticked on **Standard settings** or **Network & interfaces**: the template is then saved with a small starter configuration (NTP on, using \`pool.ntp.org\`, for Standard settings; an empty interface list for Network & interfaces). **${blankT}** has no starter, so it shows every section the editor offers, grouped by category, and needs at least one ticked — until then it says *Choose at least one section* and **Continue** stays disabled.`,
+        '3. Press **Continue ›**.',
+        '',
+      );
+      L.push(...fig('wizard-settings-sections.png', 'Step 3, sections', 'Step 3 of 4 for Standard settings — the sections it offers: General, NTP settings, LEDs, SNMP, TR-069 and Files.'));
     } else {
-      L.push('Confirm what will be created, then choose **Create**.', '');
+      L.push(
+        'Nothing has been saved yet; this step shows what will be created.',
+        '',
+        '1. Check each row: **Purpose**, **Name**, **Organization**, **Auto-apply**, then **VPN server** for a VPN template or **Sections** for the others, and **Type** — *VPN-client* or *Generic*, set by the purpose. **Edit** on a row jumps back to the step that sets it.',
+        '2. With auto-apply on, the note under the table says the template will be pushed to **every new device** (in its organization, if it has one). Devices that already exist are not affected.',
+        '3. Press **Create template**. The wizard confirms with *Template created* and offers **Open advanced editor** and **Back to templates**.',
+        '',
+      );
+      L.push(...fig('wizard-review.png', 'Step 4, Review', 'Step 4 of 4 — Review, just before Create template.'));
     }
     L.push('</Step>', '');
   });
@@ -91,9 +122,12 @@ export async function templatesGuide(): Promise<string> {
     '',
     '**Switch to advanced form** skips the wizard and edits the record itself. It is the right choice when you already know the shape of the configuration, and it is the only way to edit a template once it exists.',
     '',
+    'Its starting values differ from the wizard’s: **Type** starts at *Generic*, and **Enabled by default** (apply to new devices) and **Required** start unticked. Sections are added from the **Configuration menu** tabs (System, Network, Routing, VPN, Firewall, QoS, HA, Security), and **JSON** at the top shows the same configuration as text.',
+    '',
     'Its JSON editor and its forms are two views of one value — editing either updates the other, and the whole thing is validated against the backend schema when you save.',
     '',
   );
+  L.push(...fig('advanced-form.png', 'The advanced form', 'The advanced form for a new template — identity, behaviour, default values and the configuration menu.'));
 
   // ---- 5. fields
   L.push('### Every field on the advanced form', '', '| Field | Required | What it is |', '| --- | --- | --- |');
@@ -167,7 +201,6 @@ export async function templatesGuide(): Promise<string> {
   // ---- 11
   L.push(...(await shotSection('network/templates', [
     { file: 'list.png', what: 'The Templates tab — type, backend, VPN, tags, the Default and Required flags and how many devices each is applied on.', alt: 'The templates list' },
-    { file: 'wizard.png', what: 'Step 1 of the Create template wizard — Purpose: Connect to a VPN, Standard settings, Network and interfaces, or Start from blank.', alt: 'The template wizard' },
     { file: 'backups.png', what: 'The Backup templates tab — per-device configuration snapshots with their organization, source device, source and coverage.', alt: 'Backup templates' },
   ])));
 

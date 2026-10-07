@@ -56,7 +56,12 @@ export interface AdminNotes {
   title: string;
   intro: string[];
   before: string[];
-  tasks: { title: string; steps: string[]; after?: string[]; shot?: string }[];
+  /**
+   * `shot` is one picture after the task; `stepShots` puts pictures inside the
+   * numbered list, after the step with that (0-based) index. Both name files
+   * declared in `shots`.
+   */
+  tasks: { title: string; steps: string[]; after?: string[]; shot?: string; stepShots?: Record<number, string | string[]> }[];
   forms: AdminForm[];
   sections?: { title: string; body: string[] }[];
   verify: string[];

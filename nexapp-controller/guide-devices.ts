@@ -9,6 +9,9 @@
 import { readDeviceFacts } from './extract-devices.ts';
 import { cell } from './mdx.ts';
 import { shotSection, type PageShot } from './page-shots.ts';
+import { existsSync } from 'node:fs';
+import * as path from 'node:path';
+import { APP_ROOT } from './config.ts';
 
 
 export async function devicesGuide(): Promise<string> {
@@ -197,7 +200,7 @@ export async function devicesGuide(): Promise<string> {
 
   // ---- 10b: the dialogs, field by field — hand-written, checked against the
   // drawers named in the footer and the device model's validators.
-  L.push(...DIALOGS);
+  L.push(...withDialogFigures(DIALOGS));
 
   // ---- 11
   L.push(...(await shotSection(SHOT_DIR, SHOTS)));
@@ -256,6 +259,40 @@ const DIALOGS: string[] = [
   'A row’s **⋮ → Delete**, or tick devices and press the **bin** icon. The confirmation says *Its configuration and monitoring history are removed. This cannot be undone.* — but a deleted device **can** be brought back: **⋮** (More device actions) → **Recover deleted** lists recoverable devices, each with **Recover** (*Recovered “‹name›”.*).',
   '',
 ];
+
+/**
+ * A dialog's picture goes after the first paragraph of its section, and only
+ * when the file exists. Taken on the live console with the dialog opened and
+ * cancelled — nothing was imported, applied, regrouped or deleted.
+ */
+const DIALOG_FIGURES: Record<string, { file: string; alt: string; caption: string }[]> = {
+  '### Import devices (CSV)': [{ file: 'import.png', alt: 'The Import devices drawer', caption: 'Import devices — Organization, a CSV file or pasted Rows starting from the name,mac_address header, and the count of rows to import. Import stays grey until an organization is chosen.' }],
+  '### Apply templates': [
+    { file: 'apply-template.png', alt: 'Apply templates, Apply template tab', caption: 'Apply templates with one device ticked — Apply as Add to existing templates, and the organization’s templates with their shared, default and required badges.' },
+    { file: 'apply-backup.png', alt: 'Apply templates, Apply backup template tab', caption: 'The Apply backup template tab — choose one stored backup; Push backup replaces the running configuration over SSH.' },
+  ],
+  '### Change device group': [{ file: 'change-group.png', alt: 'The Change device group drawer', caption: 'Change device group — the Device group picker, starting at No group, and Save group.' }],
+  '### Delete and recover': [{ file: 'delete.png', alt: 'Delete devices confirmation', caption: 'The confirmation for the bin icon, with one device ticked.' }],
+};
+
+function withDialogFigures(lines: string[]): string[] {
+  const out: string[] = [];
+  let pending: { file: string; alt: string; caption: string }[] | null = null;
+  for (const line of lines) {
+    out.push(line);
+    if (DIALOG_FIGURES[line]) { pending = DIALOG_FIGURES[line]; continue; }
+    // The first non-empty line after the heading is the opening paragraph.
+    if (pending && line.trim()) {
+      out.push('');
+      for (const f of pending) {
+        if (!existsSync(path.join(APP_ROOT, 'public', 'img', SHOT_DIR, f.file))) continue;
+        out.push(`<img src="/kb/img/${SHOT_DIR}/${f.file}" alt=${JSON.stringify(f.alt)} />`, '', `*${f.caption}*`, '');
+      }
+      pending = null;
+    }
+  }
+  return out;
+}
 
 // ------------------------------------------------------------- screenshots
 

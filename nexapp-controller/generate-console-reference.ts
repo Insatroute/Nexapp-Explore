@@ -42,6 +42,7 @@ import {
   shotsFor,
     notesKeyFor,
   stagesUci,
+  unmatchedCpeShots,
 } from './guide-cpe.ts';
 import { statusTabGuide } from './guide-status-tab.ts';
 import { trafficGuide } from './guide-traffic.ts';
@@ -53,7 +54,7 @@ import { panelGuides } from './guide-panel.ts';
 import { readReportCatalog } from './extract-report-catalog.ts';
 import { readFirmwareFacts } from './extract-firmware.ts';
 import { policyGuide } from './guide-policy.ts';
-import { shotSection, type Shot } from './shots.ts';
+import { shotSection, stepFigures, type Shot } from './shots.ts';
 import { vpnGuide } from './guide-vpn.ts';
 import { templatesGuide } from './guide-templates.ts';
 import { devicesGuide } from './guide-devices.ts';
@@ -535,6 +536,7 @@ async function main() {
     `console reference: ${sectionDirs.length} sections, ${total} pages ` +
       `(${grounded} grounded, ${gaps.length} gaps)`,
   );
+  for (const f of unmatchedCpeShots()) console.warn(`  ! ${f} is on disk but matched no step or screenshot entry`);
   if (orphanNotes.length) {
     console.warn(
       `\n  ${orphanNotes.length} note(s) in console-descriptions.ts no longer match an operation —\n` +
@@ -668,6 +670,22 @@ async function reportExtras(): Promise<string> {
  */
 const FIRMWARE_SHOTS: Shot[] = [
   {
+    file: 'build-new.png', alt: 'A new build before saving', step: 'Add the build',
+    what: 'A build before saving — **Category**, **Version**, **Upgrade type**, **OS identifier** and **Changelog**. The **Firmware images** panel says “Save the build first”, and the button reads **Create build & add images**: this is the half of the form that exists before the build does.',
+  },
+  {
+    file: 'build-images.png', alt: 'The same build after saving, with its image list', step: 'Upload one image per board type',
+    what: 'The same build after saving — its image list with download and delete, and the upload row: **Choose file**, the board type (**Auto-detect type** by default) and **Upload image**. **Mass upgrade** is at the top right. None of this existed a moment ago, which is why the form is two steps.',
+  },
+  {
+    file: 'mass-upgrade.png', alt: 'The mass upgrade dry run', step: 'Read the dry run before committing',
+    what: '**Mass upgrade** opened on a build. The dry run counts devices on older firmware and matching devices with no firmware record at all, before **Upgrade N matching** or **Upgrade all** — the second number is the one worth reading twice.',
+  },
+  {
+    file: 'device-upgrade.png', alt: 'A single device’s Firmware tab', step: 'Or upgrade a single device',
+    what: 'One device’s **Firmware** tab. The image list shows only images for its board type and organization, with **Force re-install**, **Flash even if the backup fails**, an optional schedule, and the upgrade history below.',
+  },
+  {
     file: 'builds.png', alt: 'The Builds tab',
     what: 'The **Builds** tab. Each row is one firmware version for one category, with the **OS identifier** that decides which hardware it will be offered to — the row reading a dash there is the one that will not auto-match anything.',
   },
@@ -691,6 +709,10 @@ const FIRMWARE_SHOTS: Shot[] = [
 
 async function firmwareExtras(): Promise<string> {
   const f = await readFirmwareFacts();
+  const figures = await stepFigures('firmware', '', FIRMWARE_SHOTS,
+    (m) => console.log(`  firmware: ${m}`));
+  /** The picture for a step, if one was captured for it. */
+  const fig = (title: string) => figures.get(title) ?? [];
   if (!f) return '';
   const L: string[] = [];
 
@@ -732,10 +754,12 @@ async function firmwareExtras(): Promise<string> {
     if (/auto-recognise/i.test(h)) L.push(`The **OS identifier** matters beyond this form: ${cell(h.charAt(0).toLowerCase() + h.slice(1))}`, '');
   }
   L.push(
+    ...fig('Add the build'),
     '</Step>', '',
     '<Step>', '', '### Upload one image per board type', '',
     'Images are added after the build is saved, not while creating it. Each image carries the board types it fits, which is what stops it being offered to hardware it does not suit — pick the board, or let it be detected from the file name.',
     '',
+    ...fig('Upload one image per board type'),
     '</Step>', '', '</Steps>', '',
   );
 
@@ -761,6 +785,7 @@ async function firmwareExtras(): Promise<string> {
   L.push(
     'That gives you two choices: upgrade only the matching devices, or upgrade all of them including the ones with no firmware record. Both counts are shown on the buttons, so you can see the blast radius before choosing.',
     '',
+    ...fig('Read the dry run before committing'),
     '</Step>', '',
     '<Step>', '', '### Watch it run', '',
     f.massNote ? cell(f.massNote) : 'Each device is flashed and reboots.',
@@ -771,6 +796,7 @@ async function firmwareExtras(): Promise<string> {
     '<Step>', '', '### Or upgrade a single device', '',
     `For one device, skip all of this: open it from **Network › Devices** and use its **Firmware** tab. Same images, same flags, one device.`,
     '',
+    ...fig('Or upgrade a single device'),
     '</Step>', '', '</Steps>', '',
   );
 
@@ -1304,7 +1330,8 @@ async function emitCpe(): Promise<number> {
         L.splice(at < 0 ? L.length : at, 0, ...intro);
       }
 
-      L.push(...cpeSubPagesGuide(subs, staged, notesKeyFor(pg) ? CPE_NOTES[notesKeyFor(pg)!] : undefined));
+      L.push(...cpeSubPagesGuide(subs, staged, notesKeyFor(pg) ? CPE_NOTES[notesKeyFor(pg)!] : undefined,
+        { dir: shotDir, have, shots }));
 
       L.push('## How it reaches the router', '');
       if (pg.admin?.tab) {

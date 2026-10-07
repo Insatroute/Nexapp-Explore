@@ -827,6 +827,9 @@
   "cpe:CpeSecIpsPage.jsx": {
     "frontend/src/components/cpe/CpeSecIpsPage.jsx": "43909b2cb15756e2"
   },
+  "cpe:CpeOspfPage.jsx": {
+    "frontend/src/components/cpe/CpeOspfPage.jsx": "0a0a2886ec03db19"
+  },
   "cpe:CpeSecAntiSpamPage.jsx": {
     "frontend/src/components/cpe/CpeSecAntiSpamPage.jsx": "1783b3e1678eb109"
   },
@@ -835,6 +838,9 @@
   },
   "cpe:CpeVpnOvpnTunnelPage.jsx": {
     "frontend/src/components/cpe/CpeVpnOvpnTunnelPage.jsx": "4f39eb26d2cb3f33"
+  },
+  "cpe:CpeVpnTunnelsPage.jsx#CpeVpnIpsecTunnelPage": {
+    "frontend/src/components/cpe/CpeVpnTunnelsPage.jsx": "974765390d9d7475"
   },
   "cpe:CpeVpnTunnelsPage.jsx#CpeVpnWgTunnelPage": {
     "frontend/src/components/cpe/CpeVpnTunnelsPage.jsx": "974765390d9d7475"

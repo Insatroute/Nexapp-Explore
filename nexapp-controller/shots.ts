@@ -38,6 +38,17 @@ export interface Shot {
    * Use quotes and bold instead of either.
    */
   what: string;
+  /**
+   * Place this picture inside the numbered step with exactly this heading,
+   * instead of in the Screenshots section at the foot of the page.
+   *
+   * A step shot earns its place only where the step is a DIFFERENT screen. The
+   * Policy Engine's steps are sections of one scrolling drawer, so a picture
+   * per step would be the same drawer at eight scroll positions; Firmware's
+   * are genuinely different screens, because the image-upload panel does not
+   * exist until the build is saved.
+   */
+  step?: string;
 }
 
 /**
@@ -58,22 +69,56 @@ export async function shotSection(
   for (const f of have) {
     if (!shots.some((s) => s.file === f)) warn(`${rel}/${f} is not declared, so it is never shown`);
   }
-  const L = [`${heading} Screenshots`, ''];
-  const placed = shots.filter((s) => have.has(s.file));
-  const missing = shots.filter((s) => !have.has(s.file));
+  const own = shots.filter((s) => !s.step);
+  const placed = own.filter((s) => have.has(s.file));
+  const missing = own.filter((s) => !have.has(s.file));
 
+  // A reader cannot act on a screenshot we have not taken, and saying so on
+  // the page put a warning triangle, and our own talk of credentials and
+  // production data, in front of someone trying to configure a router. The
+  // outstanding list is for whoever is capturing, so it goes to the build log
+  // where they will see it, and a page with no pictures simply has no
+  // Screenshots section.
+  for (const s of missing) warn(`${rel}/${s.file} not captured yet — ${s.what}`);
+  if (!placed.length) return [];
+
+  const L = [`${heading} Screenshots`, ''];
   for (const s of placed) {
     L.push(`<img src="/kb/img/${url}/${s.file}" alt=${JSON.stringify(s.alt)} />`, '', `*${s.what}*`, '');
   }
-  if (missing.length) {
-    L.push(
-      `<Callout type="warn">${placed.length ? '' : 'None yet. '}` +
-        `Screenshots have to be captured from a running controller rather than generated. ` +
-        `Drop ${missing.length === 1 ? 'this' : 'these'} into \`${rel}/\` and ${missing.length === 1 ? 'it appears' : 'each appears'} here on the next build.</Callout>`,
-      '',
-      ...missing.map((s) => `- \`${s.file}\` — ${s.what}`),
-      '',
-    );
-  }
   return L;
+}
+
+/**
+ * The step-placed pictures for one page, keyed by the step heading they belong
+ * inside. A caller renders `map.get(title) ?? []` after the step's body.
+ *
+ * A step naming a file that is not on disk is reported rather than rendered,
+ * for the same reason an undeclared image is: an empty figure is worse than no
+ * figure, and silence is worse than either.
+ */
+export async function stepFigures(
+  root: string,
+  dir: string,
+  shots: Shot[],
+  warn: (m: string) => void,
+): Promise<Map<string, string[]>> {
+  const url = dir ? `${root}/${dir}` : root;
+  const rel = path.join('public', 'img', url);
+  const have = new Set(await readdir(path.join(APP_ROOT, rel)).catch(() => [] as string[]));
+  const out = new Map<string, string[]>();
+  for (const s of shots) {
+    if (!s.step) continue;
+    if (!have.has(s.file)) {
+      warn(`${rel}/${s.file} not captured yet — ${s.what}`);
+      continue;
+    }
+    out.set(s.step, [
+      '',
+      `<img src="/kb/img/${url}/${s.file}" alt=${JSON.stringify(s.alt)} />`,
+      '',
+      `*${s.what}*`,
+    ]);
+  }
+  return out;
 }

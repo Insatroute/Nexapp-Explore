@@ -392,7 +392,8 @@ export async function renderNotes(n: AdminNotes, warn: (m: string) => void, root
   // Pictures no step refers to — the page as it opens, or a read-only page's
   // only shot — belong under the introduction.
   for (const sh of n.shots) {
-    if (!n.tasks.some((t) => t.shot === sh.file)) L.push(...figure(root, n.shotDir, have, n.shots, sh.file));
+    const inStep = n.tasks.some((t) => Object.values(t.stepShots ?? {}).flat().includes(sh.file));
+    if (!n.tasks.some((t) => t.shot === sh.file) && !inStep) L.push(...figure(root, n.shotDir, have, n.shots, sh.file));
   }
 
   if (n.before.length) {
@@ -403,7 +404,18 @@ export async function renderNotes(n: AdminNotes, warn: (m: string) => void, root
 
   for (const t of n.tasks) {
     L.push(`### ${t.title}`, '');
-    t.steps.forEach((s, i) => L.push(`${i + 1}. ${s}`));
+    t.steps.forEach((s, i) => {
+      L.push(`${i + 1}. ${s}`);
+      // A step's own pictures, indented so they stay inside that list item and
+      // the numbering carries on. Declared-but-missing files are reported, not
+      // drawn as empty figures.
+      for (const file of [t.stepShots?.[i] ?? []].flat()) {
+        if (!n.shots.some((x) => x.file === file)) { warn(`${t.title} step ${i + 1}: ${file} is not declared in shots`); continue; }
+        const fig = figure(root, n.shotDir, have, n.shots, file);
+        if (!fig.length) { warn(`public/img/${root}/${n.shotDir}/${file} not captured yet (step ${i + 1} of ${t.title})`); continue; }
+        L.push('', ...fig.map((x) => (x ? `   ${x}` : '')));
+      }
+    });
     L.push('');
     for (const a of t.after ?? []) L.push(a, '');
     L.push(...figure(root, n.shotDir, have, n.shots, t.shot));
@@ -450,16 +462,12 @@ export async function renderNotes(n: AdminNotes, warn: (m: string) => void, root
     L.push('');
   }
 
-  const missing = n.shots.filter((s) => !have.has(s.file));
-  if (missing.length) {
-    L.push(
-      '## Screenshots',
-      '',
-      `<Callout type="warn">${missing.length === n.shots.length ? 'None captured yet. Screenshots have to come from a running controller, so they are taken by hand rather than generated. ' : ''}Drop these into \`public/img/${root}/${n.shotDir}/\` and each appears beside the step it illustrates on the next build.</Callout>`,
-      '',
-    );
-    for (const s of missing) L.push(`- \`${s.file}\` — ${s.what}`);
-    L.push('');
+  // The outstanding list is for whoever is capturing, not for the reader: a
+  // warning triangle over a screenshot nobody has taken is noise to someone
+  // trying to configure a router, and it leaked our own talk of credentials
+  // and production data onto a published page. Reported at build time instead.
+  for (const s of n.shots.filter((x) => !have.has(x.file))) {
+    warn(`public/img/${root}/${n.shotDir}/${s.file} not captured yet — ${s.what}`);
   }
 
   // Notes are prose, and prose says things like "Invalid param in <key>". MDX

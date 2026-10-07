@@ -74,7 +74,14 @@ const FABRIC: AdminNotes = {
         'Changing **Organization** after picking devices clears every device choice. The device list refreshes every 15 seconds; a router that becomes unavailable meanwhile is dropped with *No longer available, removed from this topology: …*.',
         'Creating also adds a path monitor named **Default Health Check** (ping to `8.8.8.8` every 1000 ms) to the topology.',
       ],
-      shot: 'wizard.png',
+      stepShots: {
+        1: 'wizard-basics.png',
+        2: ['wizard-hub-choose.png', 'wizard-hub.png'],
+        4: ['wizard-spokes-choose.png', 'wizard-spokes.png'],
+        5: 'wizard-encryption.png',
+        6: 'wizard-policy.png',
+        7: 'wizard-review.png',
+      },
     },
     {
       title: 'Compute, validate and deploy',
@@ -333,7 +340,14 @@ const FABRIC: AdminNotes = {
   shotDir: 'sd-wan-fabric',
   shots: [
     { file: 'list.png', what: 'The SD-WAN Topologies list — status badges, overlay subnet, device, hub and spoke counts, and feature flags.', alt: 'The SD-WAN Fabric list' },
-    { file: 'wizard.png', what: 'The New SD-WAN topology wizard on the Hub step — the DC Primary Hub slot with its WAN member table.', alt: 'The topology wizard' },
+    { file: 'wizard-basics.png', what: 'Step 1, Basics — topology name and organization, Hub & Spoke chosen, full mesh off, and the overlay network defaults: 10.254.0.0/24, MTU 1400, split-tunnel breakout, nsbond datapath.', alt: 'Wizard step 1, Basics' },
+    { file: 'wizard-hub-choose.png', what: 'Step 2, Hub — the Choose a device drawer for the DC Primary Hub, listing the organization’s routers.', alt: 'Choosing the hub device' },
+    { file: 'wizard-hub.png', what: 'Step 2, Hub — the chosen DC Primary Hub with its detected WAN members, the Hub public endpoint field, and the DC high availability and Disaster recovery switches.', alt: 'Wizard step 2, Hub' },
+    { file: 'wizard-spokes-choose.png', what: 'Step 3, Spokes — the Choose spoke devices drawer with one router ticked; the button reads Use 1 devices.', alt: 'Choosing spoke devices' },
+    { file: 'wizard-spokes.png', what: 'Step 3, Spokes — the chosen spoke with its detected WAN member, and Remove to drop it.', alt: 'Wizard step 3, Spokes' },
+    { file: 'wizard-encryption.png', what: 'Step 4, Encryption — the Session mode cards with Bonded (Auto) selected, the cipher on AES-256-GCM, and forward error correction off.', alt: 'Wizard step 4, Encryption' },
+    { file: 'wizard-policy.png', what: 'Step 5, Policy Engine — BGP, OSPF and adaptive QoS switched off, and the four Performance SLA dropdowns on Clone all global templates.', alt: 'Wizard step 5, Policy Engine' },
+    { file: 'wizard-review.png', what: 'Step 6, Review — the Basics and Devices summary, each row with Edit; Create topology is at the bottom of the page.', alt: 'Wizard step 6, Review' },
     { file: 'detail.png', what: 'A topology’s page — the five tiles, the Compute, Validate, Deploy and Rollback bar, and the Devices tab.', alt: 'A topology’s detail page' },
   ],
 };

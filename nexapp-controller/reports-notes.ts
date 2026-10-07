@@ -59,7 +59,12 @@ const REPORTS: AdminNotes = {
         '**Next** checks each step before moving on: *Give the report a name.*, *Select at least one report to combine.*, *Select at least one column.*',
         'The device list shows devices in your organizations, the first 500 by name. If it cannot load, the wizard says *Device list unavailable (…). You can still save for all devices.*',
       ],
-      shot: 'form-new.png',
+      stepShots: {
+        1: 'custom-reports.png',
+        2: 'custom-columns.png',
+        3: 'custom-devices.png',
+        4: 'custom-review.png',
+      },
     },
     {
       title: 'Change or delete a custom report',
@@ -160,7 +165,10 @@ const REPORTS: AdminNotes = {
   shotDir: 'reports',
   shots: [
     { file: 'list.png', what: 'The Reports page: the three tiles, the Reports and Custom tabs, the category buttons, the search row and the report cards.', alt: 'The Reports page' },
-    { file: 'form-new.png', what: 'The custom report wizard on its first step: Report name and the reports to combine, grouped by category.', alt: 'Building a custom report' },
+    { file: 'custom-reports.png', what: 'Step 1 of 4, Reports — the report name filled in and two reports ticked, from the reports grouped by category.', alt: 'Custom report step 1, Reports' },
+    { file: 'custom-columns.png', what: 'Step 2 of 4, Columns — the columns of each chosen report; Device Name is required and stays ticked.', alt: 'Custom report step 2, Columns' },
+    { file: 'custom-devices.png', what: 'Step 3 of 4, Devices — the list searched for Dev and two devices ticked, each shown with its organization.', alt: 'Custom report step 3, Devices' },
+    { file: 'custom-review.png', what: 'Step 4 of 4, Review — name, reports, columns and devices, each with Change, just before Save report.', alt: 'Custom report step 4, Review' },
     { file: 'schedule-form.png', what: 'The New schedule drawer: Report, Recipients, Frequency, Send time, Start date, Report range, Format, Email template and Email subject.', alt: 'Scheduling a report' },
   ],
 };

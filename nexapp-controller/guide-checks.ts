@@ -12,6 +12,7 @@
  */
 import { readChecksFacts } from './extract-checks.ts';
 import { cell } from './mdx.ts';
+import { withStepFigures } from './page-shots.ts';
 
 
 /** `${chk.check_type_label}` reads as a placeholder, not as code. */
@@ -165,14 +166,15 @@ export async function checksGuide(): Promise<string> {
   );
 
   L.push(
-    '### Screenshots',
-    '',
-    '<Callout type="warn">None yet. Screenshots cannot be generated from the source the rest of this page is read from — they have to be captured from a running controller, which needs credentials and a decision about putting production data in the repository. Until that is set up, this section is deliberately empty rather than quietly missing.</Callout>',
     '',
     '---',
     '',
     '<small>Read from: `components/DeviceChecksPanel.jsx` — its About card, the add form’s hint and placeholder, the Active control’s own wording, the delete confirmation, and the leading note recording which fields it edits.</small>',
     '',
   );
-  return L.filter((x) => x !== undefined).join('\n');
+  return withStepFigures(L.filter((x) => x !== undefined).join('\n'), {
+    'Open the Checks tab': { src: 'network/device-detail/checks.png', alt: 'The Checks tab', caption: 'The Checks tab — Add a check on the left; on the right each check with its Active box, Check type and delete button, and the count of active checks.' },
+    'Choose a check type': { src: 'network/device-detail/checks-add.png', alt: 'The check type picker', caption: 'The Check type picker open — it lists only the types this device does not have yet, here a single one.' },
+    'Read the confirmation': { src: 'network/device-detail/checks-delete.png', alt: 'Delete check confirmation', caption: 'The confirmation shown before a check is deleted.' },
+  });
 }

@@ -10,6 +10,7 @@
 import { readDeviceDetailFacts } from './extract-device-detail.ts';
 import { readTabFields } from './extract-tab-fields.ts';
 import { cell } from './mdx.ts';
+import { withStepFigures } from './page-shots.ts';
 
 
 export async function deviceDetailGuide(): Promise<string> {
@@ -207,9 +208,6 @@ export async function deviceDetailGuide(): Promise<string> {
 
   // ---- 11
   L.push(
-    '### Screenshots',
-    '',
-    '<Callout type="warn">None yet. Screenshots cannot be generated from the source the rest of this page is read from — they have to be captured from a running controller, which needs credentials and a decision about putting production data in the repository. Until that is set up, this section is deliberately empty rather than quietly missing.</Callout>',
     '',
   );
 
@@ -219,5 +217,7 @@ export async function deviceDetailGuide(): Promise<string> {
     '<small>Read from: the `TABS` literal, the header’s identity strip, its readout labels, the SIM chips’ own tooltips, the rail’s button tooltips, the port-map legend and the interface table in `pages/DeviceDetail.jsx`.</small>',
     '',
   );
-  return L.join('\n');
+  return withStepFigures(L.join('\n'), {
+    'Start on Summary': { src: 'network/device-detail/summary.png', alt: 'The Summary tab', caption: 'The Summary tab — the Health gauge with each check’s state, the port map and Interfaces table with a Path label per interface, and the Location map.' },
+  });
 }

@@ -12,7 +12,7 @@
  */
 import { readVpnFacts } from './extract-vpn.ts';
 import { cell } from './mdx.ts';
-import { shotSection } from './page-shots.ts';
+import { shotSection, withStepFigures, type StepFigure } from './page-shots.ts';
 
 
 export async function vpnGuide(): Promise<string> {
@@ -268,5 +268,16 @@ export async function vpnGuide(): Promise<string> {
     '<small>Read from: `BACKENDS` in `pages/VpnList.jsx`, copied there verbatim from `VPN_BACKENDS` in the Django settings; `BACKEND_NEEDS`, `STARTER_CONFIG`, the field labels and hints, the save path and its error handling in `pages/VpnForm.jsx`; and the VPN-client type in `pages/TemplateForm.jsx`.</small>',
     '',
   );
-  return L.join('\n');
+  // Pictures inside the create steps, taken on the live console with nothing
+  // saved. One step can carry several, so the helper runs once per picture.
+  let md = L.join('\n');
+  const F = 'Fill in what the backend requires';
+  const figs: Record<string, StepFigure>[] = [
+    { [F]: { src: 'network/vpn-servers/form-openvpn.png', alt: 'New VPN server, OpenVPN', caption: 'OpenVPN — a Certificate authority is required and the Server certificate is generated from it; the Requirements card on the right says what this backend needs, and Save stays grey until it is met.' } },
+    { [F]: { src: 'network/vpn-servers/form-wireguard.png', alt: 'New VPN server, WireGuard', caption: 'WireGuard — no certificate authority; a Subnet is required instead, with the internal IP chosen from it.' } },
+    { [F]: { src: 'network/vpn-servers/form-management-plane.png', alt: 'New VPN server, Management Plane', caption: 'Management Plane — the Host is the ZeroTier controller API with its port, and a Subnet and a Webhook AuthToken are required.' } },
+    { 'Adjust the configuration': { src: 'network/vpn-servers/json.png', alt: 'The JSON configuration window', caption: 'JSON at the top right opens the configuration, here the seed for WireGuard — validated against the backend schema when you save.' } },
+  ];
+  for (const fig of figs) md = await withStepFigures(md, fig);
+  return md;
 }

@@ -22,7 +22,7 @@ import { readPolicyTab, type PolicyField, type PolicySection } from './extract-p
 import { readFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { CONTROLLER } from './config.ts';
-import { shotSection, type Shot } from './shots.ts';
+import { shotSection, stepFigures, type Shot } from './shots.ts';
 import { cell } from './mdx.ts';
 
 /**
@@ -49,10 +49,16 @@ const POLICY_SHOTS: Record<string, Shot[]> = {
       what: 'Scope first, then the service. **RIP Service** is the only toggle here that starts **on**: the daemon ships installed but switched off, and this is what starts it.' },
   ],
   bgp: [
+    { file: 'step-bgp-timers.png', alt: 'The BGP timers section', step: 'BGP timers',
+      what: 'Further down the same drawer — **BGP timers** (keepalive 60, hold time 180), **Advanced options**, **BFD**, and **Enabled**. This one picture covers all three of the sections below it, because they are the same drawer scrolled on.' },
+    { file: 'step-create.png', alt: 'The record collections at the foot of the BGP drawer', step: 'Add its records',
+      what: 'The bottom of the drawer — **Neighbors**, **Networks**, **Prefix Lists** and **Route Maps**, each with its own **Add**, above **Create**.' },
     { file: 'form-new.png', alt: 'The New BGP drawer',
       what: '**Router ID** and **Router AS** carry their own examples — dotted-quad, and an AS in the 1 to 4294967295 range. Neither is required, so a policy can be saved without either.' },
   ],
   ospf: [
+    { file: 'step-create.png', alt: 'The record collections at the foot of the OSPF drawer', step: 'Add its records',
+      what: 'The bottom of the drawer — **Default route advertisement**, **BFD** and **Enabled**, then the **Networks** and **Interfaces** records, each with its own **Add**, above **Create**.' },
     { file: 'form-new.png', alt: 'The New OSPF drawer',
       what: 'The same scope block as the others, then **Router ID** — which here says what BGP’s does not: leave it empty and the router detects one itself.' },
   ],
@@ -61,10 +67,14 @@ const POLICY_SHOTS: Record<string, Shot[]> = {
       what: 'The shortest policy in the section. **Enabled** starts on, and the warning under it is the one to read: switching PIM on or off restarts the routing daemons, which takes up to about 20 seconds.' },
   ],
   vrf: [
+    { file: 'step-open.png', alt: 'The New VRF drawer', step: 'Open the form',
+      what: 'VRF Name and VRF ID are required, Table ID defaults to 1000 plus the VRF ID, and unlike every other form in this section a **Device** must be picked. **Interfaces** lists the interfaces to bind to the VRF, and **Internet access** starts on.' },
     { file: 'form-new.png', alt: 'The New VRF drawer',
       what: 'The exception to the no-device-picker rule: **Device** is required, so a VRF is always bound to one router. **Table ID** left blank becomes 1000 plus the VRF ID, which is what the router itself does.' },
   ],
   sla: [
+    { file: 'step-open.png', alt: 'The Performance SLA sub-tabs', step: 'Open the form',
+      what: 'Performance SLA is four sub-tabs — **Path Monitors**, **SLA Thresholds**, **SLA Settings** and **Tenants** — and **New** opens the form for whichever one you are on. Here, a path monitor.' },
     { file: 'form-new.png', alt: 'The New Performance SLA drawer',
       what: 'A path monitor: what to probe, how often, and how many results in a row decide a change of state. **Failures before down** is 5 and **Successes before up** is 10 — deliberately asymmetric, so a flapping link is not brought back eagerly.' },
     { file: 'thresholds.png', alt: 'The New SLA Thresholds drawer',
@@ -175,6 +185,8 @@ export async function policyGuide(key: string): Promise<string> {
   const scope = all.find((f) => f.name === 'is_global');
   const enabled = all.find((f) => f.name === 'enabled');
   const L: string[] = [];
+  const figures = await stepFigures('policy', key, POLICY_SHOTS[key] ?? [],
+    (m) => console.log(`  policy ${key}: ${m}`));
 
   L.push('', `## Configuring ${t.label}`, '');
   L.push(
@@ -206,7 +218,7 @@ export async function policyGuide(key: string): Promise<string> {
   // ---- 4. steps
   L.push('### Create one, step by step', '', '<Steps>', '');
   const step = (title: string, body: string) =>
-    L.push('<Step>', '', `### ${title}`, '', body, '', '</Step>', '');
+    L.push('<Step>', '', `### ${title}`, '', body, ...(figures.get(title) ?? []), '', '</Step>', '');
 
   step(
     'Open the form',

@@ -11,6 +11,7 @@
  */
 import { readTrafficFacts } from './extract-traffic.ts';
 import { cell } from './mdx.ts';
+import { withStepFigures } from './page-shots.ts';
 
 
 /** `apps` -> the panel heading a reader actually sees. */
@@ -132,6 +133,32 @@ export async function trafficGuide(): Promise<string> {
     '',
   );
 
+  // ---- Metrics
+  //
+  // NOT read from source: DeviceTrafficPanel's SUBS has five entries and no
+  // Metrics, yet the deployed controller shows one. Described from captures of
+  // the running system instead, which is why this section is written by hand
+  // and will not follow the code the way the rest of this page does. Revisit
+  // once the checkout matches what is deployed.
+  L.push(
+    '### The Metrics view',
+    '',
+    'A different kind of question from the rest of the tab: not what traffic the device carried, but how the device itself was coping while it carried it. The two read together — a spike in the hourly chart means something different if the processor was flat at the time than if it was pinned.',
+    '',
+    'Its range bar is its own: **1h**, **6h**, **24h**, **7d** and **30d**, with **Auto** to keep refreshing. It does not follow the Today / Last 7 Days presets the other views use, so moving between them does not carry your range across.',
+    '',
+    'Under **System**: **CPU usage** as a percentage, **System load** over one, five and fifteen minutes, **Total processes**, and **RAM usage** split into used and free.',
+    '',
+    'Read-only, like the rest of the tab.',
+    '',
+    '### The per-interface charts',
+    '',
+    'Below the system charts, one **Network interface traffic** chart per interface — `br-lan`, `eth0`, `eth1`, `eth2`, `oobm0` — each plotting download against upload.',
+    '',
+    'Then a combined **Network packets** chart, overlaying the inbound rate of every interface on one axis. That one is worth reading first when a device looks busy without obvious cause: it shows which interface the packets are arriving on, which the per-interface charts can only answer one at a time.',
+    '',
+  );
+
   // ---- read-only note
   L.push(
     '### Nothing is configured here',
@@ -159,9 +186,6 @@ export async function trafficGuide(): Promise<string> {
 
   // ---- 11
   L.push(
-    '### Screenshots',
-    '',
-    '<Callout type="warn">None yet. Screenshots cannot be generated from the source the rest of this page is read from — they have to be captured from a running controller, which needs credentials and a decision about putting production data in the repository. Until that is set up, this section is deliberately empty rather than quietly missing.</Callout>',
     '',
   );
 
@@ -171,5 +195,16 @@ export async function trafficGuide(): Promise<string> {
     '<small>Read from: `SUBS` and `DETAIL_PANELS` in `components/DeviceTrafficPanel.jsx`; `PRESETS`, `KINDS` and `appLabel` in `components/traffic/trafficModel.js`.</small>',
     '',
   );
-  return L.filter((x) => x !== '').length ? L.join('\n') : '';
+  if (!L.filter((x) => x !== '').length) return '';
+  return withStepFigures(L.join('\n'), {
+    'The Metrics view': { src: 'network/device-detail/metrics-system.png', alt: 'The Metrics view, system charts', caption: 'The **System** charts over six hours — CPU usage, System load at one, five and fifteen minutes, Total processes, and RAM usage split into used and free. The step in RAM is the kind of change this view exists to make visible.' },
+    'The per-interface charts': { src: 'network/device-detail/metrics-interfaces.png', alt: 'The Metrics view, per-interface charts', caption: 'One chart per interface, each plotting download against upload, with the combined **Network packets** chart overlaying every interface on one axis.' },
+    // A populated device, to sit beside the empty one below: the two together
+    // say what the view looks like working and what it looks like with
+    // nothing to show, which is the question a reader actually arrives with.
+    'Read the totals': { src: 'network/device-detail/traffic-live.png', alt: 'Traffic Summary for a device with traffic', caption: 'Traffic Summary on a device with data. **Total traffic** is the figure for the whole range; **Hourly traffic** shows how it was spread — here one tall bar near midday against a flat remainder, which is the pattern the two panels exist to separate.' },
+    'Read the breakdowns': { src: 'network/device-detail/traffic-breakdowns.png', alt: 'The Applications and Remote hosts breakdowns', caption: 'The **Applications** and **Remote hosts** panels, each totalling the same 621 KB as the ring above them. **Unknown** taking 503 KB of 621 KB is normal rather than a fault — it is traffic DPI could not classify, and it is still counted.' },
+    'Checking what you are seeing': { src: 'network/device-detail/traffic-realtime.png', alt: 'The Real-Time Traffic view', caption: 'The **Real-Time Traffic** view, which answers a different question: the last snapshot rather than a range. **Top protocols** here names raw protocol numbers where it has no name for them — Protocol 196 is the bulk of this device’s traffic.' },
+    'Choose a range': { src: 'network/device-detail/traffic-range.png', alt: 'Traffic Summary for the last 7 days', caption: 'Traffic Summary with Last 7 Days chosen — the range shown at the top right, then Total traffic, Hourly traffic and the Applications, Remote hosts, Protocols and Clients breakdowns. This device recorded no traffic in that period, which is how an empty range looks.' },
+  });
 }

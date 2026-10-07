@@ -50,6 +50,14 @@ export interface CpeScreenNotes {
    * the kit's RowActions, say. Printed after the add steps, `## title` each.
    */
   sections?: Array<{ title: string; body: string[] }>;
+  /**
+   * Which drawer each add button opens, where one tab has several and the
+   * extractor cannot tell them apart (it reads one add label per tab). Checked
+   * against the component's onClick wiring and the live screen. `tab` is the
+   * sub-tab label (omit on a screen without sub-tabs), `list` the card the
+   * button sits on, `form` the drawer's exact title.
+   */
+  addButtons?: Array<{ tab?: string; list: string; button: string; form: string }>;
 }
 
 export const CPE_NOTES: Record<string, CpeScreenNotes> = {
@@ -1123,8 +1131,22 @@ export const CPE_NOTES: Record<string, CpeScreenNotes> = {
       ['There is no way to enter an Oinkcode', 'The subscription-key form exists in the code but nothing on this screen opens it.', 'Community rules are used; the key cannot be set from the controller yet.'],
     ],
   },
+  'CpeOspfPage.jsx': {
+    from: 'frontend/src/components/cpe/CpeOspfPage.jsx — the Areas card’s Add Area (setNetDrawer → Add OSPF area) and the Interfaces card’s Add Interface (setIfDrawer → Add OSPF interface)',
+    addButtons: [
+      { list: 'Areas', button: 'Add Area', form: 'Add OSPF area' },
+      { list: 'Interfaces', button: 'Add Interface', form: 'Add OSPF interface' },
+    ],
+  },
   'CpeSecAntiSpamPage.jsx': {
     from: 'frontend/src/components/cpe/CpeSecAntiSpamPage.jsx — TABS and their inline sections, SettingsDrawer, KeywordDrawer, DomainDrawer, ScoreDrawer, DkimDrawer, IdentityDrawer, ProtectedDomainDrawer, ProfileDrawer (antispam/action), BayesSummaryCard, the quarantine and statistics tabs',
+    addButtons: [
+      { tab: 'Rules', list: 'Trusted Domains', button: 'Add Rule', form: 'Add domain' },
+      { tab: 'Rules', list: 'Blocked Domains', button: 'Add Rule', form: 'Add domain' },
+      { tab: 'Rules', list: 'Keyword Rules', button: 'Add Keyword', form: 'Add keyword rule' },
+      { tab: 'Profiles', list: 'NexGuard profiles', button: 'Add profile', form: 'Add AntiSpam profile' },
+      { tab: 'Profiles', list: 'Action profiles', button: 'Add profile', form: 'Add Action profile' },
+    ],
     fields: {
       'Settings › Anti-Spam Settings': {
         'Relay Host': {
@@ -1372,6 +1394,23 @@ export const CPE_NOTES: Record<string, CpeScreenNotes> = {
       ['*A shared key is required — both ends need the same one*', 'A new P2P server tunnel has no key.', 'Keep the generated key, or paste one.'],
       ['*That file is not valid JSON* when importing', 'The file is not a NexappOS client configuration.', 'Use the JSON exported by the other NexappOS router, or set the client up by hand with **Add client tunnel**.'],
       ['There is nowhere to export a client configuration', 'This screen has no export action, although the server tab mentions one.', 'Configure the client end by hand with the server’s address, port, networks and key.'],
+    ],
+  },
+  'CpeVpnTunnelsPage.jsx#CpeVpnIpsecTunnelPage': {
+    from: 'frontend/src/components/cpe/CpeVpnTunnelsPage.jsx — IPSEC_STEPS, STEP_FIELDS and next() (each Next checks only that part’s fields), the three step bodies, the generated/custom key switch, and the Previous / Add tunnel buttons',
+    sections: [
+      {
+        title: 'The three parts of the Add IPsec tunnel form',
+        body: [
+          'The **Add IPsec tunnel** drawer is split into **Connection**, **Authentication** and **Encryption**. **Next** moves on only when the part you are on is complete, **Previous** goes back without losing anything, and **Add tunnel** appears on the last part.',
+          '**1. Connection** — **Status** and **Route-based** (both on), **Tunnel name**, **WAN IP address** (pick the WAN the tunnel is built from), **Remote IP address**, **Local networks** and **Remote networks** (**Add network** for more than one), and the optional **Local identifier** and **Remote identifier**. A missing required field stops **Next** and shows *Required* under it:',
+          '<img src="/kb/img/cpe/vpn/ipsec/form-validation.png" alt="A required field left empty" />\n\n*Next pressed with no WAN chosen — the form stays on Connection and marks WAN IP address as Required.*',
+          '**2. Authentication** — the **Pre-shared key**: **Use generated key** (the default, with a copy button) or **Use custom key** to type the one the peer already uses. Then **IPsec compression**, **MOBIKE**, the **Dead Peer Detection Action** and **DPD interval (seconds)**, **IKE keying retries (0 = infinite)** and **NAT Traversal (NAT-T)**.',
+          '<img src="/kb/img/cpe/vpn/ipsec/form-auth.png" alt="Add IPsec tunnel, Authentication" />\n\n*Authentication — a generated pre-shared key (hidden here), MOBIKE and NAT-T on, DPD restart every 30 seconds, 3 keying retries.*',
+          '**3. Encryption** — **IKE version** and **IKE Mode**, then **Phase 1 (IKE)** and **Phase 2 (ESP)**, each with an encryption algorithm, an integrity algorithm, a Diffie-Hellman group and a key lifetime. Both ends must use the same proposals. Press **Add tunnel** to save.',
+          '<img src="/kb/img/cpe/vpn/ipsec/form-encryption.png" alt="Add IPsec tunnel, Encryption" />\n\n*Encryption — IKEv2 in main mode, AES 256 with SHA256 and DH-14 for both phases, a 3600-second IKE key lifetime.*',
+        ],
+      },
     ],
   },
   'CpeVpnTunnelsPage.jsx#CpeVpnWgTunnelPage': {

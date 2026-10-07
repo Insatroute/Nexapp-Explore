@@ -13,6 +13,9 @@
  */
 import { readTabFields, type TabFields } from './extract-tab-fields.ts';
 import { cell } from './mdx.ts';
+import { existsSync } from 'node:fs';
+import * as path from 'node:path';
+import { APP_ROOT } from './config.ts';
 
 
 function readingTables(t: TabFields): string[] {
@@ -63,7 +66,11 @@ export async function statusTabGuide(): Promise<string> {
     }
 
     // ---- the readings themselves
-    L.push('### What it shows', '', ...readingTables(t), '');
+    L.push('### What it shows', '');
+    if (existsSync(path.join(APP_ROOT, 'public', 'img', 'network', 'device-detail', 'status.png'))) {
+      L.push('<img src="/kb/img/network/device-detail/status.png" alt="The Status tab" />', '', '*The Status tab on its System sub-tab — the System, CPU and Memory cards, read from the device’s last check-in.*', '');
+    }
+    L.push(...readingTables(t), '');
     L.push(
       'The **values** are deliberately not listed. They come from the device’s own check-in and change with every one, so a figure written here would be wrong by the next report. What is documented is the inventory: which readings a section can carry.',
       '',
@@ -111,9 +118,6 @@ export async function statusTabGuide(): Promise<string> {
 
     // ---- screenshots
     L.push(
-      '### Screenshots',
-      '',
-      '<Callout type="warn">None yet. Screenshots cannot be generated from the source the rest of this page is read from — they have to be captured from a running controller, which needs credentials and a decision about putting production data in the repository. Until that is set up, this section is deliberately empty rather than quietly missing.</Callout>',
       '',
     );
 
