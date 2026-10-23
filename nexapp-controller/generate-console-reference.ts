@@ -21,7 +21,7 @@
  *
  * Run: npm run generate:console
  */
-import { writeFile, mkdir, readdir, rm, access, copyFile } from 'node:fs/promises';
+import { writeFile, mkdir, readdir, readFile, rm, access, copyFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { readNav, navComments, type NavSection, type NavLeaf } from './extract-nav.ts';
 import { readRouteTable, type RouteRec, type RouteTable } from './extract-routes.ts';
@@ -64,7 +64,7 @@ import { ipamGuide } from './guide-ipam.ts';
 import { topologyGuide } from './guide-topology.ts';
 import { settingsGuide } from './guide-settings.ts';
 import { CURATED, COMMON_NOTES } from './console-descriptions.ts';
-import { APP_ROOT, KB, OUT, URL_BASE, requireController } from './config.ts';
+import { APP_ROOT, CONTROLLER, KB, OUT, URL_BASE, requireController } from './config.ts';
 import { unescapedMdx } from './mdx.ts';
 
 const slug = (s: string) =>
@@ -143,7 +143,7 @@ function entryBody(
   facts: PageFacts | undefined,
   note: string | undefined,
   permLine: string,
-): { md: string; grounded: boolean } {
+): { md: string; grounded: boolean; summary?: string } {
   const L: string[] = [];
 
   // --- where it is and who can open it, as a scannable band rather than a
@@ -296,7 +296,15 @@ function entryBody(
     if (prov.length) L.push(`<small>Read from: ${esc(prov.join('; '))}.</small>`, '');
   }
 
-  return { md: L.join('\n'), grounded };
+  // The page's own one-line summary, for the frontmatter description.
+  //
+  // That slot used to hold "Administration › Device Groups" — which is exactly
+  // what the breadcrumb above the title now says, so the top of every nested
+  // page read the same thing twice. The curated sentence says something the
+  // breadcrumb cannot; where there is none, the page is better with no
+  // description than with its own position repeated back to it.
+  const first = curated ? /^[^]*?[.!?](?=\s|$)/.exec(curated.text.trim())?.[0] : undefined;
+  return { md: L.join('\n'), grounded, summary: first ?? curated?.text.trim() };
 }
 
 async function main() {
@@ -321,8 +329,8 @@ async function main() {
   const topLevel: string[] = [];
   // Collected as we go, so the handbook's front page is the menu — not a second
   // list of sections that has to be remembered when the console gains one.
-  const topLinks: { label: string; href: string }[] = [];
-  const toc: { section: string; links: { label: string; href: string }[] }[] = [];
+  const topLinks: IndexLink[] = [];
+  const toc: { section: string; links: IndexLink[] }[] = [];
   let total = 0;
   let grounded = 0;
   const gaps: string[] = [];
@@ -351,7 +359,7 @@ async function main() {
         );
         rootOrder.push(s);
         topLevel.push(s);
-        topLinks.push({ label: item.label, href: `${URL_BASE}/${s}` });
+        topLinks.push({ label: item.label, href: `${URL_BASE}/${s}`, path: item.to, guide: body.grounded });
         total++;
         if (body.grounded) grounded++; else gaps.push(item.to ?? item.label);
       }
@@ -364,7 +372,7 @@ async function main() {
     await mkdir(dir, { recursive: true });
 
     const pageOrder: string[] = [];
-    const links: { label: string; href: string }[] = [];
+    const links: IndexLink[] = [];
 
     for (const item of section.items) {
       // A disclosure becomes a folder; its children become the pages inside it.
@@ -451,7 +459,7 @@ async function main() {
           JSON.stringify({ title: item.label, pages: kidOrder }, null, 2),
         );
         pageOrder.push(slug(item.label));
-        links.push({ label: item.label, href: `${URL_BASE}/${sslug}/${slug(item.label)}` });
+        links.push({ label: item.label, href: `${URL_BASE}/${sslug}/${slug(item.label)}`, pages: kidOrder.length });
         continue;
       }
 
@@ -464,10 +472,10 @@ async function main() {
       );
       await writeFile(
         path.join(dir, `${slug(item.label)}.mdx`),
-        `${frontmatter(item.label, `${label} › ${item.label}`)}${body.md}\n${await extrasFor(item.to)}`,
+        `${frontmatter(item.label, body.summary ?? '')}${body.md}\n${await extrasFor(item.to)}`,
       );
       pageOrder.push(slug(item.label));
-      links.push({ label: item.label, href: `${URL_BASE}/${sslug}/${slug(item.label)}` });
+      links.push({ label: item.label, href: `${URL_BASE}/${sslug}/${slug(item.label)}`, path: item.to, guide: body.grounded });
       total++;
       if (body.grounded) grounded++; else gaps.push(item.to ?? item.label);
     }
@@ -922,36 +930,132 @@ async function firmwareExtras(): Promise<string> {
  * Hand-keeping it would be one more thing to forget when the console gains a
  * section — the failure this whole generator exists to remove.
  */
+/**
+ * One card on the front page.
+ *
+ * `path` is the route the console itself uses. It is the reason a card beats a
+ * bullet here: a reader looking at `/policy-engine/qos` can match the card
+ * without knowing we call it Adaptive QoS.
+ */
+interface IndexLink {
+  label: string;
+  href: string;
+  /** The console route, where the entry has one. */
+  path?: string;
+  /** Set on a folder, so it does not read as an empty page. */
+  pages?: number;
+  /** Whether the page carries a written overview, not just read facts. */
+  guide?: boolean;
+}
+
+/**
+ * The controller version this handbook describes.
+ *
+ * Read from the controller's own package.json so it cannot drift: a version
+ * typed into the generator would keep claiming 2.0.0.0 long after the console
+ * had moved on, and nothing would report it.
+ */
+async function controllerVersion(): Promise<string | undefined> {
+  const raw = await readFile(path.join(CONTROLLER, 'frontend', 'package.json'), 'utf8').catch(() => '');
+  if (!raw) return undefined;
+  try {
+    const pkg = JSON.parse(raw) as { controllerVersion?: string; version?: string };
+    return pkg.controllerVersion ?? pkg.version;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * The built manual, if there is one.
+ *
+ * Read off disk rather than assumed: the button is only offered when the file
+ * is actually there, and it states the size and page count from the file
+ * itself so the figures cannot drift from what downloads.
+ */
+async function manual(): Promise<{ href: string; pages: number; size: string } | undefined> {
+  const rel = 'nexapp-controller-handbook.pdf';
+  const file = path.join(APP_ROOT, 'public', rel);
+  const buf = await readFile(file).catch(() => undefined);
+  if (!buf) return undefined;
+  // The page tree's /Count, which is written uncompressed in the trailer area
+  // even when the page objects themselves are in object streams.
+  const counts = [...buf.toString('latin1').matchAll(/\/Count\s+(\d+)/g)].map((m) => Number(m[1]));
+  const pages = counts.length ? Math.max(...counts) : 0;
+  return { href: `/${rel}`, pages, size: `${(buf.length / 1024 / 1024).toFixed(1)} MB` };
+}
+
+/** How many screenshots the handbook carries, counted rather than claimed. */
+async function countShots(): Promise<number> {
+  const root = path.join(APP_ROOT, 'public', 'img');
+  let n = 0;
+  const walk = async (d: string): Promise<void> => {
+    for (const e of await readdir(d, { withFileTypes: true }).catch(() => [])) {
+      if (e.isDirectory()) await walk(path.join(d, e.name));
+      else if (e.name.endsWith('.png')) n++;
+    }
+  };
+  await walk(root);
+  return n;
+}
+
 async function emitIndex(
-  topLinks: { label: string; href: string }[],
-  toc: { section: string; links: { label: string; href: string }[] }[],
+  topLinks: IndexLink[],
+  toc: { section: string; links: IndexLink[] }[],
   gaps: number,
   total: number,
 ): Promise<void> {
+  /** An attribute whose value may carry quotes or an ampersand. */
+  const attr = (v: string) => JSON.stringify(v);
+  const card = (l: IndexLink) =>
+    `  <DocCard title=${attr(l.label)} href=${attr(l.href)}` +
+    (l.path ? ` path=${attr(l.path)}` : '') +
+    (l.pages ? ` pages={${l.pages}}` : '') +
+    (l.guide ? ' guide' : '') +
+    ' />';
+
+  const shots = await countShots();
+  const version = await controllerVersion();
+  const pdf = await manual();
+  const title = 'Nexapp Controller handbook';
+  const desc = 'Every page in the console: what it is for, who can open it, and what is on it.';
   const L = [
-    frontmatter('Nexapp Controller handbook', 'Every page in the console: what it is for, who can open it, and what is on it.'),
+    frontmatter(title, desc),
+    ...(version
+      ? [
+          `<DocHero title=${attr(title)} description=${attr(desc)} version=${attr(version)} versions={[${attr(version)}]}` +
+            (pdf ? ` pdf={{ href: ${attr(pdf.href)}, pages: ${pdf.pages}, size: ${attr(pdf.size)} }}` : '') +
+            ' />',
+          '',
+        ]
+      : []),
     'Every page below is generated from the controller source — the sidebar it mirrors,',
     'the route table, the permission map, and the API calls each page makes.',
     '',
+    '<DocStats items={[',
+    `  ['console screens', '${total}'],`,
+    `  ['of them with a task guide', '${total - gaps}'],`,
+    `  ['screenshots', '${shots}'],`,
+    `  ['sections', '${toc.filter((t) => t.links.length).length}'],`,
+    ']} />',
+    '',
+    '<DocLookup placeholder="Search the handbook — a screen name, a route, a field" />',
+    '',
   ];
-  if (gaps) {
-    L.push(
-      '<Callout type="info">',
-      `  ${total - gaps} of ${total} pages carry a written overview so far. The rest list their`,
-      '  route, permission, operations and columns — all read from source and accurate —',
-      '  and note in the footer that the written overview is still to come.',
-      '</Callout>',
-      '',
-    );
+
+  if (topLinks.length) {
+    L.push('## Start here', '', '<DocGrid>');
+    for (const t of topLinks) L.push(card(t));
+    L.push('</DocGrid>', '');
   }
-  for (const t of topLinks) L.push(`- [${t.label}](${t.href})`);
-  if (topLinks.length) L.push('');
+
   for (const { section, links } of toc) {
     if (!links.length) continue;
-    L.push(`## ${section}`, '');
-    for (const l of links) L.push(`- [${l.label}](${l.href})`);
-    L.push('');
+    L.push(`## ${section}`, '', '<DocGrid>');
+    for (const l of links) L.push(card(l));
+    L.push('</DocGrid>', '');
   }
+
   await writeFile(path.join(OUT, 'index.mdx'), L.join('\n'));
 }
 
@@ -1444,7 +1548,10 @@ async function writeRootMeta(menuOrder: string[]): Promise<void> {
   const after = ['reference'].filter((p) => dirs.has(p));
   const root = [...before, ...menu, ...after];
   if (dirs.has('api')) root.push('---Generated---', 'api');
-  await writeFile(path.join(OUT, 'meta.json'), JSON.stringify({ pages: root }, null, 2));
+  await writeFile(
+    path.join(OUT, 'meta.json'),
+    JSON.stringify({ title: 'Handbook', pages: root }, null, 2),
+  );
 }
 
 /** A top-level entry that left the menu must not stay served. */

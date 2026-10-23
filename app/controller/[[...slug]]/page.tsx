@@ -15,11 +15,29 @@ export default async function Page(props: PageProps<'/controller/[[...slug]]'>) 
 
   const MDX = page.data.body;
 
+  // The document-library treatment, now on every page: a breadcrumb above the
+  // title, and tables with a solid header bar. The front page is the exception
+  // — its hero carries its own heading, and it has no parent to lead back to.
+  const docStyle = true;
+
+  // The handbook's own front page: a full-width library, with no sidebar
+  // beside it. The sidebar lists the same sections the page already lays out
+  // in cards, so on this page alone it is the index repeated in a column.
+  const isHome = !params.slug || params.slug.length === 0;
+
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
-      <DocsBody>
+    <DocsPage
+      toc={page.data.toc}
+      full={page.data.full}
+      breadcrumb={{ enabled: !isHome, includeRoot: { url: '/controller' }, includeSeparator: true, includePage: true }}
+    >
+      {isHome ? null : (
+        <>
+          <DocsTitle>{page.data.title}</DocsTitle>
+          {page.data.description ? <DocsDescription>{page.data.description}</DocsDescription> : null}
+        </>
+      )}
+      <DocsBody className={[docStyle && 'dl-doc', isHome && 'dl-home'].filter(Boolean).join(' ') || undefined}>
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(controllerSource, page),

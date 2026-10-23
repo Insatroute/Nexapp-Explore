@@ -3,6 +3,8 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
+import { DocCard, DocGrid, DocHero, DocStats } from './doclib';
+import { DocLookup } from './doclib-search';
 
 // The generated pages are reference AND task guides, and the two read very
 // differently. A guide is a sequence of things to do, with long field tables
@@ -20,6 +22,14 @@ export function getMDXComponents(components?: MDXComponents) {
     Accordion,
     Tabs,
     Tab,
+    // The handbook's front page is a document library rather than a list of
+    // links; these render it. Registered here with the rest because that page
+    // is generated too, and a generated file has nowhere to put an import.
+    DocGrid,
+    DocHero,
+    DocCard,
+    DocStats,
+    DocLookup,
     ...components,
   } satisfies MDXComponents;
 }
