@@ -23,7 +23,6 @@ controller-openapi/
 # platform; none is written by hand.
 content/docs/
 content/controller/
-content/sse/
 content/trustiq/
 # The Nexapp TrustIQ console's export (trustiq/sync.ts writes it from the console source on every build)
 trustiq-manifest.json
@@ -38,19 +37,3 @@ trustiq-openapi/
 
 # Local static preview of out/ (npm run serve)
 .serve/
-.crawl.log
-.serve-sse-dev.log
-.refresh.lock
-.refresh.state
-.refresh-capture.log
-refresh.log
-.build-check.log
-nexapp-sse/.console-manifest.last.json
-public/sse-route-map.json
-# SSE screenshots: captured from the running console (after a privacy pass), never authored.
-public/img/sse/
-# Plain-Markdown twins of the SSE pages (the page actions read them); written by sse:generate.
-public/md/
-.crawl-sse.log
-public/fonts/
-

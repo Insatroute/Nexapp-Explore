@@ -45,13 +45,18 @@ WHY="${1:-timer}"
 say() { printf '%s  %s\n' "$(date -u +%FT%TZ)" "$1"; }
 
 # Two runs at once (the deploy hook and the timer) would race on content/ and out/.
-exec 9>"$APP_DIR/.refresh.lock"
+# Its own state lives in .kb-refresh/ (ignored by a .gitignore of its own).
+mkdir -p "$APP_DIR/.kb-refresh" && echo '*' > "$APP_DIR/.kb-refresh/.gitignore"
+exec 9>"$APP_DIR/.kb-refresh/lock"
 flock -n 9 || { say "another refresh is running; skipped ($WHY)"; exit 0; }
 
-STATE="$APP_DIR/.refresh.state"
+STATE="$APP_DIR/.kb-refresh/state"
 before="$(cat "$STATE" 2>/dev/null || true)"
 
 say "refresh ($WHY): pull"
+# The console captures are re-read below; last run's copies must not block the pull.
+git checkout -q -- nexapp-sse/console-manifest.json 2>/dev/null || true
+git checkout -q -- nexapp-sse/console-manifest.sse.json 2>/dev/null || true
 git pull -q --ff-only || say "this repository could not fast-forward; building what is here"
 
 # What every handbook is made of: each source checkout's commit, and the SSE capture.
@@ -69,8 +74,8 @@ done
 if [[ -n "${KB_SSE_URL:-}" && -n "${KB_SSE_USER:-}" && -f "${KB_SSE_PASSWORD_FILE:-/nonexistent}" ]]; then
   say "read the SSE console"
   cp nexapp-sse/console-manifest.json nexapp-sse/.console-manifest.last.json 2>/dev/null || true
-  if ! KB_SSE_PASSWORD="$(cat "$KB_SSE_PASSWORD_FILE")" npm run --silent sse:capture > .refresh-capture.log 2>&1; then
-    say "console read failed (see .refresh-capture.log); keeping the last good capture"
+  if ! KB_SSE_PASSWORD="$(cat "$KB_SSE_PASSWORD_FILE")" npm run --silent sse:capture > .kb-refresh/capture.log 2>&1; then
+    say "console read failed (see .kb-refresh/capture.log); keeping the last good capture"
     cp nexapp-sse/.console-manifest.last.json nexapp-sse/console-manifest.json 2>/dev/null || true
   fi
 else

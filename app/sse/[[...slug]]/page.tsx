@@ -1,21 +1,16 @@
-import { sseSource } from '@/lib/source';
-import {
-  DocsBody,
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-  MarkdownCopyButton,
-  PageLastUpdate,
-  ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+import { sseSource } from '@/lib/sse-source';
+import { sseMdxComponents } from '@/components/sse-manual';
+import { OpenAPIPage } from '@/components/api-page';
+import { FocusStrip, PageTools, TitleLink } from '@/components/sse-page-tools';
+import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
-import { Printer } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { NotBuilt } from '@/components/not-built';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 
-/** "2.1 Users" -> ["2.1", "Users"]: the number is drawn as a badge beside the name. */
+/** "2.1 Users" -> ["2.1", "Users"]: the number stays in the breadcrumb and contents. */
 function splitNumber(title: string): [string | undefined, string] {
   const m = /^(\d+(?:\.\d+)?)\s+(.+)$/.exec(title);
   return m ? [m[1], m[2]] : [undefined, title];
@@ -28,20 +23,39 @@ export default async function Page(props: PageProps<'/sse/[[...slug]]'>) {
   if (!page && sseSource.getPages().length === 0) return <NotBuilt name="Nexapp SSE" />;
   if (!page) notFound();
 
-  const MDX = page.data.body;
+  const path = page.url.replace(/\/$/, '');
+  const crumb = { enabled: true, includeRoot: { url: '/sse' }, includeSeparator: true, includePage: true };
 
+  // The API reference: one OpenAPI document per page (lib/sse-openapi.ts, staticSource).
+  if (page.type === 'openapi') {
+    return (
+      <DocsPage full breadcrumb={crumb}>
+        <DocsTitle className="mn-title">
+          {page.data.title}
+          <TitleLink path={path} />
+        </DocsTitle>
+        {page.data.description ? <p className="mn-lead">{page.data.description}</p> : null}
+        <DocsBody className="mn-doc">
+          <OpenAPIPage {...page.data.getOpenAPIPageProps()} />
+        </DocsBody>
+      </DocsPage>
+    );
+  }
+
+  const MDX = page.data.body;
   // The front page is the manual's cover: it carries its own heading.
   const isHome = !params.slug || params.slug.length === 0;
-  const [num, name] = splitNumber(page.data.title);
-  // /sse/<edition>/…: the edition (ZTNA or SSE) a page belongs to, for its Print / PDF.
+  const [, name] = splitNumber(page.data.title);
+  // /sse/<edition>/…: the edition (ZTNA or SSE) a page belongs to, for printing it whole.
   const edition = params.slug?.[0] === 'ztna' || params.slug?.[0] === 'sse' ? params.slug[0] : undefined;
-  const updated = page.data.updated ? new Date(page.data.updated) : undefined;
+  // Each page carries a plain-Markdown twin (nexapp-sse/generate-console.ts), its path without the base path.
+  const markdown = page.data.markdown?.replace(/^\/kb(?=\/)/, '');
 
   return (
     <DocsPage
       toc={page.data.toc}
       full={page.data.full}
-      breadcrumb={{ enabled: !isHome, includeRoot: { url: '/sse' }, includeSeparator: true, includePage: true }}
+      breadcrumb={{ ...crumb, enabled: !isHome }}
       footer={{ enabled: !isHome }}
       // The contents list follows heading depth (Fumadocs' "clerk" style), so a form's steps
       // sit visibly under their section.
@@ -49,33 +63,27 @@ export default async function Page(props: PageProps<'/sse/[[...slug]]'>) {
     >
       {isHome ? null : (
         <>
-          {/* The title as the Nexapp manuals set it: the name alone; its number is in the
-              breadcrumb above and the contents beside it. */}
-          <DocsTitle className="mn-title" data-number={num}>
+          <FocusStrip />
+          {/* The title with a link to itself; its number is in the breadcrumb and the contents. */}
+          <DocsTitle className="mn-title">
             {name}
+            <TitleLink path={path} />
           </DocsTitle>
-          {page.data.description ? <DocsDescription className="mn-lead">{page.data.description}</DocsDescription> : null}
-          {/* Fumadocs' page actions (copy the page as Markdown, view it, hand it to an
-              assistant; the Markdown is the generator's plain twin under /kb/md/), and the
-              edition this page belongs to, whole, for the print dialog. */}
-          {page.data.markdown ? (
-            <div className="mn-actions">
-              <MarkdownCopyButton markdownUrl={page.data.markdown} />
-              <ViewOptionsPopover markdownUrl={page.data.markdown} />
-              {edition ? (
-                <a className="mn-printbtn" href={`/kb/sse/print/${edition}/?print=1`}>
-                  <Printer aria-hidden="true" />
-                  Print / PDF
-                </a>
-              ) : null}
-            </div>
+          <PageTools title={name} path={path} markdown={markdown} edition={edition} updated={page.data.updated} minutes={page.data.minutes} />
+          {page.data.description ? (
+            <aside className="mn-summary" aria-label="Summary">
+              <p className="mn-summary__h">
+                <Sparkles aria-hidden="true" />
+                Summary
+              </p>
+              <p>{page.data.description}</p>
+            </aside>
           ) : null}
         </>
       )}
-      <DocsBody className={['dl-doc', isHome && 'mn-home'].filter(Boolean).join(' ')}>
-        <MDX components={getMDXComponents({ a: createRelativeLink(sseSource, page) })} />
+      <DocsBody className={['mn-doc', isHome && 'mn-home'].filter(Boolean).join(' ')}>
+        <MDX components={getMDXComponents({ ...sseMdxComponents, a: createRelativeLink(sseSource, page) })} />
       </DocsBody>
-      {!isHome && updated && !Number.isNaN(updated.getTime()) ? <PageLastUpdate date={updated} /> : null}
     </DocsPage>
   );
 }

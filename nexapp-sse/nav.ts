@@ -35,6 +35,8 @@ export interface NavEntry {
   soon: boolean;
   /** Shown only in the SSE edition. */
   sseOnly: boolean;
+  /** Roles shown the entry besides the ones its visibleWhen names. */
+  alsoRoles: string[];
 }
 
 export interface NavGroupOut {
@@ -95,6 +97,7 @@ export async function readNav(edition: Edition = 'ztna'): Promise<NavGroupOut[]>
         fullAdmin: Boolean(it.fullAdmin),
         soon: false,
         sseOnly,
+        alsoRoles: Array.isArray(it.alsoRoles) ? it.alsoRoles : [],
       });
     }
     if (entries.length) out.push({ label: g.label, entries });
@@ -104,6 +107,11 @@ export async function readNav(edition: Edition = 'ztna'): Promise<NavGroupOut[]>
 
 /** In the console's words, who sees a menu entry. */
 export function whoSees(e: NavEntry): string {
+  const base = whoSeesBase(e);
+  return e.alsoRoles.length ? `${base.replace(/\.$/, '')}, and ${e.alsoRoles.map((r) => r.replace(/-/g, ' ')).join(', ')}.` : base;
+}
+
+function whoSeesBase(e: NavEntry): string {
   switch (e.visibleWhen) {
     case 'super-admin-only':
       return 'Platform administrators only.';

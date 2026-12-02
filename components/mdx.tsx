@@ -5,7 +5,6 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
 import { DocCard, DocGrid, DocHero, DocStats } from './doclib';
 import { DocLookup } from './doclib-search';
-import { ChapterIcon, ManualCover, ScreenMeta, Shot } from './manual';
 
 // The generated pages are reference AND task guides, and the two read very
 // differently. A guide is a sequence of things to do, with long field tables
@@ -31,11 +30,6 @@ export function getMDXComponents(components?: MDXComponents) {
     DocCard,
     DocStats,
     DocLookup,
-    // The Nexapp SSE manual (components/manual.tsx): cover, screen line, screenshot, chapter icon.
-    ManualCover,
-    ScreenMeta,
-    Shot,
-    ChapterIcon,
     ...components,
   } satisfies MDXComponents;
 }

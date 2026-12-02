@@ -109,7 +109,7 @@ const EDITION_LEDE: Record<Edition, string> = {
 };
 const CUR = { ed: 'ztna' as Edition, out: OUT, base: URL_BASE };
 const SHOT_DIR = path.join(APP_ROOT_DIR, 'public', 'img', 'sse');
-const mdUrl = (rel: string) => `/kb/md${CUR.base}/${rel}.md`;
+const mdUrl = (rel: string) => `/md${CUR.base}/${rel}.md`;
 const pageUrl = (rel: string) => `${CUR.base}/${rel.replace(/\/index$/, '')}`;
 
 type Kind = 'cover' | 'chapter' | 'screen' | 'guide' | 'topic';
@@ -124,6 +124,7 @@ async function writePage(rel: string, p: { title: string; description: string; k
     `description: ${yaml(p.description)}`,
     `kind: ${yaml(p.kind)}`,
     p.updated ? `updated: ${yaml(p.updated)}` : '',
+    `minutes: ${Math.max(1, Math.round(p.md.split(/\s+/).filter(Boolean).length / 200))}`,
     `markdown: ${yaml(mdUrl(rel))}`,
     '---',
     '',
@@ -162,6 +163,57 @@ const BLUR_NOTE = 'Records, names and addresses are blurred in these pictures; y
 
 // --- a screen ----------------------------------------------------------------------------
 
+const ERROR_TEXT = /Something went wrong|could not be loaded|Page not found|Reloading usually fixes|Cannot access '/i;
+const MONTH = /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b|\bToday\b/;
+
+/**
+ * A screen's description as the manual keeps it: the console's sentences, without what is only
+ * true today (a count, a date, a status), side notes or empty-state questions. What remains is
+ * what the screen is for; with nothing left, the screen has no description.
+ */
+function cleanDescription(text?: string): string | undefined {
+  if (!text || ERROR_TEXT.test(text)) return undefined;
+  const parts = text.split(/(?<=[.!])\s+|\s+·\s+/).map((x) => x.trim()).filter(Boolean);
+  const keep = parts.filter(
+    (x) =>
+      !/^[\d,]+\b/.test(x) &&
+      !/(^|[^A-Z0-9]\s)\d[\d,]*\s+(of\s+\d|[a-z])/.test(x) &&
+      !MONTH.test(x) &&
+      !/^[A-Z0-9 ·:,/-]+$/.test(x) &&
+      !/:\s*(Not connected|not configured|Connected|On|Off|none)\b/i.test(x) &&
+      !/\?$/.test(x) &&
+      !/console\.nexapp\.co\.in|^this organisation$|^now$|^read-only$/i.test(x),
+  );
+  let out = keep.join(' ').replace(/\s+/g, ' ').trim();
+  if (out && !/[.!)]$/.test(out)) out += '.';
+  return out.length >= 12 ? out : undefined;
+}
+
+/** A label read from the page can run into what follows it ("Device typeLaptopDesktop…"). */
+function cleanLabel(label: string): { label: string; required?: boolean } {
+  let l = label.split(/(?<=[a-z0-9)])(?=[A-Z])/)[0].trim();
+  let required: boolean | undefined;
+  if (/\s+required$/i.test(l)) {
+    required = true;
+    l = l.replace(/\s+required$/i, '');
+  } else if (/\s+optional$/i.test(l)) {
+    required = false;
+    l = l.replace(/\s+optional$/i, '');
+  }
+  return { label: l.replace(/,\s*$/, '').trim(), required };
+}
+
+/** A tab or a row action, without its live count, its run-on text or a person's address. */
+const cleanTab = (t: string) => t.replace(/\d+$/, '').trim();
+const cleanAction = (a: string) =>
+  a
+    .split(/(?<=[a-z0-9)])(?=[A-Z])/)[0]
+    .replace(/\s*\(now [^)]*\)/i, '')
+    .replace(/\S+@\S+/g, 'a user')
+    .trim();
+const uniq = <T,>(xs: T[]) => [...new Set(xs)];
+const isErrorCapture = (c: PageCapture) => Boolean(c.failed) || ERROR_TEXT.test(`${c.title ?? ''} ${c.description ?? ''}`);
+
 type ScreenRef = { e: NavEntry; title: string; url: string };
 
 /** Fields that belong to the screen behind a form, not to the form. */
@@ -169,7 +221,15 @@ const NOT_A_FIELD = /^(Select\b|Search\b|Rows per page|Choose one$|Turn (on|off)
 const NOT_THE_SAVE = /^(Cancel|Close|Back|Previous|Next( page)?|Page \d+|Previous page)$/i;
 
 function addSection(b: Body, f: AddForm, shots: Set<string>, orgs: string[]) {
-  const fields = f.fields.filter((x) => !NOT_A_FIELD.test(x.label));
+  const seenField = new Set<string>();
+  const fields = f.fields
+    .filter((x) => !NOT_A_FIELD.test(x.label))
+    .map((x) => {
+      const c = cleanLabel(x.label);
+      return { ...x, label: c.label, required: c.required ?? x.required };
+    })
+    .filter((x) => x.label.length > 1 && (seenField.has(x.label) ? false : (seenField.add(x.label), true)));
+  if (!fields.length) return;
   const title = f.title && f.title.length <= 60 ? scrub(f.title, orgs)! : f.opener;
   const save = [...f.buttons].reverse().find((x) => !NOT_THE_SAVE.test(x)) ?? f.opener;
   const where = f.ownPage ? 'A page' : 'A panel';
@@ -213,13 +273,18 @@ function screenPage(
   const trail = [e.group, e.subHeading, e.label].filter(Boolean) as string[];
   // A screen that failed to open shows the console's error text where its "?" text would be:
   // that is not a description.
-  const said = scrub(cap?.description, orgs);
-  const desc = said && /Something went wrong|Reloading usually fixes/i.test(said) ? undefined : said;
+  const desc = cap && !isErrorCapture(cap) ? cleanDescription(scrub(cap.description, orgs)) ?? cleanDescription(scrub(cap.subtitle, orgs)) : undefined;
   const who = whoSees(e);
   const shotOf = (c: PageCapture | undefined) => (c?.shot && shots.has(c.shot) ? `/kb/img/sse/${c.shot}` : undefined);
-  const main = shotOf(cap);
-  const views = e.selectedRoutes.map((r) => byRoute.get(r)).filter((c): c is PageCapture => !!c && !c.error && c.landed === c.route);
+  const main = cap && !isErrorCapture(cap) ? shotOf(cap) : undefined;
+  // A view that failed to open, a roadmap page, or one named the same as another: not a view.
   const viewName = (v: PageCapture) => scrub(v.title, orgs) ?? v.route;
+  const seenView = new Set<string>([e.label]);
+  const views = e.selectedRoutes
+    .map((r) => byRoute.get(r))
+    .filter((c): c is PageCapture => !!c && !c.error && c.landed === c.route && !isErrorCapture(c) && !/^\/sase\/soon\b/.test(c.route))
+    .filter((c) => (seenView.has(viewName(c)) ? false : (seenView.add(viewName(c)), true)));
+  const viewText = (v: PageCapture) => cleanDescription(scrub(v.description, orgs)) ?? cleanDescription(scrub(v.subtitle, orgs));
 
   b.mdx(`<ScreenMeta trail=${jsx(trail)} who=${jsx(who)} route=${jsx(e.route)} />`, '');
   b.md(`Sidebar › ${trail.join(' › ')} · Who sees it: ${who.replace(/\.$/, '')} · \`${e.route}\``, '');
@@ -255,20 +320,21 @@ function screenPage(
     const add = cap?.addForm && cap.addForm.opener === a;
     can.push(`- **${esc(a)}**${tip ? ': ' + esc(tip) : add ? ': opens the form described below.' : ''}`);
   }
-  if (cap?.addForm && !acts.includes(cap.addForm.opener)) can.push(`- **${esc(cap.addForm.opener)}**: opens the form described below.`);
-  if (cap?.rowActions?.length) can.push(`- **⋮ at the end of a row**: ${esc(list(cap.rowActions))}.`);
+  if (cap?.addForm && !cap.addForm.ownPage && !acts.includes(cap.addForm.opener)) can.push(`- **${esc(cap.addForm.opener)}**: opens the form described below.`);
+  const rowActions = uniq((cap?.rowActions ?? []).map(cleanAction).filter((a) => a.length > 1 && a !== '…'));
+  if (rowActions.length) can.push(`- **⋮ at the end of a row**: ${esc(list(rowActions))}.`);
   if (views.length) can.push(`- **Switch view**: ${esc(list(views.map(viewName)))}.`);
   if (can.length) b.both('## What you can do', '', ...can, '');
 
   // Views
   if (views.length) {
     b.both('## Views', '');
-    b.md('| View | What it shows |', '|---|---|', ...views.map((v) => `| ${cell(viewName(v))} | ${cell(scrub(v.description, orgs) ?? '—')} |`), '');
+    b.md('| View | What it shows |', '|---|---|', ...views.map((v) => `| ${cell(viewName(v))} | ${cell(viewText(v) ?? '—')} |`), '');
     if (views.length > 1) {
       b.mdx(`<Tabs items=${jsx(views.map(viewName))}>`);
       for (const v of views) {
         const vs = shotOf(v);
-        b.mdx(`<Tab value=${jsx(viewName(v))}>`, '', esc(scrub(v.description, orgs) ?? 'No description yet.'), '');
+        b.mdx(`<Tab value=${jsx(viewName(v))}>`, '', esc(viewText(v) ?? 'No description yet.'), '');
         if (vs) b.mdx(shotTag(vs, `The ${viewName(v)} view`), '');
         b.mdx(`Console address: \`${v.route}\``, '', '</Tab>');
       }
@@ -276,14 +342,14 @@ function screenPage(
     } else {
       const v = views[0];
       const vs = shotOf(v);
-      b.mdx(`### ${esc(viewName(v))}`, '', esc(scrub(v.description, orgs) ?? 'No description yet.'), '');
+      b.mdx(`### ${esc(viewName(v))}`, '', esc(viewText(v) ?? 'No description yet.'), '');
       if (vs) b.mdx(shotTag(vs, `The ${viewName(v)} view`), '');
     }
   }
 
   // Parts of the screen: its own tabs (those that are not the views) and its sections.
   const viewNames = new Set([e.label, cap?.title, ...views.map(viewName)].filter(Boolean));
-  const tabs = (cap?.tabs ?? []).map((t) => scrub(t, orgs)!).filter((t) => t.length > 1 && !viewNames.has(t));
+  const tabs = uniq((cap?.tabs ?? []).map((t) => cleanTab(scrub(t, orgs)!))).filter((t) => t.length > 1 && !viewNames.has(t));
   const sections = (cap?.sections ?? []).filter((s) => s.title !== cap?.title);
   if (tabs.length || sections.length) {
     b.both('## Parts of the screen', '');
@@ -305,15 +371,15 @@ function screenPage(
   }
 
   // Row actions
-  if (cap?.rowActions?.length) {
-    b.both('## Row actions', '', 'The ⋮ button at the end of each row opens these, for that row:', '', ...cap.rowActions.map((a) => `- ${esc(a)}`), '');
+  if (rowActions.length) {
+    b.both('## Row actions', '', 'The ⋮ button at the end of each row opens these, for that row:', '', ...rowActions.map((a) => `- ${esc(a)}`), '');
   }
 
   // Adding …
-  if (cap?.addForm) addSection(b, cap.addForm, shots, orgs);
+  if (cap?.addForm && !(cap.addForm.ownPage && (!cap.addForm.title || cap.addForm.title.length > 60))) addSection(b, cap.addForm, shots, orgs);
 
   // Who can use it
-  b.both('## Who can use it', '', `${esc(who)} The console hides this screen from anyone else, and the server refuses its actions to them as well.`, '');
+  b.both('## Who can use it', '', `${esc(who)} Others do not see it in the menu.`, '');
 
   // Related screens
   if (related.length) b.both('## Related screens', '', ...related.map((r) => `- [${esc(r.title)}](${r.url}/)`), '');
@@ -380,6 +446,15 @@ async function readGuides(): Promise<Guide[]> {
     const title = g.title ?? h1?.[1]?.trim() ?? g.slug;
     if (h1) md = md.replace(h1[0], '');
     const first = md.split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !p.startsWith('#') && !p.startsWith('|') && !p.startsWith('```')) ?? '';
+    // A link to another guide by its file becomes a link to its page; one to a file the manual
+    // does not carry becomes its text. Real addresses become documentation ones (RFC 5737).
+    const bySlug = new Map(GUIDES.map((x) => [path.basename(x.from), x.slug]));
+    md = md
+      .replace(/\[([^\]]+)\]\((?!https?:|#|\/)([^)\s]+?\.md)(#[^)]*)?\)/g, (_m, text: string, file: string, hash?: string) => {
+        const target = bySlug.get(path.basename(file));
+        return target ? `[${text}](guide:${target}${hash ?? ''})` : text;
+      })
+      .replace(/\b(?!10\.|127\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|203\.0\.113\.|198\.51\.100\.|192\.0\.2\.)\d{1,3}(?:\.\d{1,3}){3}\b/g, '203.0.113.10');
     out.push({ slug: g.slug, title, description: first.replace(/[*`_\[\]]/g, '').replace(/\s+/g, ' ').slice(0, 200), body: md.trim(), from: g.from });
   }
   return out;
@@ -389,6 +464,7 @@ async function readIntroduction(): Promise<{ slug: string; title: string; descri
   const rel = 'docs/manual/introduction';
   const dir = path.join(SSE, rel);
   const files = (await readdir(dir).catch(() => [] as string[])).filter((f) => /\.md$/.test(f)).sort();
+  if (!files.length) throw new Error(`${dir} has no introduction pages: point NXS_SRC at a current Nexapp SSE checkout (Nexapp_SSE.v1)`);
   const out = [];
   for (const f of files) {
     const raw = (await readFile(path.join(dir, f), 'utf8')).replace(/\r\n/g, '\n');
@@ -406,6 +482,16 @@ async function readIntroduction(): Promise<{ slug: string; title: string; descri
     });
   }
   return out;
+}
+
+/** The introduction's figures in words, for the Markdown twin (View as Markdown, Copy Markdown, llms). */
+function introMarkdown(md: string, ed: string): string {
+  const svc = ['ZTNA', 'SWG', 'CASB', 'DLP', 'FWaaS', 'Sandbox'];
+  const inEd = (s: string) => (ed === 'ztna' && s !== 'ZTNA' ? `${s} (SSE edition)` : s);
+  return md
+    .replace(/<SseHero\s*\/>/g, '**Nexapp SSE, the security edge of AI-powered SASE.** Six services. One identity-first policy.')
+    .replace(/<SseServiceMap[^>]*\/>/g, `Who connects: remote users, branches, managed devices and AI agents. One identity-first policy, over post-quantum TLS 1.3, enforced by ${svc.map(inEd).join(', ')}. What they reach: cloud apps, the internet, private apps and public cloud.`)
+    .replace(/<SseServices[^>]*\/>/g, svc.map((s) => `- **${inEd(s)}**`).join('\n'));
 }
 
 /** Inline HTML comments and bare braces break MDX; the guides are plain Markdown. */
@@ -450,6 +536,10 @@ async function main() {
   }
   const man = await readManifest();
   const byRoute = new Map(man.pages.map((p) => [p.route, p]));
+  // The SSE edition is read from a console with SSE switched on (console-manifest.sse.json, when
+  // there is one): a screen both editions have is described as each console shows it.
+  const sseMan = await readFile(MANIFEST.replace(/\.json$/, '.sse.json'), 'utf8').then((t) => JSON.parse(t) as Manifest, () => undefined);
+  const byRouteSse = new Map([...byRoute, ...(sseMan?.pages ?? []).map((p) => [p.route, p] as const)]);
   const orgs = [man.orgName ?? '', process.env.KB_SSE_ORG_NAME ?? ''].filter(Boolean);
   const shots = new Set(await readdir(SHOT_DIR).catch(() => [] as string[]));
   const issued = longDate(man.capturedAt);
@@ -458,14 +548,15 @@ async function main() {
   await rm(path.join(MD_ROOT, URL_BASE.slice(1)), { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
 
-  const routeMap: Record<string, string> = {};
+  // One route map per edition: the console's manual link names the edition it runs (?e=sse).
+  const routeMaps: Record<Edition, Record<string, string>> = { ztna: {}, sse: {} };
   const built: { ed: Edition; chapters: { n: number; slug: string; title: string; sections: number }[]; screens: number }[] = [];
   for (const ed of EDITIONS) {
     CUR.ed = ed;
     CUR.out = path.join(OUT, ed);
     CUR.base = `${URL_BASE}/${ed}`;
     await mkdir(CUR.out, { recursive: true });
-    built.push(await buildEdition(ed, await readNav(ed), man, byRoute, orgs, shots, issued, routeMap));
+    built.push(await buildEdition(ed, await readNav(ed), man, ed === 'sse' ? byRouteSse : byRoute, orgs, shots, issued, routeMaps[ed]));
   }
   CUR.out = OUT;
   CUR.base = URL_BASE;
@@ -505,13 +596,7 @@ async function main() {
     ...built.flatMap((b) => [
       `<Tab value=${jsx(EDITION_TITLE[b.ed])}>`,
       '',
-      '<Cards>',
-      ...b.chapters.flatMap((c) => [
-        `  <Card title=${jsx(`${c.n} ${c.title}`)} href=${jsx(`${URL_BASE}/${b.ed}/${c.slug}`)}${ICONS[c.title] ? ` icon={<ChapterIcon name=${jsx(ICONS[c.title])} />}` : ''}>`,
-        `    ${esc(plural(c.sections, 'section'))}`,
-        '  </Card>',
-      ]),
-      '</Cards>',
+      `<ManualChapters items=${jsx(b.chapters.map((c) => ({ n: c.n, title: c.title, href: `${URL_BASE}/${b.ed}/${c.slug}`, meta: plural(c.sections, 'section') })))} />`,
       '',
       '</Tab>',
     ]),
@@ -525,9 +610,15 @@ async function main() {
 
   // The console links each screen to its page here: /kb/sse/open/?r=<console route> reads this
   // map (app/sse/open/page.tsx). ZTNA is written first, so a screen in both opens there.
-  routeMap['/sase/help/codes'] ??= `${URL_BASE}/ztna/troubleshooting/messages-and-error-codes/`;
-  await mkdir(path.join(APP_ROOT_DIR, 'public'), { recursive: true });
-  await writeFile(path.join(APP_ROOT_DIR, 'public', 'sse-route-map.json'), JSON.stringify(routeMap) + '\n');
+  for (const ed of EDITIONS) routeMaps[ed]['/sase/help/codes'] ??= `${URL_BASE}/${ed}/troubleshooting/messages-and-error-codes/`;
+  await writeFile(path.join(MD_ROOT, URL_BASE.slice(1), 'route-map.json'), JSON.stringify(routeMaps) + '\n');
+
+  // Everything generated is the generator's own and never committed: each output directory
+  // carries its own .gitignore, so the shared root .gitignore needs no SSE lines.
+  for (const dir of [OUT, path.join(MD_ROOT, URL_BASE.slice(1))]) await writeFile(path.join(dir, '.gitignore'), '*\n');
+
+  // The API reference, from the same source tree (nexapp-sse/generate-api.ts).
+  await import('./generate-api.ts');
 }
 
 /** One edition of the manual, written under CUR. */
@@ -564,7 +655,7 @@ async function buildEdition(
   nav.forEach((g, gi) => {
     const ch = menuChapters[gi];
     for (const e of g.entries) {
-      const s = slug((e.subHeading ? e.subHeading + '-' : '') + e.label);
+      const s = e.subHeading ? `${slug(e.subHeading)}/${slug(e.label)}` : slug(e.label);
       const title = `${num(ch)} ${e.label}`;
       ch.sections.push({ slug: s, title, summary: '', group: e.subHeading });
       refs.set(e, { e, title, url: `${CUR.base}/${ch.slug}/${s}` });
@@ -612,9 +703,11 @@ async function buildEdition(
   for (const p of await readIntroduction()) {
     if (p.edition !== 'both' && p.edition !== ed) continue;
     const title = `${num(intro)} ${p.title}`;
-    const body = consoleLinks(p.body);
+    // The introduction's figures (components/sse-intro.tsx) are told the edition; the Markdown
+    // twin, which has no components, gets their words instead.
+    const body = consoleLinks(p.body).replace(/<(SseServiceMap|SseServices)\s*\/>/g, `<$1 edition="${ed}" />`);
     intro.sections.push({ slug: p.slug, title, summary: p.description });
-    await writePage(`introduction/${p.slug}`, { title, description: p.description, kind: 'topic', updated: p.updated, mdx: mdxSafe(body), md: body });
+    await writePage(`introduction/${p.slug}`, { title, description: p.description, kind: 'topic', updated: p.updated, mdx: mdxSafe(body), md: introMarkdown(body, ed) });
   }
   {
     const b = new Body();
@@ -688,7 +781,7 @@ async function buildEdition(
     b.both('### Enter your password', '', 'Type your password and sign in. If your account has a second factor, the page asks for it next.', '');
     if (signIn?.passwordShot && shots.has(signIn.passwordShot)) b.mdx(shotTag(`/kb/img/sse/${signIn.passwordShot}`, 'The password step', 'The password step.'), '');
     b.mdx('</Step>', '<Step>', '');
-    b.both('### The console opens', '', 'The console opens on the screen you were last on, or on the overview.', '');
+    b.both('### The console opens', '', 'The console opens the page you were going to, or the overview.', '');
     b.mdx('</Step>', '</Steps>', '');
     const other = (signIn?.buttons ?? []).filter((x) => !/^(Next|Sign in)$/i.test(x));
     if (other.length) b.both('## Other ways to sign in', '', `The sign-in page also offers: ${other.map((o) => `**${esc(o)}**`).join(', ')}. Which of these appear depends on how your organisation is set up.`, '');
@@ -714,7 +807,7 @@ async function buildEdition(
     b.both(
       '## The menu',
       '',
-      'The menu on the left has one entry per chapter of this manual from chapter 3 on; open an entry to see its screens. You see only the screens your role allows (see chapter ' + roles.n + ').',
+      'Each entry in the menu on the left is a chapter of this manual, after Getting started and before Roles and permissions; open an entry to see its screens. You see only the screens your role allows (see chapter ' + roles.n + ').',
       '',
       ...menuChapters.map((c) => `- [${c.n} ${esc(c.title)}](${CUR.base}/${c.slug}/)`),
       '',
@@ -731,7 +824,7 @@ async function buildEdition(
   // Roles and permissions
   {
     const b = new Body();
-    b.both('What an administrator sees in the menu depends on their role. A screen hidden from someone is refused to them by the server as well, so hiding it is never the only protection.', '');
+    b.both('What an administrator sees in the menu depends on their role. This chapter lists the screens by who sees them in the menu; what each role may change is set under Admins & roles.', '');
     const all = nav.flatMap((g) => g.entries);
     const classes = [...new Set([...AUDIENCES, ...all.map(whoSees)])].filter((a) => all.some((e) => whoSees(e) === a));
     for (const a of classes) {
@@ -757,13 +850,16 @@ async function buildEdition(
     await writePage('troubleshooting/messages-and-error-codes', { title, description: d, kind: 'topic', updated: man.capturedAt, mdx: msg, md: msg });
   }
   const guides = await readGuides();
+  const TROUBLE_SLUGS = new Set(['windows-client-troubleshooting']);
+  const guideLinks = (md: string) =>
+    md.replace(/\(guide:([a-z0-9-]+)(#[^)]*)?\)/g, (_m, slugName: string, hash?: string) => `(${CUR.base}/${TROUBLE_SLUGS.has(slugName) ? 'troubleshooting' : 'guides'}/${slugName}/${hash ?? ''})`);
   const TROUBLE = new Set(['windows-client-troubleshooting']);
   for (const g of guides) {
     const ch = TROUBLE.has(g.slug) ? trouble : guideCh;
     const title = `${num(ch)} ${g.title}`;
     ch.sections.push({ slug: g.slug, title, summary: g.description });
     const note = `<small>From \`${g.from}\` in the Nexapp SSE repository.</small>\n\n`;
-    await writePage(`${ch.slug}/${g.slug}`, { title, description: g.description, kind: 'guide', updated: lastCommitDay(g.from), mdx: note + mdxSafe(g.body), md: g.body });
+    await writePage(`${ch.slug}/${g.slug}`, { title, description: g.description, kind: 'guide', updated: lastCommitDay(g.from), mdx: note + mdxSafe(guideLinks(g.body)), md: guideLinks(g.body) });
   }
 
   // Each chapter's own page and its place in the sidebar. A menu's sub-headings become
@@ -773,6 +869,7 @@ async function buildEdition(
     const X: string[] = [];
     const M: string[] = [];
     const pages: string[] = [];
+    const folders = new Map<string, { title: string; pages: string[] }>();
     let group: string | undefined;
     let open = false;
     for (const s of ch.sections) {
@@ -781,10 +878,18 @@ async function buildEdition(
         if (s.group) {
           X.push(`## ${esc(s.group)}`, '');
           M.push('', `## ${s.group}`, '');
-          pages.push(`---${s.group}---`);
         }
         group = s.group;
         open = false;
+      }
+      // A sub-heading's screens live in its own folder (its meta.json below); the chapter lists the folder once.
+      const [folder, leaf] = s.slug.includes('/') ? s.slug.split('/') : [undefined, s.slug];
+      if (folder) {
+        if (!folders.has(folder)) {
+          folders.set(folder, { title: s.group ?? folder, pages: [] });
+          pages.push(folder);
+        }
+        folders.get(folder)!.pages.push(leaf);
       }
       if (!open) {
         X.push('<Cards>');
@@ -792,11 +897,15 @@ async function buildEdition(
       }
       X.push(`  <Card title=${jsx(s.title)} href=${jsx(`${CUR.base}/${ch.slug}/${s.slug}`)}>`, `    ${esc(s.summary)}`, '  </Card>');
       M.push(`- [${s.title}](${CUR.base}/${ch.slug}/${s.slug}/) — ${s.summary}`);
-      pages.push(s.slug);
+      if (!folder) pages.push(s.slug);
     }
     if (open) X.push('</Cards>', '');
     await writePage(`${ch.slug}/index`, { title, description: ch.lede, kind: 'chapter', updated: man.capturedAt, mdx: X.join('\n'), md: M.join('\n') });
     await writeFile(path.join(CUR.out, ch.slug, 'meta.json'), JSON.stringify({ title, ...(ICONS[ch.title] ? { icon: ICONS[ch.title] } : {}), pages }, null, 2) + '\n');
+    for (const [folder, f] of folders) {
+      await mkdir(path.join(CUR.out, ch.slug, folder), { recursive: true });
+      await writeFile(path.join(CUR.out, ch.slug, folder, 'meta.json'), JSON.stringify({ title: f.title, defaultOpen: true, pages: f.pages }, null, 2) + '\n');
+    }
   }
 
   // The edition's front page, and its place as a tab in the sidebar.
@@ -820,13 +929,7 @@ async function buildEdition(
     '',
     '## Chapters',
     '',
-    '<Cards>',
-    ...chapters.flatMap((c) => [
-      `  <Card title=${jsx(`${c.n} ${c.title}`)} href=${jsx(`${CUR.base}/${c.slug}`)}${ICONS[c.title] ? ` icon={<ChapterIcon name=${jsx(ICONS[c.title])} />}` : ''}>`,
-      `    ${esc(plural(c.sections.length, 'section'))}`,
-      '  </Card>',
-    ]),
-    '</Cards>',
+    `<ManualChapters items=${jsx(chapters.map((c) => ({ n: c.n, title: c.title, href: `${CUR.base}/${c.slug}`, meta: plural(c.sections.length, 'section') })))} />`,
     '',
   ];
   await writeFile(path.join(CUR.out, 'index.mdx'), F.join('\n'));

@@ -19,6 +19,8 @@ export const CONTROLLER_API_TAG = 'controller-api';
 export const DOCS_TAG = 'sdwan-lite';
 export const SSE_TAG = 'sse';
 export const TRUSTIQ_TAG = 'trustiq';
+// The SSE API reference apart from the manual, so a screen's own page is what a search for its name finds.
+export const SSE_API_TAG = 'sse-api';
 
 export const SEARCH_TAGS = [
   { value: CONTROLLER_TAG, label: 'Handbook' },
@@ -26,11 +28,13 @@ export const SEARCH_TAGS = [
   { value: DOCS_TAG, label: 'SDWAN Lite' },
   { value: SSE_TAG, label: 'Nexapp SSE' },
   { value: TRUSTIQ_TAG, label: 'Nexapp TrustIQ' },
+  { value: SSE_API_TAG, label: 'Nexapp SSE API' },
 ] as const;
 
 /** Which part of the index a page belongs to, from its URL. */
 export function tagForPath(pathname: string): string {
   if (pathname.startsWith('/docs')) return DOCS_TAG;
+  if (pathname.startsWith('/sse/api')) return SSE_API_TAG;
   if (pathname.startsWith('/sse')) return SSE_TAG;
   if (pathname.startsWith('/trustiq')) return TRUSTIQ_TAG;
   if (pathname.startsWith('/controller/api')) return CONTROLLER_API_TAG;

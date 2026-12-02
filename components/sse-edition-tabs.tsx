@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Cloud, Lock } from 'lucide-react';
+import { Cloud, Code, Lock } from 'lucide-react';
 
 /**
  * ZTNA | SSE: the manual's two editions as tabs at the top of the contents (owner, 2 Dec:
@@ -13,11 +13,12 @@ import { Cloud, Lock } from 'lucide-react';
 const EDITIONS = [
   { key: 'ztna', label: 'ZTNA', Icon: Lock },
   { key: 'sse', label: 'SSE', Icon: Cloud },
+  { key: 'api', label: 'API', Icon: Code },
 ] as const;
 
-export function EditionTabs({ pages }: { pages: Record<'ztna' | 'sse', string[]> }) {
+export function EditionTabs({ pages }: { pages: Record<'ztna' | 'sse' | 'api', string[]> }) {
   const path = (usePathname() ?? '').replace(/\/$/, '');
-  const m = /^\/sse\/(ztna|sse)(\/.*)?$/.exec(path);
+  const m = /^\/sse\/(ztna|sse|api)(\/.*)?$/.exec(path);
   const current = m?.[1];
   const rest = m?.[2] ?? '';
   return (

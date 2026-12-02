@@ -113,9 +113,17 @@ if [[ "$ONLY_BUILT" == "1" ]]; then
   [[ -n "$BUILT" ]] || { echo "  nothing came out whole; nothing published" >&2; exit 1; }
   for hb in $BUILT; do
     rsync -az --delete ${DRY:+$DRY} "out/$hb/" "${DEST}/$hb/"
+    # Its own Markdown twins and pictures go with it, so a removed page's go too.
+    for own in "md/$hb" "img/$hb"; do
+      [[ -d "out/$own" ]] && rsync -az --delete ${DRY:+$DRY} "out/$own/" "${DEST}/$own/"
+    done
     echo "  replaced /$hb"
   done
-  rsync -az ${DRY:+$DRY} --exclude=/docs/ --exclude=/controller/ --exclude=/sse/ --exclude=/trustiq/ out/ "${DEST}/"
+  # The shared assets are merged. The search index covers every handbook, so one built
+  # without the others would drop them from search: it is copied only when all were built.
+  SKIP_SEARCH=""
+  [[ "$BUILT" == " docs controller sse trustiq" ]] || { SKIP_SEARCH="--exclude=/api/search"; echo "  search index kept as it is (not every handbook was built)"; }
+  rsync -az ${DRY:+$DRY} --exclude=/docs/ --exclude=/controller/ --exclude=/sse/ --exclude=/trustiq/ $SKIP_SEARCH out/ "${DEST}/"
   echo "  merged the shared assets"
 else
   say "3/3 publish to ${DEST}"
