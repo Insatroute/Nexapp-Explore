@@ -1504,5 +1504,20 @@
     "frontend/src/components/Icon.jsx": "137fd72dbf5b3b04",
     "frontend/src/data/rbiControls.js": "585416ba8717ddbe",
     "frontend/src/pages/Compliance.jsx": "78a926dafa17c032"
+  },
+  "/config-compare": {
+    "frontend/src/components/DataTable.jsx": "206af911d50aa4e6",
+    "frontend/src/components/EmptyState.jsx": "58b17bc06e4a2c0f",
+    "frontend/src/components/HealthDot.jsx": "2b27674448360da6",
+    "frontend/src/components/Icon.jsx": "b44aff7b8cefb8d7",
+    "frontend/src/components/RowMenu.jsx": "6a52e2a1468f000b",
+    "frontend/src/components/Select.jsx": "782ed0742fa58128",
+    "frontend/src/components/StatusBadge.jsx": "ff3fbf0631fce66c",
+    "frontend/src/components/Tabs.jsx": "665505d64888a341",
+    "frontend/src/components/useConfirm.jsx": "3b4fcc8fc6d1a922",
+    "frontend/src/features/scope/scopeSlice.js": "0f99c4c7a6589323",
+    "frontend/src/features/toast/useToast.js": "da8b7cad7911dcf1",
+    "frontend/src/pages/ConfigCompare.jsx": "5c409a384fb91efc",
+    "frontend/src/utils/datetime.js": "abb5bcf4a8f32476"
   }
 }
