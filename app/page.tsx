@@ -4,16 +4,16 @@ import Link from 'next/link';
 // is exported to plain HTML — so without a real page here, "/" is a 404 for anyone
 // who trims the URL, and Next's own route-tree prefetch 404s alongside it.
 //
-// Two handbooks ship from this one app: SDWAN Lite at /docs and the Nexapp
-// Controller at /controller. Both links are internal, so neither depends on a
-// second server being up.
+// Three handbooks ship from this one app: SDWAN Lite at /docs, the Nexapp
+// Controller at /controller and Nexapp SSE at /sse. All links are internal, so
+// none depends on a second server being up.
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-8 px-6 text-center">
       <div className="flex flex-col gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">Nexapp knowledge base</h1>
         <p className="text-fd-muted-foreground max-w-md">
-          Two platforms, documented from the platforms themselves — how each one
+          Three platforms, documented from the platforms themselves — how each one
           works, and how to do the everyday jobs.
         </p>
       </div>
@@ -32,6 +32,12 @@ export default function Home() {
           className="border border-fd-border bg-fd-card text-fd-card-foreground rounded-lg px-5 py-2.5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
         >
           Nexapp Controller handbook
+        </Link>
+        <Link
+          href="/sse"
+          className="border border-fd-border bg-fd-card text-fd-card-foreground rounded-lg px-5 py-2.5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+        >
+          Nexapp SSE handbook
         </Link>
       </div>
     </main>

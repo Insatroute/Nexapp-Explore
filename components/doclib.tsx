@@ -50,6 +50,7 @@ export function DocHero({
         <span className="dl-hero__kicker">Documentation</span>
         <nav className="dl-hero__nav">
           <Link href="/docs">SDWAN Lite</Link>
+          <Link href="/sse">Nexapp SSE</Link>
           <Link href="/controller/api">API reference</Link>
         </nav>
       </div>

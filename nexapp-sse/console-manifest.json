@@ -1,0 +1,3389 @@
+{
+ "capturedFrom": "console.nexapp.co.in",
+ "capturedAt": "2026-12-02",
+ "pages": [
+  {
+   "route": "/sase/overview",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/dashboard",
+   "landed": "/dashboard",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/dashboard",
+   "landed": "/sase/dashboard",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/visualizer",
+   "landed": "/sase/visualizer",
+   "tabs": [
+    "Access",
+    "Network",
+    "User",
+    "Group",
+    "Application",
+    "Networks"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Topology",
+   "description": "Who can reach which application, and through which access policy."
+  },
+  {
+   "route": "/sase/favourites",
+   "landed": "/sase/favourites",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Starred objects"
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Favourites",
+   "description": "Nothing starred yet?"
+  },
+  {
+   "route": "/sase/dashboards",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/users",
+   "landed": "/sase/users",
+   "tabs": [
+    "Users",
+    "Connected now"
+   ],
+   "sections": [
+    {
+     "title": "All users"
+    }
+   ],
+   "columns": [
+    "User ▲",
+    "Status",
+    "Access",
+    "Device",
+    "Last seen",
+    "Second factor",
+    "Risk",
+    "Sign-in",
+    "Department",
+    "Groups",
+    "Branch office",
+    "PoP",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Users",
+   "description": "People in your organisation who sign in through the Instaaccess client. Directory sync: Not connected"
+  },
+  {
+   "route": "/sase/sdp-users-overview",
+   "landed": "/sase/sdp-users-overview",
+   "tabs": [
+    "Users",
+    "Connected now"
+   ],
+   "sections": [
+    {
+     "title": "Live users",
+     "help": "A user is live when their client was active in that time; gateways and machine tunnels are not counted."
+    }
+   ],
+   "columns": [
+    "User",
+    "Status",
+    "Apps",
+    "Total throughput↓",
+    "Up",
+    "Down",
+    "Last seen (UTC)",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Connected now",
+   "description": "The latest report from each user’s Instaaccess client, busiest first."
+  },
+  {
+   "route": "/sase/users/groups",
+   "landed": "/sase/users/groups",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Directory organisational units",
+     "help": "Read from each synced user’s distinguished name. A view only: a policy names a group or a department, not a unit."
+    },
+    {
+     "title": "Organisational units"
+    }
+   ],
+   "columns": [
+    "Group↑",
+    "Parent",
+    "Kind",
+    "Members",
+    "Used in",
+    "Source",
+    "Updated (UTC)",
+    "Actions",
+    "Organisational unit",
+    "Users",
+    "Who",
+    "Unit"
+   ],
+   "actions": [],
+   "title": "Groups",
+   "description": "Groups and departments decide who an access policy applies to."
+  },
+  {
+   "route": "/sase/users/departments",
+   "landed": "/sase/users/departments",
+   "tabs": [],
+   "sections": [],
+   "columns": [
+    "Department",
+    "Users",
+    "Sub-departments",
+    "Used in",
+    "Policy selector",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Departments",
+   "description": "Each user has one department; a policy on a department covers its sub-departments. 1 user in your organisation. Sub-departments count in the department above them."
+  },
+  {
+   "route": "/sase/devices",
+   "landed": "/sase/devices",
+   "tabs": [
+    "Devices",
+    "Device groups",
+    "Device tags",
+    "Device risk",
+    "Posture checks",
+    "Changes",
+    "Fleet health",
+    "Settings"
+   ],
+   "sections": [
+    {
+     "title": "All devices"
+    },
+    {
+     "title": "Device checks by operating system"
+    }
+   ],
+   "columns": [
+    "Device",
+    "Owner",
+    "Operating system",
+    "Client",
+    "Device checks",
+    "Access",
+    "Certificate",
+    "Last seen (UTC)",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Devices",
+   "description": "Enrolled devices, who owns them and whether they pass the device checks."
+  },
+  {
+   "route": "/sase/device-risk",
+   "landed": "/sase/device-risk",
+   "tabs": [
+    "Devices",
+    "Device groups",
+    "Device tags",
+    "Device risk",
+    "Posture checks",
+    "Risk bands",
+    "Quarantine exceptions"
+   ],
+   "sections": [
+    {
+     "title": "All devices"
+    }
+   ],
+   "columns": [
+    "Device",
+    "Risk↓",
+    "What is driving it",
+    "Managed",
+    "Scored",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Device risk",
+   "description": "What is wrong with each device, worst first, and what is driving its score."
+  },
+  {
+   "route": "/sase/posture",
+   "landed": "/sase/posture",
+   "tabs": [
+    "Devices",
+    "Device groups",
+    "Device tags",
+    "Device risk",
+    "Posture checks"
+   ],
+   "sections": [
+    {
+     "title": "Checks",
+     "help": "Each check a device is held to, the apps that require it, and how the fleet fares."
+    },
+    {
+     "title": "Recent changes"
+    }
+   ],
+   "columns": [
+    "Name",
+    "Type",
+    "Used by",
+    "Devices",
+    "Exemptions",
+    "Updated (UTC)",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Device posture",
+   "description": "Checks a device must pass before it can open the apps whose access policies require them."
+  },
+  {
+   "route": "/sase/auth/jwt-signers",
+   "landed": "/sase/auth/jwt-signers",
+   "tabs": [
+    "Identity providers",
+    "Directories",
+    "SAML",
+    "SCIM",
+    "Single sign-on",
+    "Providers",
+    "Directory sync",
+    "Provisioning settings"
+   ],
+   "sections": [
+    {
+     "title": "Providers",
+     "help": "Every provider people sign in with, and where their accounts come from."
+    }
+   ],
+   "columns": [
+    "Name",
+    "Sign-in",
+    "Accounts come from",
+    "Users",
+    "Connection test",
+    "Last sign-in (UTC)",
+    "Status",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Identity providers",
+   "description": "Where people sign in, and where their accounts and groups come from."
+  },
+  {
+   "route": "/sase/identity/single-sign-on",
+   "landed": "/sase/identity/single-sign-on",
+   "tabs": [
+    "Identity providers",
+    "Directories",
+    "SAML",
+    "SCIM",
+    "Single sign-on",
+    "Policy and providers",
+    "Domain rules",
+    "Routing",
+    "Admin providers",
+    "Shared domains",
+    "Outage fallback",
+    "Sign-in protection",
+    "Policy claims",
+    "Certificate revocation"
+   ],
+   "sections": [
+    {
+     "title": "Providers",
+     "help": "Managed under Identity providers."
+    }
+   ],
+   "columns": [
+    "Provider",
+    "Role",
+    "Enforced",
+    "Last SSO sign-in",
+    "Actions"
+   ],
+   "actions": [
+    "Sign-in policy"
+   ],
+   "title": "Single sign-on",
+   "description": "0 providers and 0 domain rules in this organisation's sign-in policy."
+  },
+  {
+   "route": "/sase/certificates",
+   "landed": "/sase/certificates",
+   "tabs": [
+    "Enrolments0",
+    "Device certificates1",
+    "Certificate authorities0",
+    "Issuance policies0",
+    "Lifecycle events7"
+   ],
+   "sections": [
+    {
+     "title": "Outstanding enrolments",
+     "help": "A link a person opens in the Instaaccess client to get a device certificate or set a password."
+    }
+   ],
+   "columns": [
+    "User",
+    "Method",
+    "Created (UTC)",
+    "Expires (UTC)",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Certificates",
+   "description": "Device certificates, the enrolments that issue them, the authorities that sign them, and the rules they are minted under."
+  },
+  {
+   "route": "/sase/identity/mac-authentication",
+   "landed": "/sase/identity/mac-authentication",
+   "tabs": [
+    "Hardware addresses6",
+    "Sightings150",
+    "Posture checks0",
+    "Held changes"
+   ],
+   "sections": [
+    {
+     "title": "Hardware addresses"
+    }
+   ],
+   "columns": [
+    "MAC",
+    "Status",
+    "Source",
+    "Device",
+    "Identity",
+    "Last seen↓",
+    "Actions"
+   ],
+   "actions": [
+    "Settings",
+    "Import CSV"
+   ],
+   "title": "MAC authentication",
+   "description": "Device identity by hardware address."
+  },
+  {
+   "route": "/sase/identity/user-awareness",
+   "landed": "/sase/identity/user-awareness",
+   "tabs": [
+    "By the Instaaccess client1",
+    "By a logon collector0",
+    "Terminal hosts"
+   ],
+   "sections": [
+    {
+     "title": "Identified by the Instaaccess client"
+    }
+   ],
+   "columns": [
+    "User",
+    "Source address",
+    "Identified by",
+    "Last activity",
+    "Actions"
+   ],
+   "actions": [
+    "Set up a collector"
+   ],
+   "title": "User awareness",
+   "description": "Who is behind which address in this organisation."
+  },
+  {
+   "route": "/sase/auth/policies",
+   "landed": "/sase/auth/policies",
+   "tabs": [
+    "Auth Policies",
+    "Authenticators",
+    "Certificate authorities"
+   ],
+   "sections": [],
+   "columns": [
+    "Name↑",
+    "Authentication methods",
+    "Multi-factor",
+    "Owner",
+    "Created",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Authentication",
+   "description": "How identities are allowed to sign in."
+  },
+  {
+   "route": "/sase/authenticators",
+   "landed": "/sase/authenticators",
+   "tabs": [
+    "Auth Policies",
+    "Authenticators",
+    "Certificate authorities"
+   ],
+   "sections": [],
+   "columns": [
+    "Method↑",
+    "Identity",
+    "Fingerprint",
+    "Created",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Authenticators",
+   "description": "Credentials minted through enrolment: created from a user, not from this page."
+  },
+  {
+   "route": "/sase/auth/certificates",
+   "landed": "/sase/auth/certificates",
+   "tabs": [
+    "Auth Policies",
+    "Authenticators",
+    "Certificate authorities"
+   ],
+   "sections": [],
+   "columns": [
+    "Name↑",
+    "Verified",
+    "Auth enabled",
+    "Auto enrolment",
+    "Fingerprint",
+    "Created",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Certificate Authorities",
+   "description": "0 certificate authorities: 0 verified, 0 usable for client certificates, 0 enrol on first connect."
+  },
+  {
+   "route": "/sase/access-overview",
+   "landed": "/sase/access-overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Access over 30 days"
+    },
+    {
+     "title": "Access outcomes"
+    },
+    {
+     "title": "Top users"
+    },
+    {
+     "title": "Resources accessed"
+    }
+   ],
+   "columns": [],
+   "actions": [
+    "About this data",
+    "Refresh"
+   ],
+   "title": "Access overview",
+   "description": "Who reaches which private apps over ZTNA, through which PoPs, and what policy decided. 634 access events, 3 Nov 2026 to 2 Dec 2026"
+  },
+  {
+   "route": "/sase/hosts",
+   "landed": "/sase/hosts",
+   "tabs": [
+    "Applications2",
+    "Application groups",
+    "Address objects",
+    "Tools"
+   ],
+   "sections": [
+    {
+     "title": "Private applications"
+    }
+   ],
+   "columns": [
+    "Application",
+    "Status",
+    "Type",
+    "Who may connect",
+    "Gateways",
+    "Requests today",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Applications",
+   "description": "The private apps users reach through a gateway, who may connect, and whether each one is reachable."
+  },
+  {
+   "route": "/sase/policies",
+   "landed": "/sase/policies",
+   "tabs": [
+    "Access policies3",
+    "Deny rules and exceptions",
+    "Simulator",
+    "Templates",
+    "History"
+   ],
+   "sections": [
+    {
+     "title": "Access policies"
+    }
+   ],
+   "columns": [
+    "Policy",
+    "On",
+    "Who",
+    "Applications",
+    "Device must show",
+    "Today",
+    "Status",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Access policies",
+   "description": "Which users may reach which applications, and what their device must show first."
+  },
+  {
+   "route": "/sase/ztna/discovery",
+   "landed": "/sase/ztna/discovery",
+   "tabs": [
+    "Found2",
+    "Sources",
+    "Settings",
+    "Destinations2",
+    "Segments",
+    "Hosts per app"
+   ],
+   "sections": [
+    {
+     "title": "Discovered destinations"
+    }
+   ],
+   "columns": [
+    "Host",
+    "Port and protocol",
+    "Last seen↓",
+    "Hits",
+    "Identities",
+    "Devices",
+    "Risk",
+    "Status",
+    "Actions"
+   ],
+   "actions": [
+    "Protect an application"
+   ],
+   "title": "Discovery",
+   "description": "0 suggested, 2 new. Private destinations the client saw that are not yet applications."
+  },
+  {
+   "route": "/sase/ztna/privileged-access",
+   "landed": "/sase/ztna/privileged-access",
+   "tabs": [
+    "Apps0",
+    "Requests0",
+    "Sessions",
+    "Credentials",
+    "Privileged apps0",
+    "Portals",
+    "Infrastructure"
+   ],
+   "sections": [
+    {
+     "title": "Privileged apps"
+    }
+   ],
+   "columns": [
+    "Application",
+    "Protocol",
+    "MFA",
+    "Max session",
+    "Allowed windows",
+    "JIT",
+    "Actions"
+   ],
+   "actions": [
+    "Request access",
+    "Mark as privileged"
+   ],
+   "title": "Privileged access",
+   "description": "0 privileged apps. Time-bound, approved access to production systems."
+  },
+  {
+   "route": "/sase/ztna/request-access",
+   "landed": "/sase/ztna/request-access",
+   "tabs": [
+    "Apps you can request0",
+    "Packages",
+    "My requests0"
+   ],
+   "sections": [
+    {
+     "title": "Apps you can request"
+    }
+   ],
+   "columns": [
+    "Application",
+    "Type",
+    "Length",
+    "Request",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Request access",
+   "description": "Ask for time-limited access to an app. Approvers decide on your reason."
+  },
+  {
+   "route": "/sase/app-monitors",
+   "landed": "/sase/app-monitors",
+   "tabs": [
+    "Monitors0",
+    "Monitored applications",
+    "Users' connections",
+    "Sites and users",
+    "Devices",
+    "Thresholds"
+   ],
+   "sections": [
+    {
+     "title": "Monitors"
+    }
+   ],
+   "columns": [
+    "Monitor",
+    "Last result",
+    "Latency",
+    "Experience",
+    "Reason",
+    "Collection",
+    "On",
+    "Last run",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "App monitors",
+   "description": "0 monitors · 0 failing · 0 of 100 allowed, each also run by every signed-in Windows client"
+  },
+  {
+   "route": "/sase/experience",
+   "landed": "/sase/app-monitors",
+   "tabs": [
+    "Monitors0",
+    "Monitored applications",
+    "Users' connections",
+    "Sites and users",
+    "Devices",
+    "Thresholds"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "App monitors",
+   "description": "0 monitors · 0 failing · 0 of 100 allowed, each also run by every signed-in Windows client"
+  },
+  {
+   "route": "/sase/app-analytics",
+   "landed": "/sase/app-analytics",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Top categories"
+    },
+    {
+     "title": "Top applications"
+    },
+    {
+     "title": "Risk distribution"
+    },
+    {
+     "title": "Applications"
+    }
+   ],
+   "columns": [
+    "Application",
+    "Category",
+    "Risk",
+    "Seen by",
+    "Users",
+    "Transactions",
+    "Data↓",
+    "Blocked",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "App analytics",
+   "description": "6 private apps observed in the last 24 hours, from ZTNA events."
+  },
+  {
+   "route": "/sase/ztna/browser-access-control",
+   "landed": "/sase/ztna/browser-access-control",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Applications"
+    }
+   ],
+   "columns": [
+    "Application",
+    "Browser access",
+    "Hostname",
+    "Backend",
+    "Methods",
+    "Upload and download",
+    "Proxy",
+    "Actions"
+   ],
+   "actions": [
+    "Enable browser access"
+   ],
+   "title": "Browser access control",
+   "description": "0 published apps: private apps reachable in a browser, without the client."
+  },
+  {
+   "route": "/sase/ztna/applications-portal",
+   "landed": "/sase/ztna/applications-portal",
+   "tabs": [
+    "Exposed apps0",
+    "Active sessions"
+   ],
+   "sections": [
+    {
+     "title": "Exposed apps"
+    }
+   ],
+   "columns": [
+    "Application",
+    "Health",
+    "Opens at",
+    "Upload and download"
+   ],
+   "actions": [
+    "Preview portal",
+    "Portal settings",
+    "Configure portal"
+   ],
+   "title": "Applications portal",
+   "description": "0 exposed apps, not configured: where users land without the client."
+  },
+  {
+   "route": "/sase/ztna/custom-domains",
+   "landed": "/sase/ztna/custom-domains",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Certificates",
+     "help": "Your own certificates for the portal and the apps. Without one, the proxy uses the platform’s certificate. On the standard install, encryption ends at the controller, so browsers see the controller’s certificate: one uploaded here is used only by a browser-access proxy run for your organisation."
+    },
+    {
+     "title": "Issue certificates from your CA",
+     "help": "The platform makes the key, asks your CA to sign a certificate for portal.<apps domain> and *.<apps domain>, uses it like an upload and asks again 30 days before it ends. The key never leaves the platform."
+    }
+   ],
+   "columns": [
+    "Name",
+    "Covers",
+    "Issuer",
+    "Valid until",
+    "State",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Custom domains",
+   "description": "The domain your published apps answer at, and the certificates browsers see for it."
+  },
+  {
+   "route": "/sase/ztna/proxy-clusters",
+   "landed": "/sase/ztna/proxy-clusters",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Your own proxy",
+     "help": "Published apps go through this proxy instead of the platform's. Only a platform administrator registers it."
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Clusters",
+   "description": "The browser-access proxy your organisation runs itself, in place of the platform's."
+  },
+  {
+   "route": "/sase/policy-engine",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/unified",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/domain-index",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/dependencies",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy-overview",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/templates",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/simulator",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/decision-explorer",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/impact-analysis",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/findings",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/ai/policy-recommendations",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policy/tags",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/policies/router",
+   "landed": "/sase/policies/router",
+   "tabs": [
+    "Gateway policies",
+    "Application–gateway policies"
+   ],
+   "sections": [
+    {
+     "title": "Users to gateways"
+    },
+    {
+     "title": "Which policy lets a user reach an app?",
+     "help": "Checked against live policy."
+    }
+   ],
+   "columns": [
+    "Name↑",
+    "Match",
+    "Who may connect",
+    "Through gateways",
+    "Type",
+    "Created",
+    "Actions"
+   ],
+   "actions": [
+    "New policy"
+   ],
+   "title": "Gateway policies",
+   "description": "Which users may use which gateways, and which applications those gateways may carry."
+  },
+  {
+   "route": "/sase/policies/service-router",
+   "landed": "/sase/policies/service-router",
+   "tabs": [
+    "Gateway policies",
+    "Application–gateway policies"
+   ],
+   "sections": [
+    {
+     "title": "Applications to gateways"
+    },
+    {
+     "title": "Which policy lets a user reach an app?",
+     "help": "Checked against live policy."
+    }
+   ],
+   "columns": [
+    "Name↑",
+    "Match",
+    "Applications",
+    "Through gateways",
+    "Type",
+    "Created",
+    "Actions"
+   ],
+   "actions": [
+    "New policy"
+   ],
+   "title": "Gateway policies",
+   "description": "Which users may use which gateways, and which applications those gateways may carry."
+  },
+  {
+   "route": "/sase/attributes",
+   "landed": "/sase/attributes",
+   "tabs": [
+    "Users2",
+    "Gateways1",
+    "Applications2",
+    "Posture checks1"
+   ],
+   "sections": [
+    {
+     "title": "User attributes"
+    }
+   ],
+   "columns": [
+    "Attribute↑",
+    "Carried by",
+    "Used by",
+    "State",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Attributes",
+   "description": "An attribute appears here only while something carries it. Assign attributes on the identity, gateway, service or posture check itself."
+  },
+  {
+   "route": "/sase/networks",
+   "landed": "/sase/networks",
+   "tabs": [
+    "Gateways1",
+    "Gateway policies4",
+    "App hosting2",
+    "PoPs and latency",
+    "Groups",
+    "Updates",
+    "Supported versions",
+    "Inactive gateways",
+    "DNS",
+    "Protection",
+    "Selection",
+    "Isolated apps",
+    "Timeouts",
+    "Sizing",
+    "Failback",
+    "Source IP anchoring",
+    "Tunnel protocols",
+    "Provisioning keys",
+    "Service IP ranges",
+    "Encryption"
+   ],
+   "sections": [
+    {
+     "title": "Gateways"
+    },
+    {
+     "title": "Gateway settings"
+    },
+    {
+     "title": "Server groups"
+    }
+   ],
+   "columns": [
+    "Gateway",
+    "Location",
+    "Status",
+    "Sessions",
+    "Throughput",
+    "Apps served",
+    "Version",
+    "Last seen (UTC)",
+    "Enabled",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Gateways",
+   "description": "The platform and console run at console.nexapp.co.in."
+  },
+  {
+   "route": "/sase/networks/pops",
+   "landed": "/sase/networks/pops",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Traffic region"
+    },
+    {
+     "title": "Health by site"
+    }
+   ],
+   "columns": [
+    "Site",
+    "Gateways",
+    "Health",
+    "Offline now",
+    "PoP",
+    "Region",
+    "Status",
+    "Cost",
+    "Protocols",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "PoPs",
+   "description": "1 PoP · 1 online · this organisation · now"
+  },
+  {
+   "route": "/sase/networks/remote-networks",
+   "landed": "/sase/networks/remote-networks",
+   "tabs": [
+    "Sites0",
+    "Remote networks0"
+   ],
+   "sections": [
+    {
+     "title": "Sites"
+    }
+   ],
+   "columns": [
+    "Name",
+    "Gateways",
+    "Applications",
+    "Address ranges",
+    "Remote networks",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Remote networks",
+   "description": "Sites, and the networks behind your gateways: on-premises LANs and cloud VPCs or VNets."
+  },
+  {
+   "route": "/sase/networks/dns/nameservers",
+   "landed": "/sase/networks/dns/nameservers",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Nameservers",
+   "description": "The resolvers your gateways trust, and how they answer public domains."
+  },
+  {
+   "route": "/sase/networks/dns/zones",
+   "landed": "/sase/networks/dns/zones",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Zones",
+   "description": "Which resolver answers each private domain, fixed names, and Active Directory sites per gateway group."
+  },
+  {
+   "route": "/sase/networks/dns/settings",
+   "landed": "/sase/networks/dns/settings",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "DNS settings",
+   "description": "Allowed addresses, the cache and warnings for answers that keep changing."
+  },
+  {
+   "route": "/sase/ztna/client-profiles",
+   "landed": "/sase/ztna/client-profiles",
+   "tabs": [
+    "Profiles1",
+    "Who gets which profile",
+    "Recent changes",
+    "Sign-in",
+    "Linked clouds"
+   ],
+   "sections": [
+    {
+     "title": "Profiles"
+    }
+   ],
+   "columns": [
+    "Profile",
+    "Priority",
+    "Assigned groups",
+    "Users who get it",
+    "Always-on",
+    "Split tunnel",
+    "Client version",
+    "Last changed (UTC)",
+    "Actions"
+   ],
+   "actions": [
+    "Check a user",
+    "IP pools",
+    "Add profile"
+   ],
+   "title": "Client profiles",
+   "description": "The settings the Instaaccess client gets. Each user gets the highest-priority profile that names one of their groups; everyone else gets the default."
+  },
+  {
+   "route": "/sase/devices/support",
+   "landed": "/sase/devices/support",
+   "tabs": [
+    "Sessions0",
+    "Settings"
+   ],
+   "sections": [
+    {
+     "title": "Sessions"
+    }
+   ],
+   "columns": [
+    "User",
+    "What",
+    "State",
+    "Started↓",
+    "Until",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Remote support",
+   "description": "Screen share with a user through both tunnels; nothing is opened on either network."
+  },
+  {
+   "route": "/sase/microsegmentation",
+   "landed": "/sase/microsegmentation",
+   "tabs": [
+    "Agents",
+    "Agent groups",
+    "App zones"
+   ],
+   "sections": [
+    {
+     "title": "Agents"
+    }
+   ],
+   "columns": [
+    "Workload",
+    "Group",
+    "Zone",
+    "Release",
+    "Allowed / refused",
+    "Last seen",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Workload segmentation",
+   "description": "Agents beside your workloads enforce the mesh policies you set. They fetch a change on their next poll, within a minute."
+  },
+  {
+   "route": "/sase/networks/transit",
+   "landed": "/sase/networks/transit",
+   "tabs": [
+    "Relays",
+    "Routes"
+   ],
+   "sections": [],
+   "columns": [
+    "Relay",
+    "Status",
+    "Enrolment",
+    "Traversal",
+    "Fingerprint",
+    "Cost",
+    "Registered",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Advanced routing",
+   "description": "1 relay · 1 online · 1 verified · shared by every organisation"
+  },
+  {
+   "route": "/sase/hosts/terminators",
+   "landed": "/sase/hosts/terminators",
+   "tabs": [
+    "Relays",
+    "Routes"
+   ],
+   "sections": [],
+   "columns": [
+    "Address↑",
+    "Service",
+    "Gateway",
+    "Precedence",
+    "Reachability",
+    "Created",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Advanced routing",
+   "description": "Where each application is hosted, and the address the gateway connects to for it."
+  },
+  {
+   "route": "/sase/infrastructure",
+   "landed": "/sase/infrastructure",
+   "tabs": [
+    "Gateways",
+    "Links",
+    "Connections"
+   ],
+   "sections": [
+    {
+     "title": "Gateways"
+    }
+   ],
+   "columns": [
+    "Name",
+    "Status",
+    "Cost",
+    "Disabled",
+    "No traversal",
+    "Fingerprint",
+    "Created"
+   ],
+   "actions": [],
+   "title": "Telemetry",
+   "description": "Live gateways, the links between them, and the connections crossing them. Gateways and links: your organisation, its own gateways and the shared ones. Connections: every organisation. Gateways"
+  },
+  {
+   "route": "/sase/metrics",
+   "landed": "/sase/metrics",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Presets"
+    }
+   ],
+   "columns": [
+    "Preset",
+    "What it shows",
+    "Expression"
+   ],
+   "actions": [],
+   "title": "Metrics",
+   "description": "Metrics are kept in VictoriaMetrics. When you are scoped to an organisation, every selector is rewritten on the server to that organisation before it reaches the metrics store; a super-admin with no organisation selected queries across all of them."
+  },
+  {
+   "route": "/sase/observability/",
+   "landed": "/sase/observability/",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Page not found",
+   "description": "There is no page at this address. It may have moved in the new menu. Go to the Overview or use Search (Ctrl K)."
+  },
+  {
+   "route": "/sase/events",
+   "landed": "/sase/events",
+   "tabs": [
+    "Events",
+    "Network",
+    "Sessions",
+    "Access log",
+    "Audit log",
+    "Authentication",
+    "Browser access"
+   ],
+   "sections": [
+    {
+     "title": "Events over time"
+    },
+    {
+     "title": "Event log"
+    }
+   ],
+   "columns": [
+    "Time (UTC)",
+    "Pillar",
+    "Event",
+    "User",
+    "App or site",
+    "Result",
+    "Severity",
+    "Actions"
+   ],
+   "actions": [
+    "Start live tail",
+    "Usage by access channel",
+    "Search gateway status changes",
+    "About this view"
+   ],
+   "title": "Log explorer",
+   "description": "Every sign-in and app access decision in your organisation, last 30 days."
+  },
+  {
+   "route": "/sase/events/network",
+   "landed": "/sase/events/network",
+   "tabs": [
+    "Events",
+    "Network",
+    "Sessions",
+    "Access log",
+    "Audit log",
+    "Authentication",
+    "Browser access"
+   ],
+   "sections": [],
+   "columns": [
+    "Gateway",
+    "Status",
+    "Cost",
+    "Fingerprint",
+    "Record updated"
+   ],
+   "actions": [],
+   "title": "Network events",
+   "description": "The live state of every gateway, not an event log. It refreshes every 15 seconds. All networks"
+  },
+  {
+   "route": "/sase/sessions",
+   "landed": "/sase/sessions",
+   "tabs": [
+    "Events",
+    "Network",
+    "Sessions",
+    "Access log",
+    "Audit log",
+    "Authentication",
+    "Browser access",
+    "Live sessions11",
+    "Ended",
+    "Analytics",
+    "Connections"
+   ],
+   "sections": [
+    {
+     "title": "Live sessions"
+    }
+   ],
+   "columns": [
+    "User",
+    "Authenticated by",
+    "IP address",
+    "MFA",
+    "Assurance",
+    "Last activity↓",
+    "Duration",
+    "Started",
+    "Expires",
+    "Re-auth",
+    "Actions"
+   ],
+   "actions": [
+    "Export CSV"
+   ],
+   "title": "Sessions",
+   "description": "11 live sessions. MFA state per session; each can be revoked."
+  },
+  {
+   "route": "/sase/access-log",
+   "landed": "/sase/access-log",
+   "tabs": [
+    "Events",
+    "Network",
+    "Sessions",
+    "Access log",
+    "Audit log",
+    "Authentication",
+    "Browser access",
+    "Decisions",
+    "Machine syslog",
+    "Gateway DNS"
+   ],
+   "sections": [
+    {
+     "title": "Denied"
+    }
+   ],
+   "columns": [
+    "User",
+    "Time",
+    "Application",
+    "Decision",
+    "Reason",
+    "Why"
+   ],
+   "actions": [],
+   "title": "Access Log",
+   "description": "Every connection decision the gateways made: who reached which app, and why."
+  },
+  {
+   "route": "/sase/casb/activity",
+   "landed": "/sase/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needs attention"
+    },
+    {
+     "title": "Access today"
+    },
+    {
+     "title": "Device posture"
+    },
+    {
+     "title": "By check"
+    },
+    {
+     "title": "Refused access today"
+    },
+    {
+     "title": "Recent admin changes"
+    }
+   ],
+   "columns": [
+    "Time (UTC) ▼",
+    "Changed by",
+    "Area",
+    "Change",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "What needs your attention in your organisation, and how access is going today."
+  },
+  {
+   "route": "/sase/events/audit",
+   "landed": "/sase/events/audit",
+   "tabs": [
+    "Events",
+    "Network",
+    "Sessions",
+    "Access log",
+    "Audit log",
+    "Authentication",
+    "Browser access"
+   ],
+   "sections": [
+    {
+     "title": "Changes per day"
+    },
+    {
+     "title": "Changes"
+    }
+   ],
+   "columns": [
+    "Date and time (UTC)",
+    "Changed by",
+    "Action",
+    "Target",
+    "What changed",
+    "Severity",
+    "Source IP",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Admin audit",
+   "description": "Showing the newest 1000 of 7894 records; Export includes all of them."
+  },
+  {
+   "route": "/sase/support/client",
+   "landed": "/sase/support/client",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Log bundles"
+    },
+    {
+     "title": "Feedback"
+    }
+   ],
+   "columns": [
+    "Received",
+    "User",
+    "Type",
+    "Note",
+    "Size",
+    "Client",
+    "Rating",
+    "About",
+    "Comment"
+   ],
+   "actions": [],
+   "title": "Client Feedback & Logs"
+  },
+  {
+   "route": "/sase/events/authentication",
+   "landed": "/sase/events/authentication",
+   "tabs": [
+    "Events",
+    "Network",
+    "Sessions",
+    "Access log",
+    "Audit log",
+    "Authentication",
+    "Browser access",
+    "Sign-ins",
+    "Unusual sign-ins",
+    "Anomalies",
+    "Volume",
+    "Token activity",
+    "Device-verified"
+   ],
+   "sections": [
+    {
+     "title": "Sign-ins"
+    }
+   ],
+   "columns": [
+    "Time",
+    "User",
+    "Method",
+    "Result",
+    "Source IP",
+    "Provider",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Authentication log",
+   "description": "No password, token or assertion is ever recorded."
+  },
+  {
+   "route": "/sase/events/browser-access",
+   "landed": "/sase/events/browser-access",
+   "tabs": [
+    "Events",
+    "Network",
+    "Sessions",
+    "Access log",
+    "Audit log",
+    "Authentication",
+    "Browser access",
+    "Requests",
+    "Recordings",
+    "File transfers"
+   ],
+   "sections": [
+    {
+     "title": "Request log",
+     "help": "Each request to a published app with its method, address, status and time, as a HAR file for a user and a period."
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Browser access",
+   "description": "What the browser-access proxy recorded: requests, sessions and files moved."
+  },
+  {
+   "route": "/sase/api-sessions",
+   "landed": "/sase/api-sessions",
+   "tabs": [
+    "Live sessions11",
+    "Ended",
+    "Analytics",
+    "Connections"
+   ],
+   "sections": [
+    {
+     "title": "Live sessions"
+    }
+   ],
+   "columns": [
+    "User",
+    "Authenticated by",
+    "IP address",
+    "MFA",
+    "Assurance",
+    "Last activity↓",
+    "Duration",
+    "Started",
+    "Expires",
+    "Re-auth",
+    "Actions"
+   ],
+   "actions": [
+    "Export CSV"
+   ],
+   "title": "Sessions",
+   "description": "11 live sessions. MFA state per session; each can be revoked."
+  },
+  {
+   "route": "/sase/network-events",
+   "landed": "/sase/network-events",
+   "tabs": [],
+   "sections": [],
+   "columns": [
+    "Gateway",
+    "Status",
+    "Cost",
+    "Fingerprint",
+    "Record updated"
+   ],
+   "actions": [],
+   "title": "Network events",
+   "description": "The live state of every gateway, not an event log. It refreshes every 15 seconds. All networks"
+  },
+  {
+   "route": "/sase/org/settings",
+   "landed": "/sase/org/settings",
+   "tabs": [
+    "Admins1",
+    "Organisation",
+    "Security policy",
+    "Recent changes22"
+   ],
+   "sections": [
+    {
+     "title": "Console admins"
+    }
+   ],
+   "columns": [
+    "Admin",
+    "Role",
+    "Scope",
+    "Status",
+    "MFA",
+    "Last active (UTC)",
+    "Actions"
+   ],
+   "actions": [
+    "Roles and what they can do",
+    "Invite admin"
+   ],
+   "title": "Organisation settings",
+   "description": "The profile of your organisation, its sign-in rules for everyone, and what changed."
+  },
+  {
+   "route": "/sase/platform-users",
+   "landed": "/sase/platform-users",
+   "tabs": [
+    "Users",
+    "Invitations",
+    "Roles"
+   ],
+   "sections": [],
+   "columns": [
+    "User",
+    "Role",
+    "Status",
+    "MFA",
+    "Last active",
+    "Actions"
+   ],
+   "actions": [
+    "Export",
+    "Import",
+    "New user"
+   ],
+   "title": "Admins & roles",
+   "description": "Everyone in this organisation, their console role, and pending invitations."
+  },
+  {
+   "route": "/sase/invitations",
+   "landed": "/sase/invitations",
+   "tabs": [
+    "Users",
+    "Invitations",
+    "Roles"
+   ],
+   "sections": [],
+   "columns": [
+    "Email",
+    "Role",
+    "Invited by",
+    "Sent",
+    "Expires",
+    "Status",
+    "Actions"
+   ],
+   "actions": [
+    "Export",
+    "Import",
+    "New user"
+   ],
+   "title": "Invitations",
+   "description": "Everyone in this organisation, their console role, and pending invitations."
+  },
+  {
+   "route": "/sase/roles",
+   "landed": "/sase/roles",
+   "tabs": [
+    "Users",
+    "Invitations",
+    "Roles"
+   ],
+   "sections": [
+    {
+     "title": "Roles from your identity provider",
+     "help": "Members of a group get its console role when they sign in, and lose it when they leave the group. The first matching row wins. Roles you set by hand, and local accounts, are never changed."
+    }
+   ],
+   "columns": [
+    "Role",
+    "Holders",
+    "Access",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Roles & permissions",
+   "description": "10 roles, 25 resources."
+  },
+  {
+   "route": "/sase/alerts/overview",
+   "landed": "/sase/alerts/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Alarm setup",
+     "help": "Three steps from a new organisation to alarms that reach someone."
+    },
+    {
+     "title": "Alarms per day, last 14 days",
+     "help": "Stacked by severity."
+    },
+    {
+     "title": "Rules that fire most",
+     "help": "Last 14 days. A rule that fires all the time wants tuning, not acknowledging."
+    },
+    {
+     "title": "Latest alarms"
+    }
+   ],
+   "columns": [
+    "Day",
+    "Critical",
+    "High",
+    "Medium",
+    "Low",
+    "Rule",
+    "Severity",
+    "Message",
+    "Fired",
+    "Status"
+   ],
+   "actions": [],
+   "title": "Overview",
+   "description": "Alarms at a glance: what is open now, how alarms are set up, and how many fired each day."
+  },
+  {
+   "route": "/sase/alerts/rules",
+   "landed": "/sase/alerts/rules",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Event watchlists"
+    }
+   ],
+   "columns": [
+    "Name",
+    "Kind",
+    "Condition",
+    "Severity",
+    "Channels",
+    "Receivers",
+    "Enabled",
+    "Health",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Alert rules",
+   "description": "33 RULES · 33 ENABLED"
+  },
+  {
+   "route": "/sase/alerts",
+   "landed": "/sase/alerts",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Needing action, by pillar"
+    },
+    {
+     "title": "Needing action"
+    }
+   ],
+   "columns": [
+    "Alert",
+    "Severity",
+    "User",
+    "Pillar",
+    "First seen (UTC)",
+    "State",
+    "Assignee",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Alerts",
+   "description": "Detections on private access, worst and newest first."
+  },
+  {
+   "route": "/sase/alerts/receivers",
+   "landed": "/sase/alerts/receivers",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Receivers",
+     "help": "0 RECEIVERS · 0 of 200 allowed, up to 25 on a rule"
+    }
+   ],
+   "columns": [
+    "Name",
+    "E-mail",
+    "Webhook",
+    "Subscription group",
+    "Status",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Receivers",
+   "description": "A receiver is a person or endpoint an alarm reaches: an e-mail address, a webhook, a subscription group (everyone on its mailing lists), or several of them. A rule names its receivers; the organisation's notification preferences decide whether the channel is open at all. Send a test before relying on one."
+  },
+  {
+   "route": "/sase/alerts/templates",
+   "landed": "/sase/alerts/templates",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Templates"
+    }
+   ],
+   "columns": [
+    "Name",
+    "Subject",
+    "Kind",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Templates",
+   "description": "The wording of an alarm notification: a subject and a body with placeholders, {{rule}}, {{severity}}, {{message}}, {{metric}}, {{value}}, {{threshold}}, {{statusLabel}}, {{time}}, {{organisation}}, {{labels.<name>}}. A rule names its template; with none it uses the default wording."
+  },
+  {
+   "route": "/sase/alerts/receipts",
+   "landed": "/sase/alerts/receipts",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Receipts"
+    }
+   ],
+   "columns": [
+    "When",
+    "Result",
+    "Rule",
+    "Channel",
+    "To",
+    "Kind",
+    "Why"
+   ],
+   "actions": [],
+   "title": "Receipts",
+   "description": "Every time an alarm was delivered, or not: the channel, who it went to, and why a delivery failed or was held back (quiet hours, a channel switched off in the notification preferences)."
+  },
+  {
+   "route": "/sase/alerts/preferences",
+   "landed": "/sase/alerts/preferences",
+   "tabs": [],
+   "sections": [],
+   "columns": [
+    "Event",
+    "Kind",
+    "Severity",
+    "In-app",
+    "E-mail",
+    "Visible"
+   ],
+   "actions": [],
+   "title": "Notification preferences"
+  },
+  {
+   "route": "/sase/admin/integrations",
+   "landed": "/sase/admin/integrations",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "All integrations"
+    }
+   ],
+   "columns": [
+    "Integration",
+    "State",
+    "Count",
+    "Page"
+   ],
+   "actions": [],
+   "title": "Integrations",
+   "description": "Every third-party service connected to this organisation, and where each is set up."
+  },
+  {
+   "route": "/sase/org/notifications",
+   "landed": "/sase/org/notifications",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Channels"
+    },
+    {
+     "title": "Mail server sign-in"
+    },
+    {
+     "title": "Mailing lists"
+    },
+    {
+     "title": "Subscription groups",
+     "help": "An email alert that names nobody goes to everyone in these groups instead of your administrators. Lockouts and new-device alerts always go to your administrators."
+    },
+    {
+     "title": "System notifications"
+    },
+    {
+     "title": "Webhook templates",
+     "help": "Write the message with the variables {{.eventType}}, {{.tenantId}}, {{.subject}}, {{.body}} and {{.incidentId}}. Alert rules that send to a webhook use their own template."
+    }
+   ],
+   "columns": [
+    "Channel",
+    "Sends to",
+    "Status",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Notifications & integrations",
+   "description": "One alert goes to every channel set here. Passwords and signing secrets are never shown again after you save them."
+  },
+  {
+   "route": "/sase/admin/integration",
+   "landed": "/sase/admin/integration",
+   "tabs": [
+    "API keys0",
+    "Log export0",
+    "Alert channels0",
+    "Risk feeds0"
+   ],
+   "sections": [
+    {
+     "title": "API keys"
+    },
+    {
+     "title": "Recent changes on this page"
+    },
+    {
+     "title": "Alert ticketing (ServiceNow, Jira or Zendesk)"
+    },
+    {
+     "title": "Access requests"
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Integrations",
+   "description": "Connect API access, SIEM log export, alert channels and external risk feeds."
+  },
+  {
+   "route": "/sase/integrations/chat",
+   "landed": "/sase/integrations/chat",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Requests from chat",
+     "help": "People ask for access from Slack or Teams, as themselves and under the same rules as a request from the client."
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Slack and Teams",
+   "description": "People ask for access to an app from a chat, and approvers decide there."
+  },
+  {
+   "route": "/sase/admin/siem-export",
+   "landed": "/sase/admin/siem-export",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "SIEM export",
+     "help": "Your platform operator sets the destinations. A destination counts as degraded after several undelivered events in a row, and the alert goes to the channels above."
+    },
+    {
+     "title": "Keep IP data in India",
+     "help": "Log streams not hosted in India and alert channels (Slack, webhooks, e-mail) receive each IP address as an alias. The same address always has the same alias, so events can still be followed."
+    },
+    {
+     "title": "Your log destinations",
+     "help": "Up to 10 destinations. Each receives your organisation's events only. Tokens and keys are never shown again after you save them."
+    },
+    {
+     "title": "Traffic logging"
+    },
+    {
+     "title": "User attributes on events"
+    },
+    {
+     "title": "Stored events by day"
+    },
+    {
+     "title": "Import other products' logs"
+    }
+   ],
+   "columns": [
+    "Name",
+    "Kind",
+    "Events",
+    "State",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "SIEM export",
+   "description": "Where security events are sent; changes apply at once and missed events are resent."
+  },
+  {
+   "route": "/sase/integrations/device-connectors",
+   "landed": "/sase/integrations/device-connectors",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Products",
+     "help": "0 of 27 connected."
+    },
+    {
+     "title": "Send risk to Okta",
+     "help": "Tells Okta at once when a user’s risk or a device’s risk or MDM compliance changes. Not yet tested with a live Okta organisation."
+    }
+   ],
+   "columns": [
+    "Connector",
+    "Type",
+    "Status↓",
+    "Devices read",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "MDM and EDR",
+   "description": "The MDM, EDR and directory products devices sync from, and the signals sent back."
+  },
+  {
+   "route": "/sase/integrations/edge-enforcement",
+   "landed": "/sase/integrations/edge-enforcement",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Firewalls",
+   "description": "FortiGate and PAN-OS in front of an app let only the connectors reach it."
+  },
+  {
+   "route": "/sase/integrations/vaults",
+   "landed": "/sase/integrations/vaults",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "External vaults",
+     "help": "Keep console credentials in your own CyberArk, AWS Secrets Manager or Azure Key Vault. A console's credential then names the secret, and it is read when each session starts."
+    }
+   ],
+   "columns": [
+    "Connection",
+    "Vault",
+    "Reference",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "External vaults",
+   "description": "CyberArk, AWS Secrets Manager and Azure Key Vault hold the passwords privileged consoles sign in with."
+  },
+  {
+   "route": "/sase/integrations/cloud",
+   "landed": "/sase/integrations/cloud",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Workloads from your cloud accounts",
+     "help": "Read everything a connected cloud account runs in one region, subscription or project (accounts are set under Cloud resolvers). Its workloads' addresses join the discovered destinations for review."
+    }
+   ],
+   "columns": [
+    "Source",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Cloud accounts",
+   "description": "AWS, Azure and GCP accounts whose resources Discovery lists as apps to protect."
+  },
+  {
+   "route": "/sase/integrations/idp-apps",
+   "landed": "/sase/integrations/idp-apps",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Apps from your identity provider",
+     "help": "Read the apps Entra ID (enterprise and application-proxy apps), Okta or PingOne already lists; their internal addresses join the discovered destinations for review."
+    }
+   ],
+   "columns": [
+    "Identity provider",
+    "Connection",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Identity provider apps",
+   "description": "Okta and Ping: the apps your identity provider already signs people in to, offered to Discovery."
+  },
+  {
+   "route": "/sase/auth/sms",
+   "landed": "/sase/auth/sms",
+   "tabs": [
+    "Gateways and routing0",
+    "Message",
+    "Limits and countries0"
+   ],
+   "sections": [
+    {
+     "title": "Gateways",
+     "help": "The SMS providers codes are sent through. A token is never shown; a blank token keeps the stored one."
+    },
+    {
+     "title": "Routing",
+     "help": "Which gateway sends to a group, a person or a country. Anything else goes through the default gateway."
+    }
+   ],
+   "columns": [
+    "Gateway",
+    "Token",
+    "Status",
+    "Default",
+    "Actions",
+    "Match"
+   ],
+   "actions": [
+    "Send a test SMS"
+   ],
+   "title": "SMS delivery",
+   "description": "One-time sign-in codes are sent by SMS through these gateways. Platform fallback gateway: not configured."
+  },
+  {
+   "route": "/sase/api-keys",
+   "landed": "/sase/api-keys",
+   "tabs": [
+    "API Keys",
+    "API Docs"
+   ],
+   "sections": [
+    {
+     "title": "Organisation API access"
+    }
+   ],
+   "columns": [
+    "Name",
+    "Token",
+    "Status",
+    "Expires",
+    "Last used",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "API keys"
+  },
+  {
+   "route": "/sase/api-docs",
+   "landed": "/sase/api-docs",
+   "tabs": [
+    "API Keys",
+    "API Docs"
+   ],
+   "sections": [
+    {
+     "title": "/ (1)"
+    },
+    {
+     "title": ".well-known (1)"
+    },
+    {
+     "title": "api-keys (5)"
+    },
+    {
+     "title": "api-sessions (3)"
+    },
+    {
+     "title": "audit-logs (1)"
+    },
+    {
+     "title": "auth-events (1)"
+    },
+    {
+     "title": "auth-policies (6)"
+    },
+    {
+     "title": "authenticate (2)"
+    },
+    {
+     "title": "authenticators (8)"
+    },
+    {
+     "title": "cas (8)"
+    },
+    {
+     "title": "cert-events (2)"
+    },
+    {
+     "title": "cert-policies (5)"
+    },
+    {
+     "title": "client-profiles (6)"
+    },
+    {
+     "title": "config-types (7)"
+    },
+    {
+     "title": "configs (7)"
+    },
+    {
+     "title": "controllers (1)"
+    },
+    {
+     "title": "current-api-session (4)"
+    },
+    {
+     "title": "current-identity (22)"
+    },
+    {
+     "title": "current-org (3)"
+    },
+    {
+     "title": "current-tenant (1)"
+    },
+    {
+     "title": "custom-roles (6)"
+    },
+    {
+     "title": "database (4)"
+    },
+    {
+     "title": "demo-data (2)"
+    },
+    {
+     "title": "device-groups (7)"
+    },
+    {
+     "title": "devices (11)"
+    },
+    {
+     "title": "discovered-destinations (5)"
+    },
+    {
+     "title": "edge-router-policies (8)"
+    },
+    {
+     "title": "edge-router-role-attributes (1)"
+    },
+    {
+     "title": "edge-routers (11)"
+    },
+    {
+     "title": "enable-rollouts (5)"
+    },
+    {
+     "title": "enrollments (5)"
+    },
+    {
+     "title": "enumerated-capabilities (1)"
+    },
+    {
+     "title": "external-jwt-signers (9)"
+    },
+    {
+     "title": "fwaas (1)"
+    },
+    {
+     "title": "groups (5)"
+    },
+    {
+     "title": "identities (30)"
+    },
+    {
+     "title": "identity-role-attributes (1)"
+    },
+    {
+     "title": "identity-types (2)"
+    },
+    {
+     "title": "invitations (8)"
+    },
+    {
+     "title": "ldap-providers (6)"
+    },
+    {
+     "title": "mac-auth (8)"
+    },
+    {
+     "title": "network-jwts (1)"
+    },
+    {
+     "title": "notify-config (5)"
+    },
+    {
+     "title": "observability (3)"
+    },
+    {
+     "title": "policy-tags (5)"
+    },
+    {
+     "title": "policy-templates (5)"
+    },
+    {
+     "title": "policy (1)"
+    },
+    {
+     "title": "posture-check-role-attributes (1)"
+    },
+    {
+     "title": "posture-check-types (2)"
+    },
+    {
+     "title": "posture-checks (6)"
+    },
+    {
+     "title": "posture-summary (1)"
+    },
+    {
+     "title": "privileged-access (5)"
+    },
+    {
+     "title": "radius-providers (6)"
+    },
+    {
+     "title": "roles (1)"
+    },
+    {
+     "title": "routers (6)"
+    },
+    {
+     "title": "saml-providers (6)"
+    },
+    {
+     "title": "scim-config (3)"
+    },
+    {
+     "title": "search (1)"
+    },
+    {
+     "title": "self-service (5)"
+    },
+    {
+     "title": "service-edge-router-policies (8)"
+    },
+    {
+     "title": "service-policies (9)"
+    },
+    {
+     "title": "service-role-attributes (1)"
+    },
+    {
+     "title": "services (12)"
+    },
+    {
+     "title": "sessions (4)"
+    },
+    {
+     "title": "smtp-config (3)"
+    },
+    {
+     "title": "specs (3)"
+    },
+    {
+     "title": "sse-events (4)"
+    },
+    {
+     "title": "summary (1)"
+    },
+    {
+     "title": "tenant-requests (3)"
+    },
+    {
+     "title": "tenants (14)"
+    },
+    {
+     "title": "terminators (6)"
+    },
+    {
+     "title": "transit-routers (6)"
+    },
+    {
+     "title": "version (1)"
+    }
+   ],
+   "columns": [
+    "Name",
+    "In",
+    "Type",
+    "Required",
+    "Description"
+   ],
+   "actions": [],
+   "title": "API reference",
+   "description": "These aren't in the published specification and may change between releases. They need the same session and roles as anything else."
+  },
+  {
+   "route": "/sase/domains",
+   "landed": "/sase/domains",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Waiting for DNS proof"
+    }
+   ],
+   "columns": [
+    "Domain",
+    "Ownership record (DNS TXT)",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Domains",
+   "description": "A user signing in with user@acme.com is routed to the organisation that owns acme.com. To add a domain you prove you own it: publish the TXT record shown when adding it in that domain's DNS. Keep the record in place."
+  },
+  {
+   "route": "/sase/client-deployment",
+   "landed": "/sase/client-deployment",
+   "tabs": [
+    "Windows installer",
+    "Gateway",
+    "Network allow-list",
+    "Page for contractors"
+   ],
+   "sections": [
+    {
+     "title": "Build a Windows installer"
+    },
+    {
+     "title": "Connection"
+    },
+    {
+     "title": "Start-up"
+    },
+    {
+     "title": "Protection"
+    },
+    {
+     "title": "Support"
+    },
+    {
+     "title": "Review and build",
+     "help": "The settings and codes are encrypted here in your browser, and the script asks for this password before it installs. Nobody who finds the file can read the codes or run the install without it. The password is not stored: give it to whoever runs the script by another way than the file."
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Client deployment",
+   "description": "Build the installer, get the gateway, and give your network team and contractors what they need."
+  },
+  {
+   "route": "/sase/admin/user-prompts",
+   "landed": "/sase/admin/user-prompts",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Block page templates",
+     "help": "A BLOCK or DENY web rule shows a template when its action has blockTemplate=<template id>. Placeholders: {user.name} {user.email} {user.claim.NAME} {app.name} {policy.name} {reference}. On block pages user placeholders are empty."
+    },
+    {
+     "title": "Coaching prompt timeout",
+     "help": "A BLOCK or DENY web rule shows a template when its action has blockTemplate=<template id>. Placeholders: {user.name} {user.email} {user.claim.NAME} {app.name} {policy.name} {reference}. On block pages user placeholders are empty."
+    },
+    {
+     "title": "Code page",
+     "help": "A BLOCK or DENY web rule shows a template when its action has blockTemplate=<template id>. Placeholders: {user.name} {user.email} {user.claim.NAME} {app.name} {policy.name} {reference}. On block pages user placeholders are empty."
+    },
+    {
+     "title": "Expired sign-in page",
+     "help": "A BLOCK or DENY web rule shows a template when its action has blockTemplate=<template id>. Placeholders: {user.name} {user.email} {user.claim.NAME} {app.name} {policy.name} {reference}. On block pages user placeholders are empty."
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "User prompts"
+  },
+  {
+   "route": "/sase/help/codes",
+   "landed": "/sase/help/codes",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Client messages"
+    },
+    {
+     "title": "Console and API"
+    }
+   ],
+   "columns": [
+    "Code",
+    "The user sees",
+    "What to do",
+    "What it means"
+   ],
+   "actions": [],
+   "title": "Messages and error codes",
+   "description": "What each message or code means, and what to do. Search by code or words."
+  },
+  {
+   "route": "/sase/admin/licenses",
+   "landed": "/sase/admin/licenses",
+   "tabs": [
+    "Licences",
+    "Subscription",
+    "Licence assignment",
+    "Licensed 0",
+    "Unlicensed 0",
+    "Expired 0",
+    "All 2"
+   ],
+   "sections": [
+    {
+     "title": "Plan"
+    },
+    {
+     "title": "Services on this plan"
+    },
+    {
+     "title": "Seats used"
+    },
+    {
+     "title": "Remote access"
+    },
+    {
+     "title": "Licence changes"
+    },
+    {
+     "title": "Seat pools for groups",
+     "help": "Members of a group take their seat from its pool; everyone else uses the organisation's pool. Someone in two of these groups uses the group that comes first by name."
+    }
+   ],
+   "columns": [
+    "Name",
+    "Licence",
+    "Remote access",
+    "Ends",
+    "Assigned by",
+    "Assigned (UTC)",
+    "Provisioned by",
+    "Actions",
+    "Time (UTC)",
+    "By",
+    "Change",
+    "Group",
+    "Pool"
+   ],
+   "actions": [],
+   "title": "Licences",
+   "description": "Your plan, its ZTNA seats, and who may connect through the client."
+  },
+  {
+   "route": "/sase/admin/subscription",
+   "landed": "/sase/admin/subscription",
+   "tabs": [
+    "Licences",
+    "Subscription",
+    "Licence assignment"
+   ],
+   "sections": [
+    {
+     "title": "Current plan"
+    },
+    {
+     "title": "Included services"
+    },
+    {
+     "title": "Editions"
+    },
+    {
+     "title": "Control-plane availability"
+    },
+    {
+     "title": "Renew, upgrade or ask"
+    },
+    {
+     "title": "Invoices"
+    },
+    {
+     "title": "Platform: requests and billing"
+    },
+    {
+     "title": "Requests"
+    }
+   ],
+   "columns": [
+    "Edition",
+    "What it is",
+    "Modules",
+    "API requests"
+   ],
+   "actions": [],
+   "title": "Subscription"
+  },
+  {
+   "route": "/sase/identity/license-assignment",
+   "landed": "/sase/identity/license-assignment",
+   "tabs": [
+    "Licences",
+    "Subscription",
+    "Licence assignment"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Remote access",
+    "Expires",
+    "Provisioned by",
+    "Assigned by",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Licence assignment",
+   "description": "Who may connect remotely. No seat limit set, Standard plan. Settings › Licences"
+  },
+  {
+   "route": "/sase/admin/compliance-report",
+   "landed": "/sase/admin/compliance-report",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Scheduled delivery",
+     "help": "Mails the chosen report, CSV attached, to these recipients daily or weekly. One schedule per report. Only an admin can change them."
+    },
+    {
+     "title": "Report branding"
+    },
+    {
+     "title": "Log retention",
+     "help": "How long this organisation's records are kept. CERT-In requires logs to be kept for at least 180 days; nothing here can be set shorter. The Log retention report lists every dataset."
+    },
+    {
+     "title": "Other records"
+    },
+    {
+     "title": "Where data is held"
+    },
+    {
+     "title": "Configuration report",
+     "help": "Gateways, their groups and the rules as they stand now. The CSV has one row per object; the JSON keeps the structure."
+    },
+    {
+     "title": "Promote policies between organisations",
+     "help": "Export policies as a bundle and import it in another organisation; imports land as drafts. A bundle holds content only, no ids or versions. An import is planned first, and approval and publish still apply before anything enforces. Apps travel with their own bundle on the Applications page."
+    }
+   ],
+   "columns": [
+    "Data",
+    "Store",
+    "Kept",
+    "Region (declared)",
+    "Control family",
+    "What the auditor asks for, and where it comes from"
+   ],
+   "actions": [],
+   "title": "Compliance report",
+   "description": "Audit evidence for SOC 2 and ISO 27001 · 30 report types · 917 audit event kinds"
+  },
+  {
+   "route": "/sase/admin/overview",
+   "landed": "/sase/admin/overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Quick actions"
+    },
+    {
+     "title": "Setup checklist"
+    },
+    {
+     "title": "Support bundle"
+    },
+    {
+     "title": "Maintenance mode"
+    },
+    {
+     "title": "Client updates"
+    },
+    {
+     "title": "Client installers and hotfixes"
+    },
+    {
+     "title": "Daily health report to the vendor"
+    },
+    {
+     "title": "Controller upgrade history"
+    },
+    {
+     "title": "Backup and replication status"
+    }
+   ],
+   "columns": [
+    "Organisation",
+    "Schedule",
+    "Newest archive",
+    "Pins",
+    "Newest off-site copy",
+    "State"
+   ],
+   "actions": [],
+   "title": "Platform overview"
+  },
+  {
+   "route": "/sase/tenants",
+   "landed": "/sase/tenants",
+   "tabs": [
+    "Organisations",
+    "Organisation Requests",
+    "MSP"
+   ],
+   "sections": [],
+   "columns": [
+    "Organisation",
+    "Plan",
+    "Status",
+    "Seats",
+    "Services",
+    "Events 30d",
+    "Posture",
+    "Created",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Organisations"
+  },
+  {
+   "route": "/sase/admin/tenant-requests",
+   "landed": "/sase/admin/tenant-requests",
+   "tabs": [
+    "Organisations",
+    "Organisation Requests",
+    "MSP"
+   ],
+   "sections": [],
+   "columns": [
+    "Organisation",
+    "Owner",
+    "Status",
+    "Requested",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Organisation requests",
+   "description": "5 sign-ups, 0 pending."
+  },
+  {
+   "route": "/sase/admin/msp",
+   "landed": "/sase/admin/msp",
+   "tabs": [
+    "Organisations",
+    "Organisation Requests",
+    "MSP"
+   ],
+   "sections": [],
+   "columns": [
+    "MSP",
+    "Customers",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "MSP",
+   "description": "An MSP is an organisation that manages other customer organisations. The hierarchy is one level deep and enforced by the platform: a parent must be flagged MSP and cannot itself have a parent."
+  },
+  {
+   "route": "/sase/administration",
+   "landed": "/sase/administration",
+   "tabs": [
+    "Administration",
+    "Email",
+    "Permission"
+   ],
+   "sections": [
+    {
+     "title": "Console admins"
+    },
+    {
+     "title": "Organisation settings"
+    },
+    {
+     "title": "API tokens"
+    },
+    {
+     "title": "Audit log"
+    }
+   ],
+   "columns": [
+    "Time",
+    "Actor",
+    "Action",
+    "Entity"
+   ],
+   "actions": [],
+   "title": "Platform settings"
+  },
+  {
+   "route": "/sase/admin/email",
+   "landed": "/sase/admin/email",
+   "tabs": [
+    "Administration",
+    "Email",
+    "Permission"
+   ],
+   "sections": [
+    {
+     "title": "Effective configuration"
+    },
+    {
+     "title": "Send a test email"
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Email",
+   "description": "Invitations, password resets and verification mail all send through this configuration. The stored config wins over the SMTP_* environment; disable it here to stop all outbound mail. The password is write-only — leaving it blank keeps the stored one."
+  },
+  {
+   "route": "/sase/admin/permission",
+   "landed": "/sase/admin/permission",
+   "tabs": [
+    "Administration",
+    "Email",
+    "Permission"
+   ],
+   "sections": [],
+   "columns": [
+    "32 permissions",
+    "View",
+    "Add",
+    "Edit",
+    "Delete",
+    "Manage"
+   ],
+   "actions": [],
+   "title": "Permission",
+   "description": "The platform checks access on every request; this matrix shows what each role may do. Built-in roles cannot be changed; custom roles can."
+  },
+  {
+   "route": "/sase/staged-enables",
+   "landed": "/sase/staged-enables",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Roll out in waves",
+     "help": "Start with a small cohort you can reach directly. Before moving on, check alerts and events for the feature and ask the pilot users whether anything broke."
+    }
+   ],
+   "columns": [
+    "Feature key",
+    "Threshold",
+    "Selector",
+    "State",
+    "Emergency disable",
+    "Reason",
+    "Version",
+    "Updated",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Deployments",
+   "description": "5 DEPLOYMENTS · 1 LIVE"
+  },
+  {
+   "route": "/sase/staged-enable",
+   "landed": "/sase/staged-enable",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Roll out in waves",
+     "help": "Start with a small cohort you can reach directly. Before moving on, check alerts and events for the feature and ask the pilot users whether anything broke."
+    }
+   ],
+   "columns": [
+    "Feature key",
+    "Threshold",
+    "Selector",
+    "State",
+    "Emergency disable",
+    "Reason",
+    "Version",
+    "Updated",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Deployments",
+   "description": "5 DEPLOYMENTS · 1 LIVE"
+  }
+ ]
+}

@@ -22,6 +22,7 @@ import * as path from 'node:path';
 const ROOTS: { dir: string; base: string }[] = [
   { dir: './content/docs', base: '/docs' },
   { dir: './content/controller', base: '/controller' },
+  { dir: './content/sse', base: '/sse' },
 ];
 
 const exists = (p: string) => access(p).then(() => true, () => false);
@@ -60,7 +61,7 @@ for (const f of allFiles) {
   const src = await readFile(f, 'utf8');
   src.split('\n').forEach((line, i) => {
     // markdown links and JSX href attributes alike, in either handbook
-    for (const m of line.matchAll(/(?:\]\(|href=")((?:\/docs|\/controller)[^)"#?\s]*)/g)) {
+    for (const m of line.matchAll(/(?:\]\(|href=")((?:\/docs|\/controller|\/sse)[^)"#?\s]*)/g)) {
       const url = m[1].replace(/\/$/, '');
       if (!valid.has(url)) broken.push({ url, file: path.relative('.', f), line: i + 1 });
     }

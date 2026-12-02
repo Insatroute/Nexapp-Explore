@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "spec": "cd '../../../IOT RMS_2026/nexapp-rms2/backend' && go run ./cmd/openapi-dump -o '../../../fumadocs/apps/sdwan-lite/openapi.json'",
-    "generate": "node --experimental-strip-types ./scripts/generate-docs.ts && npm run generate:console && npm run controller",
+    "generate": "node --experimental-strip-types ./scripts/generate-docs.ts && npm run generate:console && npm run controller && npm run sse:generate",
     "refresh": "npm run capture && npm run spec && npm run generate",
     "build": "npm run generate && npm run check:links && next build",
     "dev": "next dev -p 3001",
@@ -25,7 +25,10 @@
     "serve": "bash ./scripts/serve.sh",
     "check:descriptions": "node --experimental-strip-types ./nexapp-controller/check-descriptions.ts",
     "capture:cpe": "node --experimental-strip-types ./scripts/capture-cpe.ts",
-    "pdf": "node --experimental-strip-types ./scripts/build-pdf.ts"
+    "pdf": "node --experimental-strip-types ./scripts/build-pdf.ts",
+    "sse:capture": "node --experimental-strip-types ./nexapp-sse/crawl-console.ts",
+    "sse:generate": "node --experimental-strip-types ./nexapp-sse/generate-console.ts",
+    "sse:nav": "node --experimental-strip-types ./nexapp-sse/nav.ts"
   },
   "dependencies": {
     "fumadocs-core": "^16.15.7",

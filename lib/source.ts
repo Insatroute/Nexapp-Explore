@@ -5,7 +5,7 @@ import { openapiPlugin } from 'fumadocs-openapi/server';
 /**
  * TWO documentation roots, one app.
  *
- * SDWAN Lite owns /docs; the Nexapp Controller owns /controller. They are
+ * SDWAN Lite owns /docs; the Nexapp Controller owns /controller; Nexapp SSE owns /sse. They are
  * separate collections rather than one tree because they are separate products:
  * merged, a reader browsing the controller's sidebar would be shown SDWAN Lite's
  * sections as siblings of their own.
@@ -16,6 +16,8 @@ import { openapiPlugin } from 'fumadocs-openapi/server';
  */
 const docs = defineDocs({ dir: 'content/docs' });
 const controllerDocs = defineDocs({ dir: 'content/controller' });
+// Nexapp SSE (ZTNA, browser access): nexapp-sse/generate-console.ts writes it.
+const sseDocs = defineDocs({ dir: 'content/sse' });
 
 export const source = loader({
   baseUrl: '/docs',
@@ -27,5 +29,11 @@ export const source = loader({
 export const controllerSource = loader({
   baseUrl: '/controller',
   source: controllerDocs.toFumadocsSource(),
+  plugins: [openapiPlugin()],
+});
+
+export const sseSource = loader({
+  baseUrl: '/sse',
+  source: sseDocs.toFumadocsSource(),
   plugins: [openapiPlugin()],
 });

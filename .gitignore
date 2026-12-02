@@ -23,6 +23,7 @@ controller-openapi/
 # platform; none is written by hand.
 content/docs/
 content/controller/
+content/sse/
 
 # Never commit console credentials — the crawler reads KB_USER / KB_PASSWORD
 # from the environment.
@@ -31,3 +32,5 @@ content/controller/
 
 # Local static preview of out/ (npm run serve)
 .serve/
+.crawl.log
+.serve-sse-dev.log
