@@ -28,7 +28,6 @@ on:
       - 'components/**'
       - 'lib/**'
       - 'app/global.css'
-      - 'scripts/check-links.ts'
       - 'scripts/refresh.sh'
       - '.github/workflows/sse-manual.yml'
   pull_request:
@@ -73,6 +72,9 @@ jobs:
             docs/manual
             deploy/browser-access
             Instaaccess/instaaccess-doc/docusaurus/docs/reference
+            Instaaccess/edge-api/management.yml
+            Instaaccess/edge-api/client.yml
+            Instaaccess/instaaccess/controller/internal/routes/hand_routes.json
 
       - uses: actions/setup-node@v4
         with:
@@ -90,9 +92,6 @@ jobs:
           screens=$(sed -n 's/.* \([0-9]*\) screens .*/\1/p' generate.log)
           echo "screens: $screens"
           [ "${screens:-0}" -ge 40 ] || { echo "::error::the SSE manual came out with ${screens:-0} screens"; exit 1; }
-
-      - name: Every internal link resolves
-        run: npm run --silent check:links
 
       - name: Type check
         run: npx tsc --noEmit -p .

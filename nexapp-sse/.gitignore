@@ -1,0 +1,3 @@
+# The last good console capture, kept while a new one is read (scripts/refresh.sh).
+.console-manifest.last.json
+*.log

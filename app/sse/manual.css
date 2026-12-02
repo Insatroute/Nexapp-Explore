@@ -1,0 +1,124 @@
+/**
+ * The Nexapp SSE User Manual's styles, in their own file (owner, 2 Dec: "file separate for SSE,
+ * so no conflict with TrustIQ or other manuals"), imported by app/sse/layout.tsx only.
+ *
+ * Every Nexapp manual looks the same (owner, 2 Dec: "same font, same theme, same layout ...
+ * universally all will look same"): these rules mirror the Nexapp TrustIQ manual's, value for
+ * value, under mn- names: the SDWAN Lite manual's palette, Inter, a slate contents column beside
+ * a white page, the Nexapp logo, the version at the foot, Theme with the three-way switch, and
+ * the page header of title, lead and actions. Explore's own base type is left as it is, as the
+ * TrustIQ manual leaves it. What only this manual has (its edition tabs, the "Sidebar ›" line
+ * on a screen, screenshots, section numbers) uses the same tokens.
+ */
+
+/* ---- palette: identical to the TrustIQ manual's ---------------------------------------- */
+:root:has(.mn-layout) {
+  --color-fd-primary: #1584c6; --color-fd-primary-foreground: #ffffff; --color-fd-ring: #1584c6;
+  --color-fd-background: #ffffff; --color-fd-foreground: #2b313b; --color-fd-card: #ffffff; --color-fd-card-foreground: #2b313b;
+  --color-fd-muted: #f1f5f9; --color-fd-muted-foreground: #64748b; --color-fd-secondary: #f1f5f9; --color-fd-secondary-foreground: #2b313b;
+  --color-fd-accent: #e0f0fa; --color-fd-accent-foreground: #0f6aa0; --color-fd-border: #e2e8f0; --color-fd-popover: #ffffff; --color-fd-popover-foreground: #2b313b;
+  --mn-side: #f1f5f9; --mn-soft: #e0f0fa; --mn-strong: #0f6aa0; --mn-hair: #e2e8f0;
+  /* full page: the contents column at the left edge and the page across the window */
+  --fd-layout-width: 100%;
+}
+:root.dark:has(.mn-layout) {
+  --color-fd-primary: #3ba7e3; --color-fd-primary-foreground: #06121c; --color-fd-ring: #3ba7e3;
+  --color-fd-background: #0f172a; --color-fd-foreground: #e2e8f0; --color-fd-card: #131c31; --color-fd-card-foreground: #e2e8f0;
+  --color-fd-muted: #1e293b; --color-fd-muted-foreground: #94a3b8; --color-fd-secondary: #1e293b; --color-fd-secondary-foreground: #e2e8f0;
+  --color-fd-accent: #12324a; --color-fd-accent-foreground: #8fd0f5; --color-fd-border: #26324a; --color-fd-popover: #131c31; --color-fd-popover-foreground: #e2e8f0;
+  --mn-side: #0b1222; --mn-soft: #12324a; --mn-strong: #8fd0f5; --mn-hair: #26324a;
+}
+#nd-docs-layout.mn-layout { --fd-layout-width: 100%; }
+.mn-sidebar { background: var(--mn-side); }
+.mn-layout { font-family: var(--font-mn), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.mn-layout #nd-page h1, .mn-layout #nd-page h2, .mn-layout #nd-page h3 { letter-spacing: -0.01em; }
+
+/* ---- the Nexapp logo at the top of the contents, light or white by theme ----------------- */
+.mn-brand { display: inline-flex; align-items: center; } .mn-brand img { height: 28px; width: auto; }
+.mn-brand__dark { display: none; } :root.dark .mn-brand__light { display: none; } :root.dark .mn-brand__dark { display: inline; }
+
+/* ---- the foot of the contents: product and version --------------------------------------- */
+.mn-brandfoot { display: grid; gap: 2px; padding: 12px 4px 4px; border-top: 1px solid var(--mn-hair); }
+.mn-brandfoot b { font-size: 0.9rem; } .mn-brandfoot b span { color: var(--color-fd-primary); }
+.mn-brandfoot small { color: var(--color-fd-muted-foreground); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
+
+/* ---- "Theme" with the three-way switch (system, light, dark) ---------------------------- */
+.mn-theme { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px 6px 10px; border: 1px solid var(--color-fd-border); border-radius: 12px; background: var(--color-fd-background); color: var(--color-fd-muted-foreground); }
+.mn-theme__icon { width: 16px; height: 16px; }
+.mn-theme__label { flex: 1 1 auto; font-size: 0.875rem; color: var(--color-fd-foreground); }
+
+/* ---- the page header: title, lead, actions, then a rule ---------------------------------- */
+.mn-title { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem) !important; line-height: 1.2 !important; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+.mn-lead { font-size: 1.0625rem; line-height: 1.6; color: var(--color-fd-muted-foreground); }
+.mn-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1px solid var(--mn-hair); }
+.mn-printbtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--color-fd-border); border-radius: 8px; background: var(--color-fd-background); color: var(--color-fd-foreground) !important; font-size: 0.875rem; cursor: pointer; text-decoration: none !important; }
+.mn-printbtn svg { width: 16px; height: 16px; }
+.mn-printbtn:hover { border-color: var(--color-fd-primary); color: var(--color-fd-primary) !important; }
+/* the end of a page: the date it was last read */
+.mn-date { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--mn-hair); font-size: 0.85rem; color: var(--color-fd-muted-foreground); }
+
+/* ---- the page body ----------------------------------------------------------------------- */
+.mn-doc table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mn-doc table th, .mn-doc table td { min-width: 9rem; }
+.mn-doc pre { max-width: 100%; overflow-x: auto; }
+.mn-doc img { max-width: 100%; height: auto; border-radius: 0.5rem; border: 1px solid var(--color-fd-border); }
+.mn-doc p, .mn-doc li { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .mn-doc table th, .mn-doc table td { min-width: 7.5rem; } }
+
+/* ---- the front page (cover) -------------------------------------------------------------- */
+.mn-cover { padding: 8px 0 24px; }
+.mn-cover__org { margin: 0 0 10px; color: var(--color-fd-primary); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.mn-cover__title { margin: 0; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.6rem) !important; line-height: 1.15 !important; font-weight: 700; color: var(--color-fd-foreground); text-wrap: balance; }
+.mn-cover__title span { color: var(--color-fd-primary); }
+.mn-cover__lede { margin: 14px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.6; color: var(--color-fd-muted-foreground); }
+.mn-cover__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.mn-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--color-fd-border); background: var(--color-fd-background); color: var(--color-fd-foreground); font-weight: 600; font-size: 0.9rem; text-decoration: none !important; cursor: pointer; }
+.mn-btn--primary { background: var(--color-fd-primary); border-color: var(--color-fd-primary); color: var(--color-fd-primary-foreground) !important; }
+.mn-btn:hover { filter: brightness(0.96); }
+.mn-btn:focus-visible, .mn-chapter:focus-visible, .mn-edtab:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; }
+.mn-facts { display: flex; flex-wrap: wrap; margin: 4px 0 32px; padding-top: 18px; border-top: 1px solid var(--mn-hair); }
+.mn-fact { padding: 0 28px 0 0; margin: 0 28px 12px 0; border-right: 1px solid var(--mn-hair); } .mn-fact:last-child { border-right: 0; }
+.mn-fact dt { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-fd-muted-foreground); }
+.mn-fact dd { margin: 6px 0 0; font-weight: 600; color: var(--color-fd-foreground); }
+.mn-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 8px 0 28px; }
+.mn-chapter { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--mn-hair); border-radius: 10px; background: var(--color-fd-card); text-decoration: none !important; color: inherit; transition: border-color .15s, background-color .15s; }
+.mn-chapter:hover { border-color: var(--color-fd-primary); background: var(--mn-soft); }
+.mn-chapter__n { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: var(--mn-soft); color: var(--mn-strong); font-weight: 700; font-variant-numeric: tabular-nums; }
+.mn-chapter__t { display: grid; gap: 2px; min-width: 0; } .mn-chapter__title { font-weight: 600; color: var(--color-fd-foreground); }
+.mn-chapter__meta { font-size: 0.82rem; color: var(--color-fd-muted-foreground); }
+@media (max-width: 640px) { .mn-fact { border-right: 0; margin-right: 0; padding-right: 0; flex: 1 1 45%; } }
+
+/* ---- only in this manual ----------------------------------------------------------------- */
+/* "2.1 Users": the number inline in a contents entry or a breadcrumb, never wrapped */
+.mn-num { flex: none; margin-right: 0.45em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* ZTNA | SSE | API: the editions and the API reference as tabs at the top of the contents */
+.mn-edtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 4px 0 8px; border: 1px solid var(--color-fd-border); border-radius: 10px; background: var(--color-fd-background); }
+.mn-edtab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 8px; border-radius: 7px; color: var(--color-fd-muted-foreground) !important; font-size: 0.875rem; font-weight: 600; text-decoration: none !important; }
+.mn-edtab svg { width: 15px; height: 15px; }
+.mn-edtab:hover { color: var(--color-fd-foreground) !important; background: var(--color-fd-muted); }
+.mn-edtab--on, .mn-edtab--on:hover { color: var(--color-fd-primary-foreground) !important; background: var(--color-fd-primary); }
+/* a screen's place: "Sidebar › Users & devices › Users · Who sees it · route" */
+.mn-meta { display: inline-flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: center; margin: 0 0 1.25rem !important; padding: 3px 10px; border: 1px solid var(--mn-hair); border-radius: 999px; background: var(--color-fd-muted); color: var(--color-fd-muted-foreground); font-size: 0.82rem; }
+.mn-meta strong { color: var(--color-fd-foreground); font-weight: 600; }
+.mn-meta__sep { opacity: 0.6; }
+/* a screen's picture, zoomable, with its caption */
+.mn-shot { margin: 0 0 1.5rem; }
+.mn-shot img { width: 100%; height: auto; }
+.mn-shot figcaption { margin-top: 0.5rem; color: var(--color-fd-muted-foreground); font-size: 0.82rem; }
+/* the whole edition on one page, for the print dialog */
+.mn-print { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+.mn-print__head { margin-bottom: 2rem; }
+.mn-print__page > h1 { margin: 2.5rem 0 0.5rem; font-size: 1.6rem; font-weight: 700; }
+.mn-print__desc { color: var(--color-fd-muted-foreground); }
+
+/* ---- Print / PDF: the document only ------------------------------------------------------ */
+@media print {
+  .mn-sidebar, #nd-sidebar, #nd-nav, #nd-subnav, #nd-toc, #nd-tocnav, header, footer,
+  .mn-actions, .mn-printbtn, .mn-cover__acts, .mn-edtabs, .mn-noprint, [data-search] { display: none !important; }
+  #nd-docs-layout { --fd-sidebar-col: 0px !important; padding: 0 !important; }
+  .mn-print__page { break-before: page; }
+  .mn-chapter, .mn-shot, .mn-doc pre, .mn-doc table, tr { break-inside: avoid; }
+}
+
+/* the page's list styling indents a <dd>; a fact's value sits under its label */
+.mn-layout .mn-fact dd { margin: 6px 0 0 !important; padding: 0 !important; }

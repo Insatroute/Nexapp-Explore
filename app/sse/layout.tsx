@@ -1,17 +1,18 @@
-import { sseSource } from '@/lib/source';
+import { sseSource } from '@/lib/sse-source';
+import './manual.css';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { ThemeRow } from '@/components/theme-row';
+import { ThemeRow } from '@/components/sse-theme-row';
 import { readFileSync } from 'node:fs';
-import { EditionTabs } from '@/components/edition-tabs';
+import { EditionTabs } from '@/components/sse-edition-tabs';
 import { Inter } from 'next/font/google';
 
-// The Nexapp TrustIQ manual's face: Inter, as --font-mn (app/global.css .mn-layout).
+// The face every Nexapp manual uses: Inter, as --font-mn (app/sse/manual.css .mn-layout).
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-mn' });
 
 /** Every page of each edition, so the tabs can keep a reader on the same page. */
-function editionPages(): Record<'ztna' | 'sse', string[]> {
+function editionPages(): Record<'ztna' | 'sse' | 'api', string[]> {
   const urls = sseSource.getPages().map((p) => p.url.replace(/\/$/, ''));
-  return { ztna: urls.filter((u) => u.startsWith('/sse/ztna')), sse: urls.filter((u) => u.startsWith('/sse/sse')) };
+  return { ztna: urls.filter((u) => u.startsWith('/sse/ztna')), sse: urls.filter((u) => u.startsWith('/sse/sse')), api: [] };
 }
 
 /** The console version this manual documents, written by nexapp-sse/generate-console.ts. */
@@ -31,23 +32,24 @@ export default function Layout({ children }: LayoutProps<'/sse'>) {
       // are in — the two sit at the same origin and look alike otherwise.
       nav={{
         title: (
-          <>
-            {/* The Nexapp logo drawn for each theme, as the console shows it. */}
-            <img key="light" className="mn-logo mn-logo--light" src="/kb/img/brand/nexapp-logo.webp" alt="Nexapp" />
-            <img key="dark" className="mn-logo mn-logo--dark" src="/kb/img/brand/nexapp-logo-white.webp" alt="Nexapp" />
-          </>
+          <span className="mn-brand">
+            {/* The Nexapp logo drawn for each theme, as every Nexapp manual shows it. */}
+            <img key="light" className="mn-brand__light" src="/kb/img/sse-brand/nexapp-logo.webp" alt="Nexapp" height={28} />
+            <img key="dark" className="mn-brand__dark" src="/kb/img/sse-brand/nexapp-logo-white.webp" alt="Nexapp" height={28} />
+          </span>
         ),
       }}
       // The two editions as tabs at the top of the contents (components/edition-tabs.tsx),
       // not Fumadocs' dropdown.
       tabs={false}
       sidebar={{
+        className: 'mn-sidebar',
         banner: <EditionTabs key="editions" pages={editionPages()} />,
         footer: (
           <div key="brand" className="mn-brandfoot">
-            <strong>
+            <b>
               Nexapp <span>SSE</span>
-            </strong>
+            </b>
             <small>User Manual{version() ? ` v${version()}` : ''}</small>
           </div>
         ),

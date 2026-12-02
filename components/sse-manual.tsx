@@ -15,6 +15,7 @@ import {
   BookOpen,
   Building2,
   Cloud,
+  Code,
   House,
   KeyRound,
   LifeBuoy,
@@ -53,7 +54,28 @@ export const CHAPTER_ICONS: Record<string, LucideIcon> = {
   Cloud,
   Shield,
   Radar,
+  Code,
 };
+
+/** The SSE pages' own MDX components (registered by app/sse pages, not the shared components/mdx.tsx). */
+export const sseMdxComponents = { ManualCover, ManualChapters, ScreenMeta, Shot, ChapterIcon } as const;
+
+/** The chapters on a cover, one tile each: its number, its title, how many sections. */
+export function ManualChapters({ items }: { items: { n: number; title: string; href: string; meta: string }[] }) {
+  return (
+    <div className="mn-chapters">
+      {items.map((c) => (
+        <Link key={c.href} href={c.href} className="mn-chapter">
+          <span className="mn-chapter__n">{c.n}</span>
+          <span className="mn-chapter__t">
+            <span className="mn-chapter__title">{c.title}</span>
+            <span className="mn-chapter__meta">{c.meta}</span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export function ChapterIcon({ name }: { name: string }) {
   const I = CHAPTER_ICONS[name];

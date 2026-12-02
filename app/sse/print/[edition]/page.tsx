@@ -1,7 +1,8 @@
-import { sseSource } from '@/lib/source';
+import { sseSource } from '@/lib/sse-source';
+import { sseMdxComponents } from '@/components/sse-manual';
 import { getMDXComponents } from '@/components/mdx';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { AutoPrint } from '@/components/auto-print';
+import { AutoPrint } from '@/components/sse-auto-print';
 import type { Node } from 'fumadocs-core/page-tree';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -48,7 +49,7 @@ export default async function PrintEdition(props: { params: Promise<{ edition: s
       ? [...new Set(urlsInOrder(root.children))].map((u) => byUrl.get(u)).filter((p): p is NonNullable<typeof p> => !!p)
       : [];
   return (
-    <article className="mn-print dl-doc">
+    <article className="mn-print mn-doc">
       <header className="mn-print__head">
         <h1>Nexapp SSE User Manual: {name} edition</h1>
         <p>Every chapter on one page. Use your browser&apos;s print dialog and choose &quot;Save as PDF&quot; for a PDF.</p>
@@ -60,7 +61,7 @@ export default async function PrintEdition(props: { params: Promise<{ edition: s
           <section key={p.url} className="mn-print__page">
             <h1>{p.data.title}</h1>
             {p.data.description ? <p className="mn-print__desc">{p.data.description}</p> : null}
-            <MDX components={getMDXComponents({ a: createRelativeLink(sseSource, p) })} />
+            <MDX components={getMDXComponents({ ...sseMdxComponents, a: createRelativeLink(sseSource, p) })} />
           </section>
         );
       })}

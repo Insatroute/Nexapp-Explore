@@ -367,7 +367,11 @@ if (process.env.KB_SSE_SSE_ONLY === '1') {
   for (const e of nav.flatMap((g) => g.entries)) if (e.sseOnly) only.push(e.route, ...e.selectedRoutes);
 }
 const routes = only.length ? allRoutes.filter((r) => only.includes(r)) : allRoutes;
-if (takeShots) await mkdir(SHOTS, { recursive: true });
+if (takeShots) {
+  await mkdir(SHOTS, { recursive: true });
+  // Captured, never committed: the directory ignores itself (the shared .gitignore has no SSE lines).
+  await writeFile(path.join(SHOTS, '.gitignore'), '*\n');
+}
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });

@@ -1,4 +1,8 @@
-import { sseSource } from '@/lib/source';
+import { sseSource } from '@/lib/sse-source';
+import { sseMdxComponents } from '@/components/sse-manual';
+import { OpenAPIPage } from '@/components/api-page';
+import { openapiSse } from '@/lib/sse-openapi';
+import type { OpenAPIPageProps_Preloaded } from 'fumadocs-openapi/server';
 import {
   DocsBody,
   DocsDescription,
@@ -72,10 +76,19 @@ export default async function Page(props: PageProps<'/sse/[[...slug]]'>) {
           ) : null}
         </>
       )}
-      <DocsBody className={['dl-doc', isHome && 'mn-home'].filter(Boolean).join(' ')}>
-        <MDX components={getMDXComponents({ a: createRelativeLink(sseSource, page) })} />
+      <DocsBody className={['mn-doc', isHome && 'mn-home'].filter(Boolean).join(' ')}>
+        <MDX
+          components={getMDXComponents({
+            ...sseMdxComponents,
+            a: createRelativeLink(sseSource, page),
+            // The API reference (nexapp-sse/generate-api.ts): each page preloads only its own area's spec.
+            OpenAPIPage: async (props: Omit<OpenAPIPageProps_Preloaded, 'preloaded'>) => (
+              <OpenAPIPage {...props} {...await openapiSse.preloadOpenAPIPage(page)} />
+            ),
+          })}
+        />
       </DocsBody>
-      {!isHome && updated && !Number.isNaN(updated.getTime()) ? <PageLastUpdate date={updated} /> : null}
+      {!isHome && updated && !Number.isNaN(updated.getTime()) ? <PageLastUpdate className="mn-date" date={updated} /> : null}
     </DocsPage>
   );
 }

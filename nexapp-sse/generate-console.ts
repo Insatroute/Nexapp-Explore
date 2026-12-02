@@ -505,13 +505,7 @@ async function main() {
     ...built.flatMap((b) => [
       `<Tab value=${jsx(EDITION_TITLE[b.ed])}>`,
       '',
-      '<Cards>',
-      ...b.chapters.flatMap((c) => [
-        `  <Card title=${jsx(`${c.n} ${c.title}`)} href=${jsx(`${URL_BASE}/${b.ed}/${c.slug}`)}${ICONS[c.title] ? ` icon={<ChapterIcon name=${jsx(ICONS[c.title])} />}` : ''}>`,
-        `    ${esc(plural(c.sections, 'section'))}`,
-        '  </Card>',
-      ]),
-      '</Cards>',
+      `<ManualChapters items=${jsx(b.chapters.map((c) => ({ n: c.n, title: c.title, href: `${URL_BASE}/${b.ed}/${c.slug}`, meta: plural(c.sections, 'section') })))} />`,
       '',
       '</Tab>',
     ]),
@@ -526,8 +520,14 @@ async function main() {
   // The console links each screen to its page here: /kb/sse/open/?r=<console route> reads this
   // map (app/sse/open/page.tsx). ZTNA is written first, so a screen in both opens there.
   routeMap['/sase/help/codes'] ??= `${URL_BASE}/ztna/troubleshooting/messages-and-error-codes/`;
-  await mkdir(path.join(APP_ROOT_DIR, 'public'), { recursive: true });
-  await writeFile(path.join(APP_ROOT_DIR, 'public', 'sse-route-map.json'), JSON.stringify(routeMap) + '\n');
+  await writeFile(path.join(MD_ROOT, URL_BASE.slice(1), 'route-map.json'), JSON.stringify(routeMap) + '\n');
+
+  // Everything generated is the generator's own and never committed: each output directory
+  // carries its own .gitignore, so the shared root .gitignore needs no SSE lines.
+  for (const dir of [OUT, path.join(MD_ROOT, URL_BASE.slice(1))]) await writeFile(path.join(dir, '.gitignore'), '*\n');
+
+  // The API reference, from the same source tree (nexapp-sse/generate-api.ts).
+  await import('./generate-api.ts');
 }
 
 /** One edition of the manual, written under CUR. */
@@ -820,13 +820,7 @@ async function buildEdition(
     '',
     '## Chapters',
     '',
-    '<Cards>',
-    ...chapters.flatMap((c) => [
-      `  <Card title=${jsx(`${c.n} ${c.title}`)} href=${jsx(`${CUR.base}/${c.slug}`)}${ICONS[c.title] ? ` icon={<ChapterIcon name=${jsx(ICONS[c.title])} />}` : ''}>`,
-      `    ${esc(plural(c.sections.length, 'section'))}`,
-      '  </Card>',
-    ]),
-    '</Cards>',
+    `<ManualChapters items=${jsx(chapters.map((c) => ({ n: c.n, title: c.title, href: `${CUR.base}/${c.slug}`, meta: plural(c.sections.length, 'section') })))} />`,
     '',
   ];
   await writeFile(path.join(CUR.out, 'index.mdx'), F.join('\n'));
