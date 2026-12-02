@@ -26,6 +26,7 @@ import {
   ScrollText,
   Settings,
   Rocket,
+  Laptop,
   Shield,
   ShieldCheck,
   Users,
@@ -56,6 +57,7 @@ export const CHAPTER_ICONS: Record<string, LucideIcon> = {
   Shield,
   Radar,
   Code,
+  Laptop,
 };
 
 /** The SSE pages' own MDX components (registered by app/sse pages, not the shared components/mdx.tsx). */

@@ -25,11 +25,11 @@
  *
  * Each page also gets a plain-Markdown twin under public/md/ (the page actions read it).
  */
-import { access, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { APP_ROOT as APP_ROOT_DIR, CONSOLE, GUIDES, MANIFEST, NAV_FILE, OUT, SSE, URL_BASE } from './config.ts';
-import { EDITIONS, readNav, whoSees, type Edition, type NavEntry, type NavGroupOut } from './nav.ts';
+import { ACCOUNT_PAGES, EDITIONS, readNav, whoSees, type Edition, type NavEntry, type NavGroupOut } from './nav.ts';
 import type { AddForm, Manifest, PageCapture } from './crawl-console.ts';
 
 const slug = (s: string) =>
@@ -173,20 +173,42 @@ const MONTH = /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*
  */
 function cleanDescription(text?: string): string | undefined {
   if (!text || ERROR_TEXT.test(text)) return undefined;
-  const parts = text.split(/(?<=[.!])\s+|\s+·\s+/).map((x) => x.trim()).filter(Boolean);
+  const parts = text
+    .split(/(?<=[.!])\s+|\s+·\s+/)
+    .map((x) => x.trim())
+    // "0 published apps: private apps reachable in a browser…": the count goes, what follows stays.
+    .map((x) => x.replace(/^\d[\d,]*\s[^:]{1,60}:\s*(?=\S)/, ''))
+    .map((x) => x.charAt(0).toUpperCase() + x.slice(1))
+    .filter(Boolean);
+  // A fixed period ("last 30 days") is part of the description, not a live count.
+  const counts = (x: string) => x.replace(/\b(last|past|within|every|after|up to|over)\s+\d+\s+[a-z]+/gi, '');
   const keep = parts.filter(
     (x) =>
       !/^[\d,]+\b/.test(x) &&
-      !/(^|[^A-Z0-9]\s)\d[\d,]*\s+(of\s+\d|[a-z])/.test(x) &&
+      !/(^|[^A-Z0-9]\s)\d[\d,]*\s+(of\s+\d|[a-z])/.test(counts(x)) &&
       !MONTH.test(x) &&
       !/^[A-Z0-9 ·:,/-]+$/.test(x) &&
-      !/:\s*(Not connected|not configured|Connected|On|Off|none)\b/i.test(x) &&
+      // a status read off the page ("Portal: Not configured."), not "…: on-premises LANs"
+      !/:\s*(Not connected|not configured|Connected|On|Off|none)(?=\s*(?:[.,;:)]|$))/i.test(x) &&
       !/\?$/.test(x) &&
       !/console\.nexapp\.co\.in|^this organisation$|^now$|^read-only$/i.test(x),
   );
   let out = keep.join(' ').replace(/\s+/g, ' ').trim();
   if (out && !/[.!)]$/.test(out)) out += '.';
   return out.length >= 12 ? out : undefined;
+}
+
+/** A page inside a screen, named for what it is: "User details", "New identity provider". */
+function subPageTitle(cap: PageCapture): string {
+  const words = (x: string) => x.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+  const c = cap.component ?? '';
+  const cap1 = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  let m: RegExpExecArray | null;
+  if ((m = /^(.+)DetailPage$/.exec(c))) return cap1(`${words(m[1])} details`);
+  if ((m = /^(.+)CreatePage$/.exec(c))) return `New ${words(m[1])}`;
+  if ((m = /^(.+)TestPage$/.exec(c))) return `Test ${words(m[1]).replace(/^/, 'an ').replace(/^an ([^aeiou])/, 'a $1')}`;
+  const t = cap.title && !/…|example/.test(cap.title) ? cap.title : '';
+  return t || cap1(words(c.replace(/Page$|Panel$/, '')));
 }
 
 /** A label read from the page can run into what follows it ("Device typeLaptopDesktop…"). */
@@ -268,6 +290,8 @@ function screenPage(
   related: ScreenRef[],
   /** Where the screen went instead, when the console it was read from sent it elsewhere. */
   redirectedTo?: string,
+  /** A page inside another screen (a record's own page, a create page): that screen, and how to get here. */
+  inside?: { label: string; url: string; how: string },
 ): { mdx: string; md: string; grounded: boolean; summary: string; pictured: boolean } {
   const b = new Body();
   const trail = [e.group, e.subHeading, e.label].filter(Boolean) as string[];
@@ -296,11 +320,17 @@ function screenPage(
   // Overview
   b.both('## Overview', '');
   // The description itself is under the page's title (and opens its Markdown twin).
-  if (!desc) {
+  // A page inside another screen (a record's own page, a create page) is described by where it
+  // opens from, below; only a menu screen without its "?" text is flagged.
+  if (!desc && !inside) {
     b.mdx('<Callout type="warn" title="No description yet">', 'This screen has no "?" text in the console yet, so this section lists only what is on it. Nothing here is guessed.', '</Callout>', '');
     b.md('This screen has no "?" text in the console yet.', '');
   }
-  const overview = [`You find it under **${esc(['Sidebar', ...trail].join(' › '))}**.`];
+  const overview = [
+    inside
+      ? `You open it from [${esc(inside.label)}](${inside.url}/): ${inside.how}`
+      : `You find it under **${esc(['Sidebar', ...trail].join(' › '))}**.`,
+  ];
   if (views.length) overview.push(`Besides ${esc(e.label)} itself it has ${plural(views.length, 'view')}: ${esc(list(views.map(viewName)))}.`);
   b.both(overview.join(' '), '');
   if (redirectedTo) {
@@ -460,11 +490,16 @@ async function readGuides(): Promise<Guide[]> {
   return out;
 }
 /** The introduction, written beside the code: docs/manual/introduction/NN-slug.md, in name order. */
-async function readIntroduction(): Promise<{ slug: string; title: string; description: string; edition: string; body: string; updated?: string }[]> {
-  const rel = 'docs/manual/introduction';
+async function readIntroduction() {
+  const pages = await readWritten('docs/manual/introduction');
+  if (!pages.length) throw new Error(`${path.join(SSE, 'docs/manual/introduction')} has no introduction pages: point NXS_SRC at a current Nexapp SSE checkout (Nexapp_SSE.v1)`);
+  return pages;
+}
+
+/** Pages written beside the code (docs/manual/<chapter>/NN-slug.md), in name order. */
+async function readWritten(rel: string): Promise<{ slug: string; title: string; description: string; edition: string; body: string; updated?: string }[]> {
   const dir = path.join(SSE, rel);
   const files = (await readdir(dir).catch(() => [] as string[])).filter((f) => /\.md$/.test(f)).sort();
-  if (!files.length) throw new Error(`${dir} has no introduction pages: point NXS_SRC at a current Nexapp SSE checkout (Nexapp_SSE.v1)`);
   const out = [];
   for (const f of files) {
     const raw = (await readFile(path.join(dir, f), 'utf8')).replace(/\r\n/g, '\n');
@@ -503,6 +538,7 @@ const mdxSafe = (md: string) => md.replace(/<!--[\s\S]*?-->/g, '').replace(/(^|[
 const ICONS: Record<string, string> = {
   'Introduction to Nexapp SSE': 'BookMarked',
   'Getting started': 'Rocket',
+  'The Instaaccess client': 'Laptop',
   Home: 'House',
   'Users & devices': 'Users',
   'Private apps': 'AppWindow',
@@ -641,6 +677,7 @@ async function buildEdition(
   };
   const intro = add('introduction', 'Introduction to Nexapp SSE', 'What Nexapp SSE is, how a user reaches an application, the ideas the console is built on, and what to have ready.');
   const start = add('getting-started', 'Getting started', 'Signing in, and finding your way around the console.');
+  const clientCh = add('the-instaaccess-client', 'The Instaaccess client', 'Installing the Windows client, signing in, the ZTNA screen, settings, support and updates.');
   const menuChapters = nav.map((g) => {
     const subs = [...new Set(g.entries.map((e) => e.subHeading).filter(Boolean))];
     return add(slug(g.label), g.label, `The ${g.label} menu: ${plural(g.entries.length, 'screen')}${subs.length ? `, grouped under ${list(subs as string[])}` : ''}.`);
@@ -652,19 +689,33 @@ async function buildEdition(
 
   // Screens: titles and URLs first (for Related screens), then the pages.
   const refs = new Map<NavEntry, ScreenRef>();
+  const secOf = new Map<NavEntry, Section>();
+  // The pages inside each screen (nav.ts readSubPages, read by the crawler): each its own section,
+  // right after the screen it opens from.
+  const subsOf = new Map<NavEntry, { cap: PageCapture; title: string; sec: Section }[]>();
   nav.forEach((g, gi) => {
     const ch = menuChapters[gi];
     for (const e of g.entries) {
       const s = e.subHeading ? `${slug(e.subHeading)}/${slug(e.label)}` : slug(e.label);
       const title = `${num(ch)} ${e.label}`;
-      ch.sections.push({ slug: s, title, summary: '', group: e.subHeading });
+      const sec: Section = { slug: s, title, summary: '', group: e.subHeading };
+      ch.sections.push(sec);
+      secOf.set(e, sec);
       refs.set(e, { e, title, url: `${CUR.base}/${ch.slug}/${s}` });
+      const subs = [...byRoute.values()].filter((p) => p.parent === e.route && !p.error && p.landed === p.route && !isErrorCapture(p));
+      for (const cap of subs) {
+        const label = subPageTitle(cap);
+        const subSec: Section = { slug: `${s}-${slug(label)}`, title: `${num(ch)} ${label}`, summary: '', group: e.subHeading };
+        ch.sections.push(subSec);
+        (subsOf.get(e) ?? subsOf.set(e, []).get(e)!).push({ cap, title: label, sec: subSec });
+      }
     }
   });
 
   let total = 0,
     grounded = 0,
-    pictured = 0;
+    pictured = 0,
+    subPages = 0;
   const gaps: string[] = [];
   const notLive: string[] = [];
   const sseUnread: string[] = [];
@@ -678,7 +729,7 @@ async function buildEdition(
       // the page it landed on.
       const cap = seen && seen.landed === seen.route ? seen : undefined;
       const page = screenPage(e, cap, byRoute, orgs, shots, peers.map((x) => refs.get(x)!), seen && !cap ? seen.landed : undefined);
-      const sec = ch.sections[i];
+      const sec = secOf.get(e)!;
       sec.summary = page.grounded ? page.summary : 'No description yet.';
       await writePage(`${ch.slug}/${sec.slug}`, { title: sec.title, description: page.summary, kind: 'screen', updated: cap ? man.capturedAt : undefined, mdx: page.mdx, md: page.md });
       total++;
@@ -687,6 +738,21 @@ async function buildEdition(
       else if (!seen && e.sseOnly) sseUnread.push(e.route);
       else gaps.push(e.route);
       if (page.pictured) pictured++;
+      for (const sub of subsOf.get(e) ?? []) {
+        const se: NavEntry = { ...e, label: sub.title, route: sub.cap.route, selectedRoutes: [] };
+        const how = /:id/.test(sub.cap.route)
+          ? `click a row in its table to open that record's page.`
+          : /Create/.test(sub.cap.component ?? '')
+            ? 'its Add button opens this page.'
+            : 'a button or tab on that screen opens it.';
+        const sp = screenPage(se, sub.cap, byRoute, orgs, shots, [refs.get(e)!], undefined, { label: e.label, url: refs.get(e)!.url, how });
+        sub.sec.summary = sp.grounded ? sp.summary : `A page inside ${e.label}.`;
+        await writePage(`${ch.slug}/${sub.sec.slug}`, { title: sub.sec.title, description: sub.sec.summary, kind: 'screen', updated: man.capturedAt, mdx: sp.mdx, md: sp.md });
+        total++;
+        subPages++;
+        if (sp.grounded) grounded++;
+        if (sp.pictured) pictured++;
+      }
     }
   }
 
@@ -767,8 +833,22 @@ async function buildEdition(
     await writePage('introduction/how-to-read-this-manual', { title, description: 'Numbers, pictures, and the parts of a screen\'s section.', kind: 'topic', updated: man.capturedAt, ...b.out });
   }
 
-  // 2 Getting started
-  {
+  // 2 Getting started: the pages written beside the code (docs/manual/getting-started/*.md: signing
+  // in, a second factor, a forgotten password, an invitation, a new organisation…), with the
+  // pictures the crawler took of each public screen: `![alt](shot:<file>)` becomes that picture,
+  // or nothing when it was not taken. Without them, the generated two-step page below.
+  const written = await readWritten('docs/manual/getting-started');
+  const shotLinks = (md: string, forMdx: boolean) =>
+    md.replace(/!\[([^\]]*)\]\(shot:([^)\s]+)\)/g, (_, alt: string, file: string) =>
+      shots.has(file) ? (forMdx ? shotTag(`/kb/img/sse/${file}`, alt, `${alt}.`) : `![${alt}](/kb/img/sse/${file})`) : '');
+  for (const p of written) {
+    if (p.edition !== 'both' && p.edition !== ed) continue;
+    const title = `${num(start)} ${p.title}`;
+    const body = consoleLinks(p.body);
+    start.sections.push({ slug: p.slug, title, summary: p.description });
+    await writePage(`getting-started/${p.slug}`, { title, description: p.description, kind: 'topic', updated: p.updated, mdx: shotLinks(mdxSafe(body), true), md: shotLinks(body, false) });
+  }
+  if (!written.length) {
     const b = new Body();
     b.both('You sign in on the Nexapp SSE sign-in page, in two steps: your email address first, then your password (or another way your administrator allows).', '');
     if (signIn?.shot && shots.has(signIn.shot)) {
@@ -819,6 +899,40 @@ async function buildEdition(
     const title = `${num(start)} The console at a glance`;
     start.sections.push({ slug: 'the-console-at-a-glance', title, summary: 'The header bar, the menu, and the help on every screen.' });
     await writePage('getting-started/the-console-at-a-glance', { title, description: 'The header bar, the menu, and the help on every screen.', kind: 'topic', updated: man.capturedAt, ...b.out });
+  }
+  // The Instaaccess client: pages written beside the code (docs/manual/client/*.md) with pictures of
+  // the client kept there too (img/), since the knowledge-base server has no client to photograph.
+  // `![alt](./img/<file>)` is copied to public/img/sse/client/ and shown like any other picture.
+  {
+    const clientImg = path.join(SSE, 'docs', 'manual', 'client', 'img');
+    const outImg = path.join(SHOT_DIR, 'client');
+    await mkdir(outImg, { recursive: true });
+    const have = new Set<string>();
+    for (const f of await readdir(clientImg).catch(() => [] as string[])) {
+      if (!/\.(webp|png)$/.test(f)) continue;
+      await copyFile(path.join(clientImg, f), path.join(outImg, f));
+      have.add(f);
+    }
+    const pics = (md: string, forMdx: boolean) =>
+      md.replace(/!\[([^\]]*)\]\(\.\/img\/([^)\s]+)\)/g, (_, alt: string, file: string) =>
+        have.has(file) ? (forMdx ? shotTag(`/kb/img/sse/client/${file}`, alt, `${alt}.`) : `![${alt}](/kb/img/sse/client/${file})`) : '');
+    for (const p of await readWritten('docs/manual/client')) {
+      if (p.edition !== 'both' && p.edition !== ed) continue;
+      const title = `${num(clientCh)} ${p.title}`;
+      const body = consoleLinks(p.body);
+      clientCh.sections.push({ slug: p.slug, title, summary: p.description });
+      await writePage(`the-instaaccess-client/${p.slug}`, { title, description: p.description, kind: 'topic', updated: p.updated, mdx: pics(mdxSafe(body), true), md: pics(body, false) });
+    }
+  }
+  // Your own pages, from the account menu at the right of the header bar (nav.ts ACCOUNT_PAGES).
+  for (const a of ACCOUNT_PAGES) {
+    const cap = byRoute.get(a.route);
+    if (!cap || cap.error || cap.landed !== cap.route || isErrorCapture(cap)) continue;
+    const e: NavEntry = { group: 'Account menu', label: a.title, route: a.route, selectedRoutes: [], fullAdmin: false, soon: false, sseOnly: false, alsoRoles: [], visibleWhen: 'admin-or-user' };
+    const title = `${num(start)} ${a.title}`;
+    const sp = screenPage(e, cap, byRoute, orgs, shots, [], undefined, { label: 'The console at a glance', url: `${CUR.base}/getting-started/the-console-at-a-glance`, how: `open your account menu at the right of the header bar and choose **${esc(a.title)}**.` });
+    start.sections.push({ slug: slug(a.title), title, summary: sp.grounded ? sp.summary : a.title });
+    await writePage(`getting-started/${slug(a.title)}`, { title, description: sp.grounded ? sp.summary : `Your ${a.title.toLowerCase()} page.`, kind: 'screen', updated: man.capturedAt, mdx: sp.mdx, md: sp.md });
   }
 
   // Roles and permissions

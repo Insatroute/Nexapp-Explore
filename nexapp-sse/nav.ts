@@ -16,7 +16,7 @@
 import { readFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { NAV_FILE, requireSse } from './config.ts';
+import { CONSOLE, NAV_FILE, requireSse } from './config.ts';
 
 export type Edition = 'ztna' | 'sse';
 export const EDITIONS: Edition[] = ['ztna', 'sse'];
@@ -125,6 +125,61 @@ function whoSeesBase(e: NavEntry): string {
       return `Shown when: ${e.visibleWhen}.`;
   }
 }
+
+/**
+ * The pages inside a menu entry's screen that the menu never names: a record's own page
+ * (/sase/users/:id), a create or test page, and views reached from a button
+ * (/sase/policies/simulate). Read from the console's router (app/router.tsx), so a page added
+ * there is picked up without a list here. Each belongs to the entry whose routes are the longest
+ * prefix of its address; redirects and pages a menu entry already names are left out.
+ */
+export interface SubPage {
+  route: string;
+  component: string;
+  parent: NavEntry;
+}
+
+export async function readSubPages(nav: NavGroupOut[]): Promise<SubPage[]> {
+  const src = await readFile(path.join(CONSOLE, 'app', 'router.tsx'), 'utf8');
+  const found = new Map<string, string>();
+  for (const m of src.matchAll(/path:\s*'([^']+)',\s*(?:\n\s*)?element:\s*\(?\s*(?:<Suspense[^>]*>\s*)?<([A-Z][A-Za-z0-9]+)/g)) {
+    const route = m[1].startsWith('/') ? m[1] : `/${m[1]}`;
+    if (m[2] !== 'Navigate' && !found.has(route)) found.set(route, m[2]);
+  }
+  const entries = nav.flatMap((g) => g.entries);
+  const named = new Set(entries.flatMap((e) => [e.route, ...e.selectedRoutes]));
+  const out: SubPage[] = [];
+  const seenComponent = new Set<string>();
+  // An address without an id first, so a page reachable both ways is read the simpler way.
+  const ordered = [...found].sort((a, b) => Number(a[0].includes(':')) - Number(b[0].includes(':')));
+  for (const [route, component] of ordered) {
+    if (named.has(route) || !route.startsWith('/sase/')) continue;
+    let parent: NavEntry | undefined;
+    let best = 0;
+    for (const e of entries)
+      for (const r of [e.route, ...e.selectedRoutes])
+        if (route.startsWith(`${r}/`) && r.length > best) {
+          best = r.length;
+          parent = e;
+        }
+    if (!parent) continue;
+    // The same page under two addresses (/sase/staged-enable/:id and /sase/staged-enables/:id): once.
+    const key = `${parent.route} ${component}`;
+    if (seenComponent.has(key)) continue;
+    seenComponent.add(key);
+    out.push({ route, component, parent });
+  }
+  return out;
+}
+
+/** The signed-in person's own pages, outside the menu: My profile, the client download… */
+export const ACCOUNT_PAGES: { route: string; title: string }[] = [
+  { route: '/sase/profile', title: 'My profile' },
+  { route: '/sase/trust', title: 'Trust and security' },
+  { route: '/sase/download', title: 'Get the client' },
+  { route: '/guest-requests', title: 'Guest requests' },
+  { route: '/sase/whats-new', title: "What's new" },
+];
 
 // `node nexapp-sse/nav.ts [ztna|sse]` prints the menu as the generator sees it.
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

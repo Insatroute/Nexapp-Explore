@@ -30,7 +30,7 @@ import sharp from 'sharp';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { APP_ROOT, MANIFEST } from './config.ts';
-import { readNav } from './nav.ts';
+import { readNav, readSubPages, ACCOUNT_PAGES } from './nav.ts';
 
 export interface FormField {
   label: string;
@@ -77,6 +77,11 @@ export interface PageCapture {
   shot?: string;
   /** The line under the title (a p, .sub or div.sub), beside the "?" text in description. */
   subtitle?: string;
+  /** A page inside a menu entry's screen (nav.ts readSubPages): the entry's route and the page's component. */
+  parent?: string;
+  component?: string;
+  /** The signed-in person's own page (My profile, Get the client…). */
+  account?: boolean;
   /** The screen opened on an error (a crash, "could not be loaded", "Page not found"). */
   failed?: boolean;
   error?: string;
@@ -84,7 +89,9 @@ export interface PageCapture {
 
 /** The parts of the console every screen shares: the sign-in pages and the header bar. */
 export interface ShellCapture {
-  signIn?: { heading?: string; texts: string[]; fields: string[]; buttons: string[]; shot?: string; passwordShot?: string };
+  signIn?: { heading?: string; texts: string[]; fields: string[]; buttons: string[]; shot?: string; passwordShot?: string; anotherWayShot?: string };
+  /** The other public screens (forgotten password, recovery, a new organisation…): route -> picture. */
+  publicShots?: Record<string, string>;
   header?: { items: { name: string; tip?: string }[]; shot?: string };
 }
 
@@ -173,7 +180,7 @@ async function privacy(page: Page, orgName: string): Promise<void> {
     // Every record name the organisation's own lists hold (users, apps, gateways, policies,
     // tags), as whole words: a graph label, a KPI card or a toggle names one as easily as a row.
     const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const NAMES = (names as string[]).length ? new RegExp(`(?<![\\w@.-])(?:${(names as string[]).map(esc).join('|')})(?![\\w-])`, 'g') : null;
+    const NAMES = (names as string[]).length ? new RegExp(`(?<![\\w@.-])(?:${(names as string[]).map(esc).join('|')})(?![\\w-])`, 'gi') : null;
     const swap = (t: string) => {
       let s = t.replace(EMAIL, (m, d: string) => (/^(example\.(com|org|net)|acme\.(com|org))$/i.test(d) ? m : 'user@example.com'));
       if (org) s = s.split(org as string).join('Your organisation');
@@ -397,12 +404,35 @@ if (takeShots) {
   await writeFile(path.join(SHOTS, '.gitignore'), '*\n');
 }
 
+// Record names for the privacy pass: empty on the public sign-in pages, filled once signed in (below).
+let NAMES: string[] = [];
+
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 const shell: ShellCapture = {};
 
 // The sign-in pages, before signing in: public, so nothing on them is anyone's data.
+// The other public screens, photographed before signing in: nothing on them is anyone's data.
+// Only opened and photographed; nothing is typed into them or sent.
+const PUBLIC_SCREENS: [string, string][] = [
+  ['/sase/forgot-password', 'shell-forgot-password.webp'],
+  ['/sase/reset-password', 'shell-reset-password.webp'],
+  ['/sase/recover', 'shell-recover.webp'],
+  ['/sase/create-organization', 'shell-create-organisation.webp'],
+  ['/sase/directory-password', 'shell-directory-password.webp'],
+  ['/sase/terms', 'shell-terms.webp'],
+];
+if (takeShots) {
+  for (const [route, shot] of PUBLIC_SCREENS) {
+    await page.goto(`${base}${route}`, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
+    await page.waitForTimeout(1000);
+    await privacy(page, '');
+    await save(await page.screenshot(), shot);
+    (shell.publicShots ??= {})[route] = shot;
+  }
+}
+
 await page.goto(`${base}/login`, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
 await page.waitForTimeout(1200);
 shell.signIn = await page.evaluate(() => {
@@ -428,6 +458,20 @@ if (takeShots) {
   await privacy(page, '');
   shell.signIn.passwordShot = 'shell-sign-in-password.webp';
   await save(await page.screenshot(), shell.signIn.passwordShot);
+  // "Sign in another way" only lists the other ways; none of them is chosen. Then back to the
+  // password step by starting again.
+  const another = page.getByText(/^Sign in another way$/).first();
+  if (await another.count()) {
+    await another.click();
+    await page.waitForTimeout(800);
+    await privacy(page, '');
+    shell.signIn.anotherWayShot = 'shell-sign-in-another-way.webp';
+    await save(await page.screenshot(), shell.signIn.anotherWayShot);
+    await page.goto(`${base}/login`, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
+    await page.fill('[data-testid="login-username"]', user);
+    await page.click('[data-testid="login-next"]');
+    await page.waitForSelector('[data-testid="login-password"]', { timeout: 20000 });
+  }
 }
 await page.fill('[data-testid="login-password"]', password);
 await ((await page.$('[data-testid="login-submit"]')) ?? (await page.$('[data-testid="login-next"]')))!.click();
@@ -492,7 +536,8 @@ if (takeShots) {
 // Record names, for the privacy pass and the text: read once from the organisation's own lists
 // with read-only GETs, kept in memory and never written. Words that are also the console's own
 // (a menu label, "admin", "Default") are left out, so headings and labels stay as they are.
-const NAMES: string[] = await (async () => {
+let SESSION = '';
+NAMES = await (async () => {
   let token = '';
   const grab = (req: import('playwright').Request) => {
     const t = req.headers()['zt-session'];
@@ -505,10 +550,11 @@ const NAMES: string[] = await (async () => {
     console.warn('privacy: no session seen; record names cannot be listed, so nothing is written');
     process.exit(3);
   }
+  SESSION = token;
   const origin = new URL(consoleBase).origin;
-  const LISTS = ['identities', 'services', 'edge-routers', 'service-policies', 'edge-router-policies', 'service-edge-router-policies', 'posture-checks', 'configs', 'auth-policies', 'external-jwt-signers', 'gateway-groups', 'address-objects', 'device-tags', 'server-groups', 'site-groups', 'tag-groups'];
+  const LISTS = ['identities', 'services', 'edge-routers', 'service-policies', 'edge-router-policies', 'service-edge-router-policies', 'posture-checks', 'configs', 'auth-policies', 'external-jwt-signers', 'gateway-groups', 'address-objects', 'device-tags', 'server-groups', 'site-groups', 'tag-groups', 'tenants'];
   const found = new Set<string>();
-  const KEYS = /^(name|displayName|label|hostname|username|email|roleAttributes|tags|groups|department)$/;
+  const KEYS = /^(name|displayName|label|hostname|username|email|roleAttributes|tags|groups|department|slug|subdomain|shortName|code)$/;
   const walk = (v: unknown, key = '') => {
     if (Array.isArray(v)) return v.forEach((x) => walk(x, key));
     if (v && typeof v === 'object') return Object.entries(v as Record<string, unknown>).forEach(([k, x]) => walk(x, k));
@@ -521,7 +567,7 @@ const NAMES: string[] = await (async () => {
     if (res?.ok()) walk(await res.json().catch(() => ({})));
   }
   const UI = new Set(nav.flatMap((g) => [g.label, ...g.entries.map((e) => e.label)]).map((x) => x.toLowerCase()));
-  const COMMON = new Set(['admin', 'administrator', 'default', 'all', 'everyone', 'none', 'user', 'users', 'windows', 'linux', 'macos', 'android', 'ios', 'true', 'false', 'yes', 'no', 'on', 'off', 'any', 'public', 'private', 'internal', 'external', 'local', 'test']);
+  const COMMON = new Set(['nexapp', 'nexapp sse', 'nexapp technologies', 'instaaccess', 'instaroute', 'trustiq', 'nexapp trustiq', 'admin', 'administrator', 'default', 'all', 'everyone', 'none', 'user', 'users', 'windows', 'linux', 'macos', 'android', 'ios', 'true', 'false', 'yes', 'no', 'on', 'off', 'any', 'public', 'private', 'internal', 'external', 'local', 'test']);
   const names = [...found].filter((n) => n.length >= 3 && !UI.has(n.toLowerCase()) && !COMMON.has(n.toLowerCase()) && !/^[0-9a-f-]{20,}$/i.test(n));
   names.sort((a, b) => b.length - a.length);
   console.log(`privacy: ${names.length} record names to keep out (not written)`);
@@ -536,8 +582,8 @@ const pages: PageCapture[] = [];
 function withoutNames(list: PageCapture[]): PageCapture[] {
   if (!NAMES.length) return list;
   const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(`(?<![\\w@.-])(?:${NAMES.map(esc).join('|')})(?![\\w-])`);
-  const reG = new RegExp(re.source, 'g');
+  const re = new RegExp(`(?<![\\w@.-])(?:${NAMES.map(esc).join('|')})(?![\\w-])`, 'i');
+  const reG = new RegExp(re.source, 'gi');
   const has = (t?: string) => Boolean(t && re.test(t));
   const blank = (t?: string) => (t ? t.replace(reG, '…') : t);
   return list.map((p) => ({
@@ -594,6 +640,98 @@ for (const route of routes) {
   console.log(`${rec.error ? 'ERR ' : rec.description ? 'ok  ' : 'gap '} ${route}${rec.landed !== route ? ' -> ' + rec.landed : ''}  ${rec.title ?? ''}${extra ? '  (' + extra + ')' : ''}`);
   await page.waitForTimeout(600); // the API's rate limit is per signed-in person
 }
+// The pages inside the screens: a record's own page (opened with the first record's id, read with
+// a GET like the rest), create and test pages, views behind a button; then the person's own pages.
+// Read and photographed the same way; a create page's form is read where it stands.
+const ID_LIST: Record<string, string> = {
+  '/sase/users/:id': 'identities?limit=5&filter=' + encodeURIComponent('type != "Router"'),
+  '/sase/hosts/:id': 'services?limit=5',
+  '/sase/hosts/simple/:id': 'services?limit=5',
+  '/sase/hosts/configs/:id': 'configs?limit=5',
+  '/sase/hosts/config-types/:id': 'config-types?limit=5',
+  '/sase/hosts/terminators/:id': 'terminators?limit=5',
+  '/sase/networks/:id': 'edge-routers?limit=5',
+  '/sase/networks/transit/:id': 'transit-routers?limit=5',
+  '/sase/policies/:id': 'service-policies?limit=5',
+  '/sase/policies/router/:id': 'edge-router-policies?limit=5',
+  '/sase/policies/service-router/:id': 'service-edge-router-policies?limit=5',
+  '/sase/posture/:id': 'posture-checks?limit=5',
+  '/sase/auth/jwt-signers/:id': 'external-jwt-signers?limit=5',
+  '/sase/auth/jwt-signers/:id/test': 'external-jwt-signers?limit=5',
+  '/sase/auth/policies/:id': 'auth-policies?limit=5',
+  '/sase/auth/certificates/:id': 'cas?limit=5',
+  '/sase/sessions/:id': 'sessions?limit=5',
+  '/sase/api-sessions/:id': 'api-sessions?limit=5',
+  '/sase/tenants/:id': 'tenants?limit=5',
+  '/sase/staged-enables/:id': 'staged-enables?limit=5',
+};
+async function firstId(list: string): Promise<string | undefined> {
+  const res = await ctx.request
+    .get(`${new URL(consoleBase).origin}/edge/management/v1/${list}`, { headers: { 'zt-session': SESSION, ...(org ? { 'x-tenant-override': org } : {}) } })
+    .catch(() => null);
+  if (!res?.ok()) return undefined;
+  const body = (await res.json().catch(() => ({}))) as { data?: { id?: string }[] };
+  return Array.isArray(body.data) ? body.data.find((x) => x?.id)?.id : undefined;
+}
+const subs = (await readSubPages(nav)).filter((sp) => !sp.parent.sseOnly || edition === 'sse');
+const extra: { route: string; parent?: string; component?: string; account?: boolean }[] = [
+  ...subs.map((sp) => ({ route: sp.route, parent: sp.parent.route, component: sp.component })),
+  ...ACCOUNT_PAGES.map((a) => ({ route: a.route, account: true })),
+];
+for (const x of extra) {
+  if (only.length && !only.includes(x.route)) continue;
+  const rec: PageCapture = { route: x.route, landed: x.route, tabs: [], sections: [], columns: [], actions: [], parent: x.parent, component: x.component, account: x.account };
+  try {
+    let at = x.route;
+    if (at.includes('/:')) {
+      const list = ID_LIST[x.route];
+      const id = list ? await firstId(list) : undefined;
+      if (!id) {
+        rec.error = 'no record to open';
+        pages.push(rec);
+        console.log(`skip ${x.route}  (no record to open)`);
+        continue;
+      }
+      at = at.replace(/:[A-Za-z]+/g, encodeURIComponent(id));
+    }
+    await page.goto(consoleBase + at, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(1500);
+    const landed = new URL(page.url()).pathname.replace(/^\/sse/, '');
+    rec.landed = landed === at ? x.route : landed;
+    Object.assign(rec, await readPage(page));
+    // A record's own page is titled with the record (a person's name, an organisation's) and its
+    // line under the title describes that record: neither is kept, and the title is blurred in the
+    // picture. The manual names such a page by its kind ("User details").
+    const ownRecord = x.route.includes('/:');
+    if (ownRecord) {
+      rec.title = undefined;
+      rec.description = undefined;
+      rec.subtitle = undefined;
+    }
+    if (rec.landed === x.route && !rec.failed) {
+      if (takeShots) {
+        await privacy(page, orgName);
+        if (ownRecord) await page.addStyleTag({ content: 'main h1, main h1 ~ *:not(nav):not([role=tablist]), main [class*="avatar" i], main [class*="__av"], main [class*="initials" i] { filter: blur(7px) !important; }' }).catch(() => {});
+        rec.shot = `${shotBaseOf(x.route.replace(/:[A-Za-z]+/g, 'id'))}.webp`;
+        await save(await page.screenshot(), rec.shot);
+      }
+      rec.rowActions = await readRowMenu(page).catch(() => undefined);
+      if (/Create|Test/.test(x.component ?? '')) {
+        const f = await readFields(page.locator('main')).catch(() => undefined);
+        if (f?.fields.length) rec.addForm = { opener: '', title: rec.title, fields: f.fields, buttons: f.buttons, ownPage: true };
+      } else {
+        rec.addForm = await readAddForm(page, x.route, orgName, shotBaseOf(x.route.replace(/:[A-Za-z]+/g, 'id'))).catch(() => undefined);
+      }
+    }
+  } catch (e) {
+    rec.error = (e as Error).message.split('\n')[0];
+  }
+  pages.push(rec);
+  if (rec.landed.includes('/handoff') || rec.landed.includes('/login')) throw new Error(`signed out while reading ${x.route}; nothing written`);
+  console.log(`${rec.error ? 'ERR ' : rec.description ? 'ok  ' : 'gap '} ${x.route}${rec.landed !== x.route ? ' -> ' + rec.landed : ''}  ${rec.title ?? ''}  [${x.account ? 'account' : 'in ' + x.parent}]`);
+  await page.waitForTimeout(600);
+}
 await browser.close();
 
 // A trial run of a few screens keeps every other screen as the last full capture left it.
@@ -603,7 +741,9 @@ if (only.length) {
   const prev = JSON.parse(await readFile(MANIFEST_OUT, 'utf8').catch(() => '{"pages":[]}')) as Manifest;
   prevShell = prev.shell;
   const fresh = new Map(pages.map((p) => [p.route, p]));
-  all = allRoutes.map((r) => fresh.get(r) ?? prev.pages.find((p) => p.route === r)).filter((p): p is PageCapture => !!p);
+  all = [...new Set([...allRoutes, ...prev.pages.map((p) => p.route), ...pages.map((p) => p.route)])]
+    .map((r) => fresh.get(r) ?? prev.pages.find((p) => p.route === r))
+    .filter((p): p is PageCapture => !!p);
 }
 const out: Manifest = {
   capturedFrom: new URL(consoleBase).host,
