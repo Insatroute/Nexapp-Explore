@@ -2,7 +2,7 @@ import { source, controllerSource, sseSource } from '@/lib/source';
 import { createSearchAPI } from 'fumadocs-core/search/server';
 import type { AdvancedIndex } from 'fumadocs-core/search/server';
 import type * as PageTree from 'fumadocs-core/page-tree';
-import { DOCS_TAG, SSE_TAG, tagForPath } from '@/lib/search-tags';
+import { DOCS_TAG, tagForPath } from '@/lib/search-tags';
 
 /**
  * ONE index, TWO handbooks, kept apart by a tag.
@@ -115,7 +115,7 @@ export const { staticGET: GET } = createSearchAPI('advanced', {
     // API reference; SDWAN Lite is one tag whatever its URL.
     ...(await indexesFor(controllerSource, tagForPath)),
     ...(await indexesFor(source, () => DOCS_TAG)),
-    // Nexapp SSE: one tag for the whole handbook (nexapp-sse/generate-console.ts).
-    ...(await indexesFor(sseSource, () => SSE_TAG)),
+    // Nexapp SSE: the manual, and its API reference under a tag of its own.
+    ...(await indexesFor(sseSource, tagForPath)),
   ],
 });

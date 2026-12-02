@@ -9,6 +9,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
+import { SseHero, SseServiceMap, SseServices } from './sse-intro';
 import {
   AppWindow,
   BookMarked,
@@ -58,7 +59,7 @@ export const CHAPTER_ICONS: Record<string, LucideIcon> = {
 };
 
 /** The SSE pages' own MDX components (registered by app/sse pages, not the shared components/mdx.tsx). */
-export const sseMdxComponents = { ManualCover, ManualChapters, ScreenMeta, Shot, ChapterIcon } as const;
+export const sseMdxComponents = { ManualCover, ManualChapters, ScreenMeta, Shot, ChapterIcon, SseHero, SseServiceMap, SseServices } as const;
 
 /** The chapters on a cover, one tile each: its number, its title, how many sections. */
 export function ManualChapters({ items }: { items: { n: number; title: string; href: string; meta: string }[] }) {

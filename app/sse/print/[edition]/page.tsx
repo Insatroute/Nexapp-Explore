@@ -39,14 +39,18 @@ export default async function PrintEdition(props: { params: Promise<{ edition: s
   const { edition } = await props.params;
   const name = EDITIONS[edition];
   if (!name) notFound();
-  // The edition is a root folder of the tree (its tab); print only what is under it.
+  // The edition is a root folder of the tree (its tab). It is found by its pages' addresses,
+  // not by an index link: its front page is one of its children, not the folder's index.
+  const prefix = `/sse/${edition}`;
   const root = sseSource
     .getPageTree()
-    .children.find((n) => n.type === 'folder' && n.index?.url === `/sse/${edition}`);
+    .children.find((n) => n.type === 'folder' && urlsInOrder(n.children).some((u) => u === prefix || u.startsWith(prefix + '/')));
   const byUrl = new Map(sseSource.getPages().map((p) => [p.url, p]));
   const pages =
     root && root.type === 'folder'
-      ? [...new Set(urlsInOrder(root.children))].map((u) => byUrl.get(u)).filter((p): p is NonNullable<typeof p> => !!p)
+      ? [...new Set(urlsInOrder(root.children))]
+          .map((u) => byUrl.get(u))
+          .filter((p): p is Exclude<NonNullable<typeof p>, { type: 'openapi' }> => !!p && p.type !== 'openapi' && p.url !== prefix)
       : [];
   return (
     <article className="mn-print mn-doc">

@@ -21,8 +21,6 @@
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import YAML from 'yaml';
-import { generateFiles } from 'fumadocs-openapi';
-import { createOpenAPI } from 'fumadocs-openapi/server';
 import { APP_ROOT, EDGE_API, HAND_ROUTES, OUT, URL_BASE } from './config.ts';
 
 type Any = Record<string, any>;
@@ -187,51 +185,32 @@ async function main() {
       if (put(route, method, op)) fromHand++;
     }
 
-    // One document per area, with only the schemas it reaches.
-    const inputs: string[] = [];
+    // One document per area, with only the schemas it reaches. Its file is <api>--<area>.json;
+    // lib/sse-openapi.ts registers it as the id <api>/<area>, and lib/sse-source.ts turns each
+    // into a page with Fumadocs' staticSource (per file), so a page's path IS its document id
+    // and there is nothing to keep in step (generated MDX once carried absolute paths that the
+    // runtime never matched). A dot-named area (.well-known) loses the dot: a dotfile is not served.
     const areaList: { slug: string; title: string; ops: number }[] = [];
     for (const [seg, byPath] of [...areas].sort((a, b) => a[0].localeCompare(b[0]))) {
-      const title = human(seg);
+      const bare = seg.replace(/^\.+/, '');
+      const slug = bare.replace(/[^A-Za-z0-9-]+/g, '-').toLowerCase();
+      const title = human(bare);
       const paths = Object.fromEntries(byPath);
       const used = schemaClosure(paths, schemas);
+      const ops = [...byPath.values()].reduce((n, item) => n + Object.keys(item).length, 0);
       const doc = {
         openapi: '3.0.3',
-        info: { title: `${api.title}: ${title}`, version: s.info?.version ?? '1.0.0' },
+        info: { title, description: `${ops} operation${ops === 1 ? '' : 's'} of the ${api.title}, under ${api.base}/${seg}.`, version: s.info?.version ?? '1.0.0' },
         servers: [{ url: api.base }],
         tags: [{ name: title }],
         paths,
         components: { schemas: Object.fromEntries([...used].map((n) => [n, schemas[n]])), ...(Object.keys(securitySchemes).length ? { securitySchemes } : {}) },
         ...(s.security ? { security: s.security } : {}),
       };
-      const file = path.join(SPEC_DIR, `${api.key}-${seg.replace(/[^A-Za-z0-9-]+/g, '-')}.json`);
-      await writeFile(file, JSON.stringify(doc));
-      inputs.push(file);
-      const ops = [...byPath.values()].reduce((n, item) => n + Object.keys(item).length, 0);
-      areaList.push({ slug: '', title, ops });
+      await writeFile(path.join(SPEC_DIR, `${api.key}--${slug}.json`), JSON.stringify(doc));
+      areaList.push({ slug, title, ops });
     }
-
     const out = path.join(API_OUT, api.key);
-    const byTitle = new Map(areaList.map((a) => [a.title.toLowerCase().replace(/[^a-z0-9]/g, ''), a]));
-    await generateFiles({
-      input: createOpenAPI({ input: inputs }),
-      output: out,
-      per: 'tag',
-      includeDescription: true,
-      beforeWrite(files) {
-        for (const f of files) {
-          if (!f.path.endsWith('.mdx')) continue;
-          const base = (f.path.split(/[\\/]/).pop() ?? '').replace(/\.mdx$/, '');
-          const a = byTitle.get(base.toLowerCase().replace(/[^a-z0-9]/g, ''));
-          if (!a) continue;
-          a.slug = base;
-          // The area's own name as the title (the library's camel-case splitter makes "I P A M" of acronyms).
-          f.content = f.content
-            .replace(/^title: .*$/m, `title: ${JSON.stringify(a.title)}`)
-            .replace(/^description: .*$/m, '')
-            .replace(/^---\n/, `---\ndescription: ${JSON.stringify(`${a.ops} operation${a.ops === 1 ? '' : 's'} under ${api.base}/…`)}\n`);
-        }
-      },
-    });
 
     // The sidebar: A-Z separators, so a few hundred areas stay easy to scan.
     const pages: string[] = ['index'];
@@ -284,11 +263,11 @@ async function main() {
       '',
       '## Calling the API',
       '',
-      '- **Sign in first.** The Management API takes an administrator\'s session (the `zt-session` header from signing in) or an API key from [API keys & docs](/sse/ztna/settings/api-keys-and-docs); the Client API takes the session of a signed-in user or device.',
-      '- **Organisation.** A platform administrator acting in one organisation sends its id; everyone else acts in their own.',
-      '- **Errors.** An error carries a code in `error.code`; what each means and what to do is in Messages and error codes.',
+      '- **Sign in first.** Send the session from signing in, in the `zt-session` header: an administrator\'s for the Management API, a signed-in user\'s or device\'s for the Client API.',
+      '- **Organisation.** A platform administrator acting inside one organisation sends its id in the `x-tenant-override` header; everyone else acts in their own.',
+      '- **Errors.** An error carries a code in `error.code`; what each means and what to do is in Messages and error codes, in the Troubleshooting chapter.',
       '',
-      '<small>Operations marked as written by hand carry their summary and path; their request and response fields are described on the console screen that uses them.</small>',
+      '<small>Operations from the REST specification show their request and response fields. Operations written by hand in the controller show their method, path, parameters and summary.</small>',
       '',
     ].join('\n'),
   );

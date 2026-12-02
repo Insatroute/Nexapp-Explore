@@ -75,6 +75,10 @@ export interface PageCapture {
   addForm?: AddForm;
   /** The screenshot, under public/img/sse/, when one was taken. */
   shot?: string;
+  /** The line under the title (a p, .sub or div.sub), beside the "?" text in description. */
+  subtitle?: string;
+  /** The screen opened on an error (a crash, "could not be loaded", "Page not found"). */
+  failed?: boolean;
   error?: string;
 }
 
@@ -110,7 +114,10 @@ async function readPage(page: Page): Promise<Omit<PageCapture, 'route' | 'landed
     const h1 = main.querySelector('h1');
     const head = h1?.closest('.nx-headtip') ?? h1?.parentElement;
     const tip = head?.querySelector('[data-tip]')?.getAttribute('data-tip') ?? undefined;
-    const sub = !tip ? text(head?.parentElement?.querySelector('p')) || undefined : undefined;
+    // The line under the title, kept apart from the tip: the generator chooses (a tip can be a
+    // side note, a subtitle can carry a live count).
+    const sub = text(head?.parentElement?.querySelector(':scope > p, :scope > .sub, :scope > div.sub, p, .sub')) || undefined;
+    const failed = /Something went wrong|could not be loaded|Page not found|Cannot access '/.test(main.textContent ?? '');
     const sections = [...main.querySelectorAll('h2, h3')]
       // A heading inside a list item, a card or a table row is a record's own name, not a
       // part of the screen.
@@ -139,6 +146,8 @@ async function readPage(page: Page): Promise<Omit<PageCapture, 'route' | 'landed
     return {
       title: text(h1) || undefined,
       description: tip || sub,
+      subtitle: sub && sub !== tip ? sub : undefined,
+      failed: failed || undefined,
       tabs: uniq([...main.querySelectorAll('[role="tab"]')].map(text)),
       sections: sections.filter((s) => (seen.has(s.title) ? false : (seen.add(s.title), true))),
       columns: uniq(ths.map(text)),
@@ -159,17 +168,23 @@ async function readPage(page: Page): Promise<Omit<PageCapture, 'route' | 'landed
  *  - the header's account chip is blurred (it names the person signed in).
  */
 async function privacy(page: Page, orgName: string): Promise<void> {
-  await page.evaluate((org) => {
-    const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+  await page.evaluate(([org, names]) => {
+    const EMAIL = /[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;
+    // Every record name the organisation's own lists hold (users, apps, gateways, policies,
+    // tags), as whole words: a graph label, a KPI card or a toggle names one as easily as a row.
+    const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const NAMES = (names as string[]).length ? new RegExp(`(?<![\\w@.-])(?:${(names as string[]).map(esc).join('|')})(?![\\w-])`, 'g') : null;
     const swap = (t: string) => {
-      let s = t.replace(EMAIL, 'user@example.com');
-      if (org) s = s.split(org).join('Your organisation');
+      let s = t.replace(EMAIL, (m, d: string) => (/^(example\.(com|org|net)|acme\.(com|org))$/i.test(d) ? m : 'user@example.com'));
+      if (org) s = s.split(org as string).join('Your organisation');
+      if (NAMES) s = s.replace(NAMES, 'example');
       return s;
     };
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       const v = n.nodeValue ?? '';
-      const w = swap(v);
+      // A development build tags its version "local"; a reader's console does not.
+      const w = v.trim() === 'local' ? '' : swap(v);
       if (w !== v) n.nodeValue = w;
     }
     for (const el of document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')) {
@@ -192,7 +207,7 @@ async function privacy(page: Page, orgName: string): Promise<void> {
       main tbody td :is(button, [role="switch"], input[type=checkbox]) { filter: none !important; }
       *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }`;
     document.head.appendChild(st);
-  }, orgName);
+  }, [orgName, NAMES] as const);
   await page.waitForTimeout(250);
 }
 
@@ -316,7 +331,13 @@ async function readAddForm(page: Page, route: string, orgName: string, shotBase:
   await page.waitForTimeout(1200);
 
   // A panel may add a query to the address (?add=1); only a new PATH is a page of its own.
-  const ownPage = new URL(page.url()).pathname !== before;
+  const now = new URL(page.url()).pathname;
+  const ownPage = now !== before;
+  // A button that opened another screen of the menu (a list, not a form) is not this screen's form.
+  if (ownPage && allRoutes.includes(now.replace(/^\/sse/, ''))) {
+    await page.goto(consoleBase + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    return undefined;
+  }
   const dialog = page.locator('[role="dialog"]:visible, [aria-modal="true"]:visible').last();
   const box = ownPage ? page.locator('main').first() : (await dialog.count()) ? dialog : undefined;
   let form: AddForm | undefined;
@@ -352,7 +373,7 @@ const org = process.env.KB_SSE_ORG ?? '';
 
 /** Screenshots: captured, not authored (gitignored), and only ever taken after the privacy pass. */
 const SHOTS = path.join(APP_ROOT, 'public', 'img', 'sse');
-const shotBaseOf = (route: string) => route.replace(/^\/+/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+const shotBaseOf = (route: string) => (process.env.KB_SSE_EDITION === 'sse' ? 'sse--' : '') + route.replace(/^\/+/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 const takeShots = process.env.KB_SSE_SHOTS !== '0';
 const only = (process.env.KB_SSE_ONLY ?? '').split(',').map((r) => r.trim()).filter(Boolean);
 
@@ -361,6 +382,9 @@ const only = (process.env.KB_SSE_ONLY ?? '').split(',').map((r) => r.trim()).fil
 // VITE_CONSOLE_SCOPE=full and set KB_SSE_EDITION=sse. KB_SSE_SSE_ONLY=1 then reads just the
 // screens a ZTNA console does not show, and keeps every other screen as the last capture has it.
 const edition = process.env.KB_SSE_EDITION === 'sse' ? 'sse' : 'ztna';
+// The SSE edition is read from a console with SSE switched on and kept apart, so a screen both
+// editions have is described and pictured as each console shows it.
+const MANIFEST_OUT = edition === 'sse' ? MANIFEST.replace(/\.json$/, '.sse.json') : MANIFEST;
 const nav = await readNav(edition);
 const allRoutes = [...new Set(nav.flatMap((g) => g.entries.flatMap((e) => [e.route, ...e.selectedRoutes])))];
 if (process.env.KB_SSE_SSE_ONLY === '1') {
@@ -465,9 +489,74 @@ if (takeShots) {
   await save(await page.locator('header').first().screenshot(), shell.header.shot);
 }
 
+// Record names, for the privacy pass and the text: read once from the organisation's own lists
+// with read-only GETs, kept in memory and never written. Words that are also the console's own
+// (a menu label, "admin", "Default") are left out, so headings and labels stay as they are.
+const NAMES: string[] = await (async () => {
+  let token = '';
+  const grab = (req: import('playwright').Request) => {
+    const t = req.headers()['zt-session'];
+    if (t) token = t;
+  };
+  page.on('request', grab);
+  await page.goto(consoleBase + '/sase/users', { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
+  page.off('request', grab);
+  if (!token) {
+    console.warn('privacy: no session seen; record names cannot be listed, so nothing is written');
+    process.exit(3);
+  }
+  const origin = new URL(consoleBase).origin;
+  const LISTS = ['identities', 'services', 'edge-routers', 'service-policies', 'edge-router-policies', 'service-edge-router-policies', 'posture-checks', 'configs', 'auth-policies', 'external-jwt-signers', 'gateway-groups', 'address-objects', 'device-tags', 'server-groups', 'site-groups', 'tag-groups'];
+  const found = new Set<string>();
+  const KEYS = /^(name|displayName|label|hostname|username|email|roleAttributes|tags|groups|department)$/;
+  const walk = (v: unknown, key = '') => {
+    if (Array.isArray(v)) return v.forEach((x) => walk(x, key));
+    if (v && typeof v === 'object') return Object.entries(v as Record<string, unknown>).forEach(([k, x]) => walk(x, k));
+    if (typeof v === 'string' && KEYS.test(key)) found.add(v.replace(/^#/, '').trim());
+  };
+  for (const l of LISTS) {
+    const res = await ctx.request
+      .get(`${origin}/edge/management/v1/${l}?limit=500`, { headers: { 'zt-session': token, ...(org ? { 'x-tenant-override': org } : {}) } })
+      .catch(() => null);
+    if (res?.ok()) walk(await res.json().catch(() => ({})));
+  }
+  const UI = new Set(nav.flatMap((g) => [g.label, ...g.entries.map((e) => e.label)]).map((x) => x.toLowerCase()));
+  const COMMON = new Set(['admin', 'administrator', 'default', 'all', 'everyone', 'none', 'user', 'users', 'windows', 'linux', 'macos', 'android', 'ios', 'true', 'false', 'yes', 'no', 'on', 'off', 'any', 'public', 'private', 'internal', 'external', 'local', 'test']);
+  const names = [...found].filter((n) => n.length >= 3 && !UI.has(n.toLowerCase()) && !COMMON.has(n.toLowerCase()) && !/^[0-9a-f-]{20,}$/i.test(n));
+  names.sort((a, b) => b.length - a.length);
+  console.log(`privacy: ${names.length} record names to keep out (not written)`);
+  return names;
+})();
+
 const pages: PageCapture[] = [];
 
 /** The organisation's name never reaches disk: it becomes "your organisation" before writing. */
+/** Record names out of the text: a field, section or tab that names one is dropped, and the
+ *  name in an action or a description becomes an ellipsis. Then the organisation and addresses. */
+function withoutNames(list: PageCapture[]): PageCapture[] {
+  if (!NAMES.length) return list;
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`(?<![\\w@.-])(?:${NAMES.map(esc).join('|')})(?![\\w-])`);
+  const reG = new RegExp(re.source, 'g');
+  const has = (t?: string) => Boolean(t && re.test(t));
+  const blank = (t?: string) => (t ? t.replace(reG, '…') : t);
+  return list.map((p) => ({
+    ...p,
+    title: blank(p.title),
+    description: blank(p.description),
+    subtitle: blank(p.subtitle),
+    tabs: p.tabs.filter((t) => !has(t)),
+    sections: p.sections.filter((x) => !has(x.title)).map((x) => ({ ...x, help: blank(x.help) })),
+    actions: p.actions.filter((a) => !has(a)),
+    rowActions: p.rowActions?.map((a) => blank(a)!),
+    addForm: p.addForm && {
+      ...p.addForm,
+      title: blank(p.addForm.title),
+      fields: p.addForm.fields.filter((f) => !has(f.label)).map((f) => ({ ...f, placeholder: blank(f.placeholder), help: blank(f.help), choices: f.choices?.filter((c) => !has(c)) })),
+    },
+  }));
+}
+
 function scrubbed<T>(v: T, name: string): T {
   // Every email address becomes user@example.com; the organisation's name, in any case,
   // becomes "your organisation" (and in an address or domain, "example").
@@ -487,7 +576,7 @@ for (const route of routes) {
     rec.landed = new URL(page.url()).pathname.replace(/^\/sse/, '');
     Object.assign(rec, await readPage(page));
     // A screen that sent us elsewhere is not this screen: nothing more is read or pictured.
-    if (rec.landed === route) {
+    if (rec.landed === route && !rec.failed) {
       if (takeShots) {
         await privacy(page, orgName);
         rec.shot = `${shotBaseOf(route)}.webp`;
@@ -511,7 +600,7 @@ await browser.close();
 let all = pages;
 let prevShell: ShellCapture | undefined;
 if (only.length) {
-  const prev = JSON.parse(await readFile(MANIFEST, 'utf8').catch(() => '{"pages":[]}')) as Manifest;
+  const prev = JSON.parse(await readFile(MANIFEST_OUT, 'utf8').catch(() => '{"pages":[]}')) as Manifest;
   prevShell = prev.shell;
   const fresh = new Map(pages.map((p) => [p.route, p]));
   all = allRoutes.map((r) => fresh.get(r) ?? prev.pages.find((p) => p.route === r)).filter((p): p is PageCapture => !!p);
@@ -522,6 +611,7 @@ const out: Manifest = {
   shell: only.length && prevShell ? prevShell : shell,
   pages: all,
 };
-await writeFile(MANIFEST, JSON.stringify(scrubbed(out, orgName), null, 1) + '\n');
+out.pages = withoutNames(out.pages);
+await writeFile(MANIFEST_OUT, JSON.stringify(scrubbed(out, orgName), null, 1) + '\n');
 console.log(`\n${pages.length} pages -> ${MANIFEST}`);
 if (refused.size) console.log(`refused (would have changed something): ${[...refused].join(', ')}`);

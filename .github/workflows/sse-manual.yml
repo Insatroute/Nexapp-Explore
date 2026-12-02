@@ -88,13 +88,15 @@ jobs:
           NXS_SRC: ${{ github.workspace }}/.sse-src
         run: |
           npm run --silent sse:generate | tee generate.log
-          # A source change that empties the manual must fail, not publish.
-          screens=$(sed -n 's/.* \([0-9]*\) screens .*/\1/p' generate.log)
-          echo "screens: $screens"
+          # A source change that empties the manual must fail, not publish. One line per edition;
+          # the smaller must still be a real manual.
+          screens=$(sed -n 's/.* \([0-9]*\) screens .*/\1/p' generate.log | sort -n | head -1)
+          echo "screens (smallest edition): $screens"
           [ "${screens:-0}" -ge 40 ] || { echo "::error::the SSE manual came out with ${screens:-0} screens"; exit 1; }
 
       - name: Type check
-        run: npx tsc --noEmit -p .
+        # next typegen writes .next/types (PageProps, LayoutProps), which next-env.d.ts imports.
+        run: npx next typegen && npx tsc --noEmit -p .
 
       - name: Summary
         if: always()

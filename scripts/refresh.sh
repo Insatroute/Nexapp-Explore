@@ -54,6 +54,9 @@ STATE="$APP_DIR/.kb-refresh/state"
 before="$(cat "$STATE" 2>/dev/null || true)"
 
 say "refresh ($WHY): pull"
+# The console captures are re-read below; last run's copies must not block the pull.
+git checkout -q -- nexapp-sse/console-manifest.json 2>/dev/null || true
+git checkout -q -- nexapp-sse/console-manifest.sse.json 2>/dev/null || true
 git pull -q --ff-only || say "this repository could not fast-forward; building what is here"
 
 # What every handbook is made of: each source checkout's commit, and the SSE capture.
