@@ -1,57 +1,94 @@
 import { sseSource } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import {
+  DocsBody,
+  DocsDescription,
+  DocsPage,
+  DocsTitle,
+  MarkdownCopyButton,
+  PageLastUpdate,
+  ViewOptionsPopover,
+} from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
+import { Printer } from 'lucide-react';
+import { NotBuilt } from '@/components/not-built';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 
+/** "2.1 Users" -> ["2.1", "Users"]: the number is drawn as a badge beside the name. */
+function splitNumber(title: string): [string | undefined, string] {
+  const m = /^(\d+(?:\.\d+)?)\s+(.+)$/.exec(title);
+  return m ? [m[1], m[2]] : [undefined, title];
+}
+
 export default async function Page(props: PageProps<'/sse/[[...slug]]'>) {
   const params = await props.params;
   const page = sseSource.getPage(params.slug);
+  // This machine could not build this handbook (its source is not here).
+  if (!page && sseSource.getPages().length === 0) return <NotBuilt name="Nexapp SSE" />;
   if (!page) notFound();
 
   const MDX = page.data.body;
 
-  // The document-library treatment, now on every page: a breadcrumb above the
-  // title, and tables with a solid header bar. The front page is the exception
-  // — its hero carries its own heading, and it has no parent to lead back to.
-  const docStyle = true;
-
-  // The handbook's own front page: a full-width library, with no sidebar
-  // beside it. The sidebar lists the same sections the page already lays out
-  // in cards, so on this page alone it is the index repeated in a column.
+  // The front page is the manual's cover: it carries its own heading.
   const isHome = !params.slug || params.slug.length === 0;
+  const [num, name] = splitNumber(page.data.title);
+  // /sse/<edition>/…: the edition (ZTNA or SSE) a page belongs to, for its Print / PDF.
+  const edition = params.slug?.[0] === 'ztna' || params.slug?.[0] === 'sse' ? params.slug[0] : undefined;
+  const updated = page.data.updated ? new Date(page.data.updated) : undefined;
 
   return (
     <DocsPage
       toc={page.data.toc}
       full={page.data.full}
       breadcrumb={{ enabled: !isHome, includeRoot: { url: '/sse' }, includeSeparator: true, includePage: true }}
+      footer={{ enabled: !isHome }}
+      // The contents list follows heading depth (Fumadocs' "clerk" style), so a form's steps
+      // sit visibly under their section.
+      tableOfContent={{ style: 'clerk' }}
     >
       {isHome ? null : (
         <>
-          <DocsTitle>{page.data.title}</DocsTitle>
-          {page.data.description ? <DocsDescription>{page.data.description}</DocsDescription> : null}
+          {/* The title as the Nexapp manuals set it: the name alone; its number is in the
+              breadcrumb above and the contents beside it. */}
+          <DocsTitle className="mn-title" data-number={num}>
+            {name}
+          </DocsTitle>
+          {page.data.description ? <DocsDescription className="mn-lead">{page.data.description}</DocsDescription> : null}
+          {/* Fumadocs' page actions (copy the page as Markdown, view it, hand it to an
+              assistant; the Markdown is the generator's plain twin under /kb/md/), and the
+              edition this page belongs to, whole, for the print dialog. */}
+          {page.data.markdown ? (
+            <div className="mn-actions">
+              <MarkdownCopyButton markdownUrl={page.data.markdown} />
+              <ViewOptionsPopover markdownUrl={page.data.markdown} />
+              {edition ? (
+                <a className="mn-printbtn" href={`/kb/sse/print/${edition}/?print=1`}>
+                  <Printer aria-hidden="true" />
+                  Print / PDF
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </>
       )}
-      <DocsBody className={[docStyle && 'dl-doc', isHome && 'dl-home'].filter(Boolean).join(' ') || undefined}>
-        <MDX
-          components={getMDXComponents({
-            a: createRelativeLink(sseSource, page),
-          })}
-        />
+      <DocsBody className={['dl-doc', isHome && 'mn-home'].filter(Boolean).join(' ')}>
+        <MDX components={getMDXComponents({ a: createRelativeLink(sseSource, page) })} />
       </DocsBody>
+      {!isHome && updated && !Number.isNaN(updated.getTime()) ? <PageLastUpdate date={updated} /> : null}
     </DocsPage>
   );
 }
 
 export async function generateStaticParams() {
-  return sseSource.generateParams();
+  const params = sseSource.generateParams();
+  return params.length ? params : [{ slug: [] }];
 }
 
 export async function generateMetadata(props: PageProps<'/sse/[[...slug]]'>): Promise<Metadata> {
   const params = await props.params;
   const page = sseSource.getPage(params.slug);
+  if (!page && sseSource.getPages().length === 0) return { title: 'Nexapp SSE: not built here' };
   if (!page) notFound();
-  return { title: page.data.title, description: page.data.description };
+  return { title: `${page.data.title} · Nexapp SSE`, description: page.data.description };
 }

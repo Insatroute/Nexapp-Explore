@@ -862,3 +862,602 @@ figure.shiki a {
   font-size: 0.76rem;
   color: var(--color-fd-muted-foreground);
 }
+
+/* --- Nexapp SSE User Manual (components/manual.tsx) ------------------------
+ * The shape of the SDWAN Lite console's in-app manual: numbered chapters and
+ * sections, a "where is it, who sees it" line, a picture of each screen, and a
+ * cover with the figures a reader checks first. Fumadocs tokens throughout.
+ * ---------------------------------------------------------------------- */
+.mn-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  margin-right: 0.55em;
+  padding: 0 0.35em;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--color-fd-primary) 12%, transparent);
+  color: var(--color-fd-primary);
+  font-size: 0.78em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+.mn-title {
+  display: flex;
+  align-items: center;
+}
+#nd-page h1.mn-title {
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.mn-num--title {
+  font-size: 0.55em;
+  padding: 0.1em 0.45em;
+}
+.mn-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: -0.25rem 0 0.5rem;
+}
+
+.mn-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+  margin: 0 0 1.25rem !important;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 999px;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.85rem;
+}
+.mn-meta strong {
+  color: var(--color-fd-foreground);
+  font-weight: 600;
+}
+.mn-meta code {
+  font-size: 0.8rem;
+}
+.mn-meta__sep {
+  opacity: 0.6;
+}
+
+.mn-shot {
+  margin: 0 0 1.75rem;
+}
+.mn-shot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+.mn-shot figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.85rem;
+}
+
+.mn-cover {
+  margin: 1rem 0 2.5rem;
+  padding-bottom: 1.5rem;
+}
+.mn-cover__org {
+  margin: 0 0 0.6rem !important;
+  color: var(--color-fd-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+#nd-page .mn-cover .mn-cover__title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.mn-cover__lede {
+  max-width: 62ch;
+  margin: 0 0 1.5rem !important;
+  color: var(--color-fd-muted-foreground);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.mn-cover__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+.mn-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 8px;
+  background: var(--color-fd-card);
+  color: var(--color-fd-foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.mn-btn--primary {
+  border-color: var(--color-fd-primary);
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+}
+.mn-btn:focus-visible {
+  outline: 2px solid var(--color-fd-ring, var(--color-fd-primary));
+  outline-offset: 2px;
+}
+.mn-facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-fd-border);
+}
+.mn-fact {
+  padding: 0 1.5rem 0.5rem 0;
+  margin-right: 1.5rem;
+  border-right: 1px solid var(--color-fd-border);
+}
+.mn-fact:last-child {
+  border-right: 0;
+}
+.mn-fact dt {
+  margin: 0 !important;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+#nd-page .mn-fact dt,
+#nd-page .mn-fact dd {
+  padding: 0;
+}
+#nd-page .mn-fact dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .mn-fact {
+    border-right: 0;
+    padding-right: 0;
+  }
+}
+
+/* The whole manual for the print dialog. */
+.mn-print {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+.mn-print__head {
+  margin-bottom: 2rem;
+}
+.mn-print__page > h1 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.mn-print__desc {
+  color: var(--color-fd-muted-foreground);
+}
+@media print {
+  #nd-sidebar,
+  #nd-nav,
+  #nd-subnav,
+  #nd-toc,
+  #nd-tocnav,
+  header,
+  footer,
+  .mn-noprint,
+  .mn-actions,
+  [data-search] {
+    display: none !important;
+  }
+  #nd-docs-layout {
+    --fd-sidebar-col: 0px !important;
+    padding: 0 !important;
+  }
+  .mn-print__page {
+    break-before: page;
+  }
+  .mn-shot,
+  table,
+  tr {
+    break-inside: avoid;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Full width at every size: the manual's sidebar sits at the left edge and the page uses the
+   room beside it, instead of a 97rem column centred in a wide window. Prose keeps a readable
+   measure; tables and pictures take the full width. */
+#nd-docs-layout.mn-layout {
+  /* 100%, not 100vw: the viewport width includes the scrollbar, and the extra 15px pushed
+     the sidebar off the left edge. */
+  --fd-layout-width: 100%;
+}
+.mn-layout #nd-page {
+  max-width: min(100%, 1360px);
+}
+.mn-layout #nd-page .dl-doc > p,
+.mn-layout #nd-page .dl-doc > ul,
+.mn-layout #nd-page .dl-doc > ol,
+.mn-layout #nd-page .dl-doc > blockquote {
+  max-width: 82ch;
+}
+@media (max-width: 767px) {
+  .mn-layout #nd-page .dl-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+  .mn-cover .mn-cover__acts .mn-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* The theme row: icon, "Theme", and the three-way switch. */
+.mn-theme {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.85rem;
+}
+.mn-theme__icon {
+  width: 1rem;
+  height: 1rem;
+}
+.mn-theme__label {
+  margin-inline-end: 0.25rem;
+}
+
+/* =========================================================================
+ * Nexapp theme for the SSE manual: the SDWAN Lite console's manual, in its
+ * own colours, type and spacing (read from it on 2 Dec), with the fonts the
+ * Nexapp TrustIQ manual uses: Inter (next/font, app/sse/layout.tsx, as
+ * --font-mn) and the system monospace. Light and dark. Colours are set on
+ * <html> so the search dialog and popovers, which render outside the layout,
+ * take them too.
+ * ===================================================================== */
+html:has(.mn-layout) {
+  --nx-brand: #1584c6;
+  --nx-orange: #f7941e;
+  --nx-font: var(--font-mn), Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nx-font-display: var(--nx-font);
+  --nx-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The Nexapp manual palette: the SDWAN Lite manual's own tokens (--bg, --text, --border,
+     --text-muted, --brand), the same values the Nexapp TrustIQ manual uses. */
+  --nx-sidebar: #f1f5f9;
+  --nx-chip: #f8fafc;
+  --nx-th: #f1f5f9;
+  --nx-hairline: #e2e8f0;
+
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #2b313b;
+  --color-fd-muted: #f1f5f9;
+  --color-fd-muted-foreground: #64748b;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #2b313b;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #2b313b;
+  --color-fd-border: #e2e8f0;
+  --color-fd-primary: var(--nx-brand);
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #f1f5f9;
+  --color-fd-secondary-foreground: #2b313b;
+  --color-fd-accent: #e0f0fa;
+  --color-fd-accent-foreground: #0f6aa0;
+  --color-fd-ring: var(--nx-brand);
+  --kb-blue: var(--nx-brand);
+  --kb-table-head: var(--nx-th);
+}
+html.dark:has(.mn-layout) {
+  --nx-brand: #3ba7e3;
+  --nx-sidebar: #0b1222;
+  --nx-chip: #131c31;
+  --nx-th: #1e293b;
+  --nx-hairline: #26324a;
+
+  --color-fd-background: #0f172a;
+  --color-fd-foreground: #e2e8f0;
+  --color-fd-muted: #1e293b;
+  --color-fd-muted-foreground: #94a3b8;
+  --color-fd-popover: #131c31;
+  --color-fd-popover-foreground: #e2e8f0;
+  --color-fd-card: #131c31;
+  --color-fd-card-foreground: #e2e8f0;
+  --color-fd-border: #26324a;
+  --color-fd-primary-foreground: #06121c;
+  --color-fd-secondary: #1e293b;
+  --color-fd-secondary-foreground: #e2e8f0;
+  --color-fd-accent: #12324a;
+  --color-fd-accent-foreground: #8fd0f5;
+}
+html:has(.mn-layout) body {
+  font-size: 15px;
+  background: var(--color-fd-background);
+}
+/* Inter on the manual itself, as the TrustIQ manual sets it on .tq-theme. */
+.mn-layout {
+  font-family: var(--nx-font);
+}
+html:has(.mn-layout) code,
+html:has(.mn-layout) pre,
+html:has(.mn-layout) kbd {
+  font-family: var(--nx-font-mono);
+}
+
+/* Sidebar: grey panel, plain grey numbers, blue for where you are. */
+.mn-layout #nd-sidebar {
+  background: var(--nx-sidebar);
+  font-size: 14px;
+}
+.mn-layout #nd-sidebar a,
+.mn-layout #nd-sidebar button {
+  color: var(--color-fd-muted-foreground);
+}
+.mn-layout #nd-sidebar a[data-active='true'] {
+  color: var(--color-fd-accent-foreground);
+  font-weight: 600;
+  background: var(--color-fd-accent);
+}
+/* "2 Users & devices": the number inline, in the item's own colour, as the TrustIQ manual. */
+.mn-layout #nd-sidebar .mn-num {
+  min-width: 0;
+  margin-right: 0.45em;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  justify-content: flex-start;
+}
+.mn-layout #nd-sidebar a[data-active='true'] .mn-num {
+  color: inherit;
+}
+.mn-layout #nd-sidebar p {
+  /* the sub-heading groups ("Reverse proxy") */
+  color: var(--color-fd-foreground);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* The brand: the Nexapp logo for the theme, and "Nexapp SSE · User Manual" at the foot. */
+.mn-logo {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+.mn-logo--dark,
+html.dark .mn-logo--light {
+  display: none;
+}
+html.dark .mn-logo--dark {
+  display: block;
+}
+/* The foot of the contents, as every Nexapp manual has it: "Nexapp SSE", the version. */
+.mn-brandfoot {
+  display: grid;
+  gap: 2px;
+  padding: 12px 4px 4px;
+  border-top: 1px solid var(--nx-hairline);
+}
+.mn-brandfoot strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-fd-foreground);
+}
+.mn-brandfoot strong span {
+  color: var(--color-fd-primary);
+}
+.mn-brandfoot small {
+  font-family: var(--nx-font-mono);
+  font-size: 0.75rem;
+  color: var(--color-fd-muted-foreground);
+}
+/* Theme: "Theme" and the three-way switch in a bordered row, as the TrustIQ manual. */
+.mn-layout .mn-theme {
+  width: 100%;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 12px;
+  background: var(--color-fd-background);
+}
+.mn-layout .mn-theme__label {
+  flex: 1 1 auto;
+  font-size: 0.875rem;
+  color: var(--color-fd-foreground);
+}
+/* The page header: title, lead, then the actions ruled off from the page. */
+.mn-layout #nd-page h1.mn-title {
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
+}
+.mn-layout #nd-page .mn-lead {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-fd-muted-foreground);
+}
+.mn-layout #nd-page .mn-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--nx-hairline);
+}
+.mn-printbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 8px;
+  background: var(--color-fd-background);
+  color: var(--color-fd-foreground) !important;
+  font-size: 0.875rem;
+  text-decoration: none !important;
+}
+.mn-printbtn svg {
+  width: 16px;
+  height: 16px;
+}
+.mn-printbtn:hover {
+  border-color: var(--color-fd-primary);
+  color: var(--color-fd-primary) !important;
+}
+
+/* Type, as the SDWAN Lite manual sets it. */
+.mn-layout #nd-page h1.mn-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.84px;
+}
+.mn-layout #nd-page .mn-num--title {
+  min-width: 0;
+  margin-right: 0.6rem;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: rgba(21, 132, 198, 0.11);
+  color: var(--nx-brand);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.mn-layout #nd-page > p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--color-fd-muted-foreground);
+}
+.mn-layout #nd-page .dl-doc {
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: -0.003em;
+}
+.mn-layout #nd-page .dl-doc h2 {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.36px;
+}
+.mn-layout #nd-page .dl-doc h2::before {
+  display: none;
+}
+.mn-layout #nd-page .dl-doc h3 {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+.mn-layout #nd-page .dl-doc table {
+  font-size: 14px;
+}
+.mn-layout #nd-page .dl-doc thead,
+.mn-layout #nd-page .dl-doc th {
+  background: var(--nx-th);
+  color: var(--color-fd-foreground);
+}
+.mn-layout #nd-page .dl-doc th {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 9px 12px;
+}
+.mn-layout #nd-page .dl-doc td {
+  padding: 9px 12px;
+}
+.mn-layout #nd-page .dl-doc td:first-child {
+  font-weight: 600;
+}
+.mn-layout #nd-page .dl-doc tbody tr:nth-child(even) {
+  background: transparent;
+}
+.mn-layout #nd-page .mn-meta {
+  padding: 3px 10px;
+  background: var(--nx-chip);
+  border-color: var(--nx-hairline);
+  font-size: 12.5px;
+}
+.mn-layout #nd-page .mn-cover__title {
+  font-family: var(--nx-font);
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+.mn-layout #nd-page .mn-cover__title span {
+  color: var(--nx-brand);
+}
+.mn-layout #nd-page .mn-cover__org {
+  color: var(--nx-brand);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.mn-layout #nd-page .mn-shot img {
+  border-color: var(--nx-hairline);
+  border-radius: 10px;
+}
+
+/* "Last updated on ...": a quiet line at the foot of the page, as the TrustIQ manual. */
+.mn-layout #nd-page > p:last-of-type:not(.mn-lead) {
+  font-size: 0.85rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+/* ZTNA | SSE: the editions as two tabs at the top of the contents. */
+.mn-edtabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin: 4px 0 8px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 10px;
+  background: var(--color-fd-background);
+}
+.mn-edtab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: var(--color-fd-muted-foreground) !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.mn-edtab svg {
+  width: 15px;
+  height: 15px;
+}
+.mn-edtab:hover {
+  color: var(--color-fd-foreground) !important;
+  background: var(--color-fd-muted);
+}
+.mn-edtab--on,
+.mn-edtab--on:hover {
+  color: var(--color-fd-primary-foreground) !important;
+  background: var(--color-fd-primary);
+}
+.mn-edtab:focus-visible {
+  outline: 2px solid var(--color-fd-primary);
+  outline-offset: 2px;
+}
+
+/* A long entry wraps its words, never its number. */
+.mn-layout #nd-sidebar .mn-num {
+  flex: none;
+  white-space: nowrap;
+}

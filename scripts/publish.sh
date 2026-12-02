@@ -27,11 +27,15 @@ cd "$APP_DIR"
 DRY=""
 LOCAL_ONLY=0
 ALLOW_PARTIAL=0
+ONLY_BUILT=0
 for arg in "$@"; do
   case "$arg" in
     --dry-run)       DRY="--dry-run" ;;
     --local)         LOCAL_ONLY=1 ;;
     --allow-partial) ALLOW_PARTIAL=1 ;;
+    # Replace only the handbooks this build produced; leave every other one on the
+    # target as it is. For a server that holds some of the sources (scripts/refresh.sh).
+    --only-built)    ONLY_BUILT=1 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -45,12 +49,16 @@ say "1/3 build"
 npm run --silent build
 
 say "2/3 what is in the bundle"
-DOCS=$(find out/docs -name index.html 2>/dev/null | wc -l | tr -d ' ')
-CTRL=$(find out/controller -name index.html 2>/dev/null | wc -l | tr -d ' ')
-SSE=$(find out/sse -name index.html 2>/dev/null | wc -l | tr -d ' ')
+# A handbook that was not built has no directory at all; with pipefail, find's failure
+# there used to end the script silently, so count only what exists.
+pages() { if [[ -d "$1" ]]; then find "$1" -name index.html | wc -l | tr -d ' '; else echo 0; fi; }
+DOCS=$(pages out/docs)
+CTRL=$(pages out/controller)
+SSE=$(pages out/sse)
 TOTAL=$(find out -name index.html | wc -l | tr -d ' ')
 printf '  SDWAN Lite  /docs        %4s pages\n' "$DOCS"
 printf '  Controller  /controller  %4s pages\n' "$CTRL"
+printf '  Nexapp SSE  /sse         %4s pages\n' "$SSE"
 printf '  total                    %4s pages (%s)\n' "$TOTAL" "$(du -sh out | cut -f1)"
 
 # A handbook that generated almost nothing means its source was not available,
@@ -59,7 +67,7 @@ THIN=""
 [[ "$DOCS" -lt 5 ]] && THIN="SDWAN Lite (/docs)"
 [[ "$CTRL" -lt 5 ]] && THIN="${THIN:+$THIN and }Nexapp Controller (/controller)"
 [[ "$SSE" -lt 5 ]] && THIN="${THIN:+$THIN and }Nexapp SSE (/sse)"
-if [[ -n "$THIN" && "$ALLOW_PARTIAL" != "1" ]]; then
+if [[ -n "$THIN" && "$ALLOW_PARTIAL" != "1" && "$ONLY_BUILT" != "1" ]]; then
   echo
   echo "  REFUSING TO PUBLISH: $THIN generated almost nothing." >&2
   echo "  Its source repo is probably missing, so the build skipped it — publishing" >&2
@@ -82,11 +90,34 @@ if [[ -z "$HOST" ]]; then
   exit 2
 fi
 
-say "3/3 publish to ${HOST}:${REMOTE_DIR}"
-# --delete so a page removed from the console disappears from the published site
-# too; a stale page is worse than a missing one, because it still reads as current.
-# Trailing slash on the source copies the CONTENTS of out/, not the directory.
-rsync -az --delete ${DRY:+$DRY} --info=stats1 out/ "${HOST}:${REMOTE_DIR}/"
+# KB_HOST=local publishes into KB_REMOTE_DIR on this machine (the knowledge-base server
+# building its own manuals); anything else is an ssh destination.
+if [[ "$HOST" == "local" ]]; then DEST="${REMOTE_DIR}"; mkdir -p "$DEST"; else DEST="${HOST}:${REMOTE_DIR}"; fi
+
+if [[ "$ONLY_BUILT" == "1" ]]; then
+  # Each handbook that came out whole replaces its own directory (with --delete, so a
+  # removed screen's page goes too). A thin one is not touched. The shared assets
+  # (_next, fonts, images, search index, Markdown twins) are merged WITHOUT --delete:
+  # the handbooks left alone still reference their own script chunks.
+  say "3/3 publish the handbooks this build produced to ${DEST}"
+  BUILT=""
+  [[ "$DOCS" -ge 5 ]] && BUILT+=" docs"
+  [[ "$CTRL" -ge 5 ]] && BUILT+=" controller"
+  [[ "$SSE" -ge 5 ]] && BUILT+=" sse"
+  [[ -n "$BUILT" ]] || { echo "  nothing came out whole; nothing published" >&2; exit 1; }
+  for hb in $BUILT; do
+    rsync -az --delete ${DRY:+$DRY} "out/$hb/" "${DEST}/$hb/"
+    echo "  replaced /$hb"
+  done
+  rsync -az ${DRY:+$DRY} --exclude=/docs/ --exclude=/controller/ --exclude=/sse/ out/ "${DEST}/"
+  echo "  merged the shared assets"
+else
+  say "3/3 publish to ${DEST}"
+  # --delete so a page removed from the console disappears from the published site
+  # too; a stale page is worse than a missing one, because it still reads as current.
+  # Trailing slash on the source copies the CONTENTS of out/, not the directory.
+  rsync -az --delete ${DRY:+$DRY} --info=stats1 out/ "${DEST}/"
+fi
 
 if [[ -n "$DRY" ]]; then
   say "dry run — nothing was written"

@@ -3,6 +3,7 @@ import { OpenAPIPage } from '@/components/api-page';
 import { openapiController } from '@/lib/openapi.controller';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
+import { NotBuilt } from '@/components/not-built';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -11,6 +12,8 @@ import type { OpenAPIPageProps_Preloaded } from 'fumadocs-openapi/server';
 export default async function Page(props: PageProps<'/controller/[[...slug]]'>) {
   const params = await props.params;
   const page = controllerSource.getPage(params.slug);
+  // This machine could not build this handbook (its source is not here).
+  if (!page && controllerSource.getPages().length === 0) return <NotBuilt name="Nexapp Controller" />;
   if (!page) notFound();
 
   const MDX = page.data.body;
@@ -52,12 +55,14 @@ export default async function Page(props: PageProps<'/controller/[[...slug]]'>) 
 }
 
 export async function generateStaticParams() {
-  return controllerSource.generateParams();
+  const params = controllerSource.generateParams();
+  return params.length ? params : [{ slug: [] }];
 }
 
 export async function generateMetadata(props: PageProps<'/controller/[[...slug]]'>): Promise<Metadata> {
   const params = await props.params;
   const page = controllerSource.getPage(params.slug);
+  if (!page && controllerSource.getPages().length === 0) return { title: 'Nexapp Controller: not built here' };
   if (!page) notFound();
   return { title: page.data.title, description: page.data.description };
 }

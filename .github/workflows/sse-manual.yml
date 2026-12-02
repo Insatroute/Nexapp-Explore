@@ -1,0 +1,111 @@
+# Nexapp SSE User Manual — regenerate and check on every change
+#
+# Runs when:
+#   - Nexapp-SSE pushes a change the manual is made from (its user-manual.yml sends
+#     repository_dispatch "sse-source-changed" with the commit), or
+#   - this repository's manual code changes, or
+#   - someone runs it by hand.
+#
+# It regenerates the SSE manual from that Nexapp-SSE commit and the committed console
+# capture (nexapp-sse/console-manifest.json), type-checks the site and checks every
+# internal link. A change in the product that breaks the manual fails here, on the day
+# it is made. Publishing stays on the knowledge-base server (scripts/refresh.sh), which
+# also re-reads the running console; nothing here holds a console password.
+#
+# Needs the secret SSE_READ_TOKEN: a fine-grained token with "Contents: read" on
+# Insatroute/Nexapp-SSE (a private repository).
+
+name: sse-manual
+
+on:
+  repository_dispatch:
+    types: [sse-source-changed]
+  push:
+    branches: [main, sse-user-manual]
+    paths:
+      - 'nexapp-sse/**'
+      - 'app/sse/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'app/global.css'
+      - 'scripts/check-links.ts'
+      - 'scripts/refresh.sh'
+      - '.github/workflows/sse-manual.yml'
+  pull_request:
+    paths:
+      - 'nexapp-sse/**'
+      - 'app/sse/**'
+      - 'components/**'
+      - 'lib/**'
+  workflow_dispatch:
+    inputs:
+      sse_ref:
+        description: 'Nexapp-SSE commit or branch to build from'
+        default: 'Nexapp_SSE.v1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sse-manual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the Nexapp SSE source (only what the manual is made from)
+        uses: actions/checkout@v4
+        with:
+          repository: Insatroute/Nexapp-SSE
+          ref: ${{ github.event.client_payload.sha || inputs.sse_ref || 'Nexapp_SSE.v1' }}
+          token: ${{ secrets.SSE_READ_TOKEN }}
+          path: .sse-src
+          # The full history of these files: guides show the day they last changed.
+          fetch-depth: 0
+          sparse-checkout: |
+            Instaaccess/instaaccess-console/projects/console-react/src
+            Instaaccess/instaaccess-console/projects/console-react/package.json
+            docs/client
+            docs/manual
+            deploy/browser-access
+            Instaaccess/instaaccess-doc/docusaurus/docs/reference
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Regenerate the SSE manual
+        env:
+          NXS_SRC: ${{ github.workspace }}/.sse-src
+        run: |
+          npm run --silent sse:generate | tee generate.log
+          # A source change that empties the manual must fail, not publish.
+          screens=$(sed -n 's/.* \([0-9]*\) screens .*/\1/p' generate.log)
+          echo "screens: $screens"
+          [ "${screens:-0}" -ge 40 ] || { echo "::error::the SSE manual came out with ${screens:-0} screens"; exit 1; }
+
+      - name: Every internal link resolves
+        run: npm run --silent check:links
+
+      - name: Type check
+        run: npx tsc --noEmit -p .
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Nexapp SSE User Manual"
+            echo
+            echo "Built from Nexapp-SSE \`${{ github.event.client_payload.sha || inputs.sse_ref || 'Nexapp_SSE.v1' }}\`."
+            echo
+            echo '```'
+            cat generate.log 2>/dev/null || echo "(not generated)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

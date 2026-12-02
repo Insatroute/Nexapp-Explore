@@ -3,6 +3,7 @@ import { openapi } from '@/lib/openapi';
 import { OpenAPIPage } from '@/components/api-page';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
+import { NotBuilt } from '@/components/not-built';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -11,6 +12,8 @@ import type { OpenAPIPageProps_Preloaded } from 'fumadocs-openapi/server';
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
   const page = source.getPage(params.slug);
+  // This machine could not build this handbook (its source is not here).
+  if (!page && source.getPages().length === 0) return <NotBuilt name="SDWAN Lite" />;
   if (!page) notFound();
 
   const MDX = page.data.body;
@@ -36,12 +39,14 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 }
 
 export async function generateStaticParams() {
-  return source.generateParams();
+  const params = source.generateParams();
+  return params.length ? params : [{ slug: [] }];
 }
 
 export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): Promise<Metadata> {
   const params = await props.params;
   const page = source.getPage(params.slug);
+  if (!page && source.getPages().length === 0) return { title: 'SDWAN Lite: not built here' };
   if (!page) notFound();
 
   return {

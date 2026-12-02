@@ -1,14 +1,25 @@
 /**
- * The console's menu, exactly as a user sees it.
+ * The console's menu, exactly as a user sees it, in each of the console's two editions.
  *
- * nav-definitions.ts is plain data (it imports types only), so it is IMPORTED, not parsed:
- * nothing here pattern-matches source text. The visibility rule is the console's own
- * (rbac/nav-visibility.ts): a group or item marked `sse` is hidden while the console shows
- * ZTNA, and `devOnly` items never ship. If the module stops being plain data the import
- * throws, rather than quietly returning a partial menu.
+ *   ztna  what a ZTNA console shows (the default build, and a ZTNA-only plan): no screen
+ *         under a section rbac/console-scope.ts lists as HIDDEN or NOT_READY (unless it is
+ *         KEPT), and no group or item flagged `sse`;
+ *   sse   what a full build shows to an organisation whose plan holds SSE: every shipped
+ *         screen.
+ * In both, `soon` and `devOnly` items never ship.
+ *
+ * nav-definitions.ts is plain data (it imports types only), so it is IMPORTED, not parsed.
+ * console-scope.ts is not (it reads the build's environment), so its three path lists are
+ * read from its source; each must be found and non-empty, or this throws rather than
+ * quietly documenting a different menu from the one the console shows.
  */
+import { readFile } from 'node:fs/promises';
+import * as path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { NAV_FILE, requireSse } from './config.ts';
+
+export type Edition = 'ztna' | 'sse';
+export const EDITIONS: Edition[] = ['ztna', 'sse'];
 
 export interface NavEntry {
   group: string;
@@ -22,6 +33,8 @@ export interface NavEntry {
   visibleWhen?: string;
   fullAdmin: boolean;
   soon: boolean;
+  /** Shown only in the SSE edition. */
+  sseOnly: boolean;
 }
 
 export interface NavGroupOut {
@@ -29,27 +42,59 @@ export interface NavGroupOut {
   entries: NavEntry[];
 }
 
-export async function readNav(): Promise<NavGroupOut[]> {
+/** One `const NAME: readonly string[] = [ '…', … ];` list from console-scope.ts. */
+function pathList(src: string, name: string): string[] {
+  const m = new RegExp(`const ${name}: readonly string\\[\\] = \\[([\\s\\S]*?)\\];`).exec(src);
+  if (!m) throw new Error(`console-scope.ts no longer has the list ${name}; nav.ts must follow the console's scope rule`);
+  const body = m[1].replace(/\/\/.*$/gm, '');
+  const out = [...body.matchAll(/'([^']+)'/g)].map((x) => x[1]);
+  if (!out.length && name !== 'KEPT') throw new Error(`console-scope.ts list ${name} is empty`);
+  return out;
+}
+
+const under = (p: string, section: string) => p === section || p.startsWith(`${section}/`);
+
+/** The console's routeInScope() for a ZTNA build. */
+async function ztnaScope(): Promise<(route: string) => boolean> {
+  const src = await readFile(path.join(path.dirname(NAV_FILE), 'console-scope.ts'), 'utf8');
+  const hidden = pathList(src, 'HIDDEN');
+  const notReady = pathList(src, 'NOT_READY');
+  const kept = pathList(src, 'KEPT');
+  return (route) => {
+    const p = route.split(/[?#]/)[0].replace(/\/+$/, '');
+    if (kept.some((s) => under(p, s))) return true;
+    if (notReady.some((s) => under(p, s))) return false;
+    return !hidden.some((s) => under(p, s));
+  };
+}
+
+export async function readNav(edition: Edition = 'ztna'): Promise<NavGroupOut[]> {
   await requireSse();
   const mod = await import(pathToFileURL(NAV_FILE).href);
   const groups = mod.NAV_GROUPS as any[];
   if (!Array.isArray(groups) || groups.length === 0) throw new Error(`NAV_GROUPS in ${NAV_FILE} is not a list`);
+  const inZtna = await ztnaScope();
   const out: NavGroupOut[] = [];
   for (const g of groups) {
-    if (g.sse) continue;
     const entries: NavEntry[] = [];
     for (const it of g.items ?? []) {
-      if (it.sse || it.devOnly) continue;
+      if (it.soon || it.devOnly) continue;
       if (typeof it.label !== 'string' || typeof it.route !== 'string') throw new Error(`a menu item in "${g.label}" has no label or route`);
+      const route = it.route.split('?')[0];
+      const sseOnly = Boolean(g.sse || it.sse) || !inZtna(route);
+      if (edition === 'ztna' && sseOnly) continue;
       entries.push({
         group: g.label,
         subHeading: it.subHeading,
         label: it.label,
-        route: it.route.split('?')[0],
-        selectedRoutes: (it.selectedRoutes ?? []).map((r: string) => r.split('?')[0]).filter((r: string) => r !== it.route),
+        route,
+        selectedRoutes: (it.selectedRoutes ?? [])
+          .map((r: string) => r.split('?')[0])
+          .filter((r: string) => r !== route && (edition === 'sse' || inZtna(r))),
         visibleWhen: it.visibleWhen,
         fullAdmin: Boolean(it.fullAdmin),
-        soon: Boolean(it.soon),
+        soon: false,
+        sseOnly,
       });
     }
     if (entries.length) out.push({ label: g.label, entries });
@@ -64,6 +109,8 @@ export function whoSees(e: NavEntry): string {
       return 'Platform administrators only.';
     case 'tenant-admin-only':
       return e.fullAdmin ? 'Organisation administrators with full rights.' : 'Organisation administrators.';
+    case 'admin-or-user':
+      return 'Administrators and users.';
     case undefined:
       return e.fullAdmin ? 'Administrators with full rights.' : 'Every administrator.';
     default:
@@ -71,10 +118,16 @@ export function whoSees(e: NavEntry): string {
   }
 }
 
-// `node nexapp-sse/nav.ts` prints the menu as the generator sees it.
+// `node nexapp-sse/nav.ts [ztna|sse]` prints the menu as the generator sees it.
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  for (const g of await readNav()) {
+  const ed = (process.argv[2] === 'sse' ? 'sse' : 'ztna') as Edition;
+  let n = 0;
+  for (const g of await readNav(ed)) {
     console.log(g.label);
-    for (const e of g.entries) console.log(`  ${e.subHeading ? e.subHeading + ' › ' : ''}${e.label}  ${e.route}${e.selectedRoutes.length ? '  (+' + e.selectedRoutes.length + ' tabs)' : ''}  [${whoSees(e)}]`);
+    for (const e of g.entries) {
+      n++;
+      console.log(`  ${e.subHeading ? e.subHeading + ' › ' : ''}${e.label}  ${e.route}${e.selectedRoutes.length ? '  (+' + e.selectedRoutes.length + ' views)' : ''}${e.sseOnly ? '  [SSE]' : ''}  [${whoSees(e)}]`);
+    }
   }
+  console.log(`\n${ed}: ${n} screens`);
 }

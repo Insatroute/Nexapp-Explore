@@ -61,7 +61,8 @@ for (const f of allFiles) {
   const src = await readFile(f, 'utf8');
   src.split('\n').forEach((line, i) => {
     // markdown links and JSX href attributes alike, in either handbook
-    for (const m of line.matchAll(/(?:\]\(|href=")((?:\/docs|\/controller|\/sse)[^)"#?\s]*)/g)) {
+    // (and href={"..."}, the form the generated SSE pages write)
+    for (const m of line.matchAll(/(?:\]\(|href=\{?")((?:\/docs|\/controller|\/sse)[^)"#?\s]*)/g)) {
       const url = m[1].replace(/\/$/, '');
       if (!valid.has(url)) broken.push({ url, file: path.relative('.', f), line: i + 1 });
     }

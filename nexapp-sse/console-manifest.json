@@ -1,6 +1,45 @@
 {
- "capturedFrom": "console.nexapp.co.in",
+ "capturedFrom": "127.0.0.1:5201",
  "capturedAt": "2026-12-02",
+ "shell": {
+  "signIn": {
+   "heading": "Protect every user, device and AI agent from one policy engine.",
+   "texts": [
+    "Secure Service Edge",
+    "Protect every user, device and AI agent from one policy engine.",
+    "From private apps to AI prompts, Nexapp SSE verifies every session and inspects every connection, wherever your teams work.",
+    "Sign in",
+    "Sign in to your Nexapp SSE console."
+   ],
+   "fields": [
+    "username"
+   ],
+   "buttons": [
+    "Sign in with SSO",
+    "Sign in with a passkey",
+    "Next"
+   ],
+   "shot": "shell-sign-in.webp",
+   "passwordShot": "shell-sign-in-password.webp"
+  },
+  "header": {
+   "items": [
+    {
+     "name": "Collapse navigation"
+    },
+    {
+     "name": "Search everything (Ctrl+K)"
+    },
+    {
+     "name": "Open alerts — 1 high or critical"
+    },
+    {
+     "name": "Switch to dark theme"
+    }
+   ],
+   "shot": "shell-header.webp"
+  }
+ },
  "pages": [
   {
    "route": "/sase/overview",
@@ -35,7 +74,16 @@
    ],
    "actions": [],
    "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "description": "What needs your attention in your organisation, and how access is going today.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-overview.webp",
+   "rowActions": [
+    "View details",
+    "Show only changes by admin",
+    "Show only Users",
+    "Open admin audit"
+   ]
   },
   {
    "route": "/dashboard",
@@ -70,7 +118,16 @@
    ],
    "actions": [],
    "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "description": "What needs your attention in your organisation, and how access is going today.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "dashboard.webp",
+   "rowActions": [
+    "View details",
+    "Show only changes by admin",
+    "Show only Users",
+    "Open admin audit"
+   ]
   },
   {
    "route": "/sase/dashboard",
@@ -105,7 +162,64 @@
    ],
    "actions": [],
    "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "description": "What needs your attention in your organisation, and how access is going today.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dashboard.webp",
+   "rowActions": [
+    "View details",
+    "Show only changes by admin",
+    "Show only Users",
+    "Open admin audit"
+   ]
+  },
+  {
+   "route": "/sase/security-overview",
+   "landed": "/sase/security-overview",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "ZTNA · Private access"
+    },
+    {
+     "title": "Map"
+    },
+    {
+     "title": "Top users by violations"
+    },
+    {
+     "title": "Matched data types"
+    },
+    {
+     "title": "File types"
+    },
+    {
+     "title": "Events over time"
+    },
+    {
+     "title": "Connected clients"
+    },
+    {
+     "title": "Top violating rules"
+    },
+    {
+     "title": "Actions taken"
+    }
+   ],
+   "columns": [
+    "Country",
+    "Users",
+    "Sites"
+   ],
+   "actions": [
+    "Sites (gateways)",
+    "Users",
+    "Indications"
+   ],
+   "title": "Security overview",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-security-overview.webp"
   },
   {
    "route": "/sase/visualizer",
@@ -122,7 +236,10 @@
    "columns": [],
    "actions": [],
    "title": "Topology",
-   "description": "Who can reach which application, and through which access policy."
+   "description": "Who can reach which application, and through which access policy.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-visualizer.webp"
   },
   {
    "route": "/sase/favourites",
@@ -136,42 +253,94 @@
    "columns": [],
    "actions": [],
    "title": "Favourites",
-   "description": "Nothing starred yet?"
+   "description": "Nothing starred yet?",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-favourites.webp",
+   "addForm": {
+    "opener": "Add favourite",
+    "title": "Add favourite",
+    "fields": [
+     {
+      "label": "Search private apps",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Type to narrow the list"
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-favourites--add.webp"
+   }
   },
   {
    "route": "/sase/dashboards",
-   "landed": "/sase/overview",
+   "landed": "/sase/dashboards",
    "tabs": [],
    "sections": [
     {
-     "title": "Needs attention"
+     "title": "My dashboards"
     },
     {
-     "title": "Access today"
+     "title": "Built-in"
     },
     {
-     "title": "Device posture"
+     "title": "Observability overview"
     },
     {
-     "title": "By check"
+     "title": "Jump to a query"
     },
     {
-     "title": "Refused access today"
+     "title": "Controller events (24h)"
     },
     {
-     "title": "Recent admin changes"
+     "title": "step-ca events (24h)"
+    },
+    {
+     "title": "Cert-policy events (24h)"
+    },
+    {
+     "title": "FWaaS events (24h)"
     }
    ],
-   "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
-   ],
+   "columns": [],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Dashboards",
+   "description": "Build your own dashboards from the built-in panels and your own query widgets, or open a built-in one. Your layouts are saved to your account, so they are the same in any browser.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dashboards.webp",
+   "addForm": {
+    "opener": "New custom widget",
+    "title": "New custom widget",
+    "fields": [
+     {
+      "label": "Title",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Blocked uploads by rule"
+     },
+     {
+      "label": "Share this widget with the organisation",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-dashboards--add.webp"
+   }
+  },
+  {
+   "route": "/sase/ai/ask-nexapp",
+   "landed": "/sase/ai/ask-nexapp",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "This page could not be loaded",
+   "description": "Something went wrong while opening this page. Reloading usually fixes it.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-ask-nexapp.webp"
   },
   {
    "route": "/sase/users",
@@ -202,7 +371,86 @@
    ],
    "actions": [],
    "title": "Users",
-   "description": "People in your organisation who sign in through the Instaaccess client. Directory sync: Not connected"
+   "description": "People in your organisation who sign in through the Instaaccess client. Directory sync: Not connected",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-users.webp",
+   "rowActions": [
+    "View user",
+    "Edit user…",
+    "View activity",
+    "Client configuration",
+    "Sign out of every session",
+    "Allow sign-in again",
+    "Reset second factor",
+    "Reset risk score",
+    "Export personal data",
+    "Resend activation email",
+    "Generate registration code",
+    "Message user…",
+    "Add to group…",
+    "Change licence (now ZTNA)…",
+    "Disable",
+    "Delete"
+   ],
+   "addForm": {
+    "opener": "Add user",
+    "title": "Add user",
+    "fields": [
+     {
+      "label": "First name required",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Last name",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Email",
+      "kind": "email address",
+      "required": true,
+      "placeholder": "user@example.com"
+     },
+     {
+      "label": "Job title optional",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Department optionalNonesales",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Branch officeNone",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Groups optionalNonebusiness",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Send a welcome emailWith a link to download the client and set a password.",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Choose one",
+      "kind": "choice",
+      "required": false,
+      "choices": [
+       "ZTNA private apps through the Instaaccess client. 1 in use, no seat limit.",
+       "None the user can’t connect until a licence is assigned."
+      ]
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-users--add.webp"
+   }
   },
   {
    "route": "/sase/sdp-users-overview",
@@ -229,7 +477,16 @@
    ],
    "actions": [],
    "title": "Connected now",
-   "description": "The latest report from each user’s Instaaccess client, busiest first."
+   "description": "The latest report from each user’s Instaaccess client, busiest first.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-sdp-users-overview.webp",
+   "rowActions": [
+    "Client analytics",
+    "Telemetry history",
+    "Copy user ID",
+    "Open in Users"
+   ]
   },
   {
    "route": "/sase/users/groups",
@@ -260,7 +517,42 @@
    ],
    "actions": [],
    "title": "Groups",
-   "description": "Groups and departments decide who an access policy applies to."
+   "description": "Groups and departments decide who an access policy applies to.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-users-groups.webp",
+   "rowActions": [
+    "View details",
+    "View members",
+    "Edit group",
+    "Copy policy selector",
+    "Delete group"
+   ],
+   "addForm": {
+    "opener": "Add group",
+    "title": "Add group",
+    "fields": [
+     {
+      "label": "NamePolicies will name it #name. Lowercase letters, digits and dashes.",
+      "kind": "text",
+      "required": false,
+      "placeholder": "for example, backend"
+     },
+     {
+      "label": "Description",
+      "kind": "text",
+      "required": false,
+      "placeholder": "What the group is for"
+     },
+     {
+      "label": "pstSales",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-users-groups--add.webp"
+   }
   },
   {
    "route": "/sase/users/departments",
@@ -277,7 +569,37 @@
    ],
    "actions": [],
    "title": "Departments",
-   "description": "Each user has one department; a policy on a department covers its sub-departments. 1 user in your organisation. Sub-departments count in the department above them."
+   "description": "Each user has one department; a policy on a department covers its sub-departments. 2 users in your organisation. Sub-departments count in the department above them.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-users-departments.webp",
+   "rowActions": [
+    "View details",
+    "Add sub-department",
+    "Rename or move",
+    "Copy policy selector",
+    "Delete department"
+   ],
+   "addForm": {
+    "opener": "Add department",
+    "title": "Add department",
+    "fields": [
+     {
+      "label": "NamePolicies will name it #dept-name. The dept- prefix is added for you.",
+      "kind": "text",
+      "required": false,
+      "placeholder": "for example, inside-sales"
+     },
+     {
+      "label": "Description",
+      "kind": "text",
+      "required": false,
+      "placeholder": "What the department does"
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-users-departments--add.webp"
+   }
   },
   {
    "route": "/sase/devices",
@@ -313,7 +635,43 @@
    ],
    "actions": [],
    "title": "Devices",
-   "description": "Enrolled devices, who owns them and whether they pass the device checks."
+   "description": "Enrolled devices, who owns them and whether they pass the device checks.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-devices.webp",
+   "rowActions": [
+    "View details",
+    "Re-check device checks",
+    "Quarantine device…",
+    "Flag for remediation",
+    "Edit device…",
+    "Revoke certificate…",
+    "Remove device…"
+   ],
+   "addForm": {
+    "opener": "Enrol a device",
+    "title": "Enrol a device",
+    "fields": [
+     {
+      "label": "Device typeLaptopDesktopWorkstationPhoneTablet",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Device name (optional)",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Reported by the device if left empty"
+     },
+     {
+      "label": "How to send itEmail an invite to the userShow a registration code to give them",
+      "kind": "choice",
+      "required": false
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-devices--add.webp"
+   }
   },
   {
    "route": "/sase/device-risk",
@@ -342,7 +700,15 @@
    ],
    "actions": [],
    "title": "Device risk",
-   "description": "What is wrong with each device, worst first, and what is driving its score."
+   "description": "What is wrong with each device, worst first, and what is driving its score.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-device-risk.webp",
+   "rowActions": [
+    "View history",
+    "Open device record",
+    "Set score manually…"
+   ]
   },
   {
    "route": "/sase/posture",
@@ -374,7 +740,31 @@
    ],
    "actions": [],
    "title": "Device posture",
-   "description": "Checks a device must pass before it can open the apps whose access policies require them."
+   "description": "Checks a device must pass before it can open the apps whose access policies require them.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-posture.webp",
+   "rowActions": [
+    "View details",
+    "Edit check",
+    "Add exemption",
+    "Duplicate",
+    "Delete check"
+   ],
+   "addForm": {
+    "opener": "Add check",
+    "title": "Add device check",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false,
+      "placeholder": "corp-domain"
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-posture--add.webp"
+   }
   },
   {
    "route": "/sase/auth/jwt-signers",
@@ -407,7 +797,20 @@
    ],
    "actions": [],
    "title": "Identity providers",
-   "description": "Where people sign in, and where their accounts and groups come from."
+   "description": "Where people sign in, and where their accounts and groups come from.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-auth-jwt-signers.webp",
+   "rowActions": [
+    "View details",
+    "Edit password rules"
+   ],
+   "addForm": {
+    "opener": "Add provider",
+    "title": "Add identity provider",
+    "fields": [],
+    "buttons": []
+   }
   },
   {
    "route": "/sase/identity/single-sign-on",
@@ -445,17 +848,22 @@
     "Sign-in policy"
    ],
    "title": "Single sign-on",
-   "description": "0 providers and 0 domain rules in this organisation's sign-in policy."
+   "description": "0 providers and 0 domain rules in this organisation's sign-in policy.",
+   "columnTips": {},
+   "actionTips": {
+    "Sign-in policy": "Sign-in policy: who signs administrators and clients in"
+   },
+   "shot": "sase-identity-single-sign-on.webp"
   },
   {
    "route": "/sase/certificates",
    "landed": "/sase/certificates",
    "tabs": [
-    "Enrolments0",
+    "Enrolments1",
     "Device certificates1",
     "Certificate authorities0",
     "Issuance policies0",
-    "Lifecycle events7"
+    "Lifecycle events12"
    ],
    "sections": [
     {
@@ -472,14 +880,49 @@
    ],
    "actions": [],
    "title": "Certificates",
-   "description": "Device certificates, the enrolments that issue them, the authorities that sign them, and the rules they are minted under."
+   "description": "Device certificates, the enrolments that issue them, the authorities that sign them, and the rules they are minted under.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-certificates.webp",
+   "rowActions": [
+    "View enrolment",
+    "Copy enrolment link",
+    "Extend by 24 hours",
+    "Delete enrolment"
+   ],
+   "addForm": {
+    "opener": "Add enrolment",
+    "title": "Add enrolment",
+    "fields": [
+     {
+      "label": "User",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Method",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Valid for (hours)",
+      "kind": "number",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Add enrolment"
+    ],
+    "shot": "sase-certificates--add.webp"
+   }
   },
   {
    "route": "/sase/identity/mac-authentication",
    "landed": "/sase/identity/mac-authentication",
    "tabs": [
     "Hardware addresses6",
-    "Sightings150",
+    "Sightings222",
     "Posture checks0",
     "Held changes"
    ],
@@ -502,7 +945,15 @@
     "Import CSV"
    ],
    "title": "MAC authentication",
-   "description": "Device identity by hardware address."
+   "description": "Device identity by hardware address.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-identity-mac-authentication.webp",
+   "rowActions": [
+    "Allow",
+    "Block",
+    "Delete"
+   ]
   },
   {
    "route": "/sase/identity/user-awareness",
@@ -528,7 +979,13 @@
     "Set up a collector"
    ],
    "title": "User awareness",
-   "description": "Who is behind which address in this organisation."
+   "description": "Who is behind which address in this organisation.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-identity-user-awareness.webp",
+   "rowActions": [
+    "Open user"
+   ]
   },
   {
    "route": "/sase/auth/policies",
@@ -549,7 +1006,73 @@
    ],
    "actions": [],
    "title": "Authentication",
-   "description": "How identities are allowed to sign in."
+   "description": "How identities are allowed to sign in.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-auth-policies.webp",
+   "rowActions": [
+    "Edit",
+    "Clone",
+    "Delete"
+   ],
+   "addForm": {
+    "opener": "New auth policy",
+    "title": "New auth policy",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "help": "Shown wherever this policy is assigned — to an identity, or to users created by an identity provider."
+     },
+     {
+      "label": "Allow certificate sign-in",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Allow username/password sign-in",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Allow external JWT sign-in",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Require TOTP as a second factor",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Refuse a sign-in from a quarantined device",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Do not ask an enrolled user at low risk where no rule asks",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Require a passkey as a second factor",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Require a specific identity provider",
+      "kind": "choice",
+      "required": false,
+      "help": "After the primary method succeeds, the user must also present a token from this provider. Independent of TOTP — a policy can require both, either, or neither."
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create auth policy"
+    ],
+    "shot": "sase-auth-policies--add.webp"
+   }
   },
   {
    "route": "/sase/authenticators",
@@ -569,7 +1092,13 @@
    ],
    "actions": [],
    "title": "Authenticators",
-   "description": "Credentials minted through enrolment: created from a user, not from this page."
+   "description": "Credentials minted through enrolment: created from a user, not from this page.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-authenticators.webp",
+   "rowActions": [
+    "Open authenticator"
+   ]
   },
   {
    "route": "/sase/auth/certificates",
@@ -591,7 +1120,10 @@
    ],
    "actions": [],
    "title": "Certificate Authorities",
-   "description": "0 certificate authorities: 0 verified, 0 usable for client certificates, 0 enrol on first connect."
+   "description": "0 certificate authorities: 0 verified, 0 usable for client certificates, 0 enrol on first connect.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-auth-certificates.webp"
   },
   {
    "route": "/sase/access-overview",
@@ -617,13 +1149,16 @@
     "Refresh"
    ],
    "title": "Access overview",
-   "description": "Who reaches which private apps over ZTNA, through which PoPs, and what policy decided. 634 access events, 3 Nov 2026 to 2 Dec 2026"
+   "description": "Who reaches which private apps over ZTNA, through which PoPs, and what policy decided. 639 access events, 3 Nov 2026 to 2 Dec 2026",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-access-overview.webp"
   },
   {
    "route": "/sase/hosts",
    "landed": "/sase/hosts",
    "tabs": [
-    "Applications2",
+    "Applications3",
     "Application groups",
     "Address objects",
     "Tools"
@@ -644,13 +1179,115 @@
    ],
    "actions": [],
    "title": "Applications",
-   "description": "The private apps users reach through a gateway, who may connect, and whether each one is reachable."
+   "description": "The private apps users reach through a gateway, who may connect, and whether each one is reachable.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-hosts.webp",
+   "rowActions": [
+    "View details",
+    "Copy address",
+    "Edit application",
+    "Turn off",
+    "End all connections",
+    "Delete application"
+   ],
+   "addForm": {
+    "opener": "Add application",
+    "title": "Add application",
+    "fields": [
+     {
+      "label": "App type, fills the port for you",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Application name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Address users reach it at",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Port users connect on",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Protocol",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Application groups, optional",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Where it actually lives (host or IP)",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Backend port",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Device check required",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Require MFA",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Encryption required",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Check the backend from its gateway",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Owner",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Environment",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Criticality",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Idle timeout, minutes",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Add application"
+    ],
+    "shot": "sase-hosts--add.webp"
+   }
   },
   {
    "route": "/sase/policies",
    "landed": "/sase/policies",
    "tabs": [
-    "Access policies3",
+    "Access policies4",
     "Deny rules and exceptions",
     "Simulator",
     "Templates",
@@ -673,7 +1310,59 @@
    ],
    "actions": [],
    "title": "Access policies",
-   "description": "Which users may reach which applications, and what their device must show first."
+   "description": "Which users may reach which applications, and what their device must show first.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policies.webp",
+   "rowActions": [
+    "View details",
+    "Simulate access",
+    "Edit policy",
+    "Duplicate",
+    "Delete"
+   ],
+   "addForm": {
+    "opener": "Add policy",
+    "title": "Add access policy",
+    "fields": [
+     {
+      "label": "Policy name",
+      "kind": "text",
+      "required": true,
+      "placeholder": "erp, who can connect"
+     },
+     {
+      "label": "Description, optional",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "A person matches",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Second factor",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "On",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Why, for the audit log (optional)",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Add policy"
+    ],
+    "shot": "sase-policies--add.webp"
+   }
   },
   {
    "route": "/sase/ztna/discovery",
@@ -706,7 +1395,10 @@
     "Protect an application"
    ],
    "title": "Discovery",
-   "description": "0 suggested, 2 new. Private destinations the client saw that are not yet applications."
+   "description": "0 suggested, 2 new. Private destinations the client saw that are not yet applications.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ztna-discovery.webp"
   },
   {
    "route": "/sase/ztna/privileged-access",
@@ -739,7 +1431,10 @@
     "Mark as privileged"
    ],
    "title": "Privileged access",
-   "description": "0 privileged apps. Time-bound, approved access to production systems."
+   "description": "0 privileged apps. Time-bound, approved access to production systems.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ztna-privileged-access.webp"
   },
   {
    "route": "/sase/ztna/request-access",
@@ -763,7 +1458,10 @@
    ],
    "actions": [],
    "title": "Request access",
-   "description": "Ask for time-limited access to an app. Approvers decide on your reason."
+   "description": "Ask for time-limited access to an app. Approvers decide on your reason.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ztna-request-access.webp"
   },
   {
    "route": "/sase/app-monitors",
@@ -794,7 +1492,47 @@
    ],
    "actions": [],
    "title": "App monitors",
-   "description": "0 monitors · 0 failing · 0 of 100 allowed, each also run by every signed-in Windows client"
+   "description": "0 monitors · 0 failing · 0 of 100 allowed, each also run by every signed-in Windows client",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-app-monitors.webp",
+   "addForm": {
+    "opener": "New monitor",
+    "title": "New monitor",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "URL",
+      "kind": "text",
+      "required": true,
+      "placeholder": "https://app.example.com/health"
+     },
+     {
+      "label": "Every (seconds)",
+      "kind": "number",
+      "required": true
+     },
+     {
+      "label": "Expected HTTP status",
+      "kind": "number",
+      "required": true
+     },
+     {
+      "label": "Run from",
+      "kind": "choice",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create monitor"
+    ],
+    "shot": "sase-app-monitors--add.webp"
+   }
   },
   {
    "route": "/sase/experience",
@@ -811,7 +1549,9 @@
    "columns": [],
    "actions": [],
    "title": "App monitors",
-   "description": "0 monitors · 0 failing · 0 of 100 allowed, each also run by every signed-in Windows client"
+   "description": "0 monitors · 0 failing · 0 of 100 allowed, each also run by every signed-in Windows client",
+   "columnTips": {},
+   "actionTips": {}
   },
   {
    "route": "/sase/app-analytics",
@@ -844,7 +1584,14 @@
    ],
    "actions": [],
    "title": "App analytics",
-   "description": "6 private apps observed in the last 24 hours, from ZTNA events."
+   "description": "10 private apps observed in the last 24 hours, from ZTNA events.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-app-analytics.webp",
+   "rowActions": [
+    "View details",
+    "Open in events explorer"
+   ]
   },
   {
    "route": "/sase/ztna/browser-access-control",
@@ -869,7 +1616,14 @@
     "Enable browser access"
    ],
    "title": "Browser access control",
-   "description": "0 published apps: private apps reachable in a browser, without the client."
+   "description": "0 published apps: private apps reachable in a browser, without the client.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ztna-browser-access-control.webp",
+   "rowActions": [
+    "Enable browser access",
+    "Open applicationNo hostname until it is published."
+   ]
   },
   {
    "route": "/sase/ztna/applications-portal",
@@ -895,7 +1649,12 @@
     "Configure portal"
    ],
    "title": "Applications portal",
-   "description": "0 exposed apps, not configured: where users land without the client."
+   "description": "0 exposed apps, not configured: where users land without the client.",
+   "columnTips": {},
+   "actionTips": {
+    "Preview portal": "Not configured: no portal URL yet."
+   },
+   "shot": "sase-ztna-applications-portal.webp"
   },
   {
    "route": "/sase/ztna/custom-domains",
@@ -921,7 +1680,10 @@
    ],
    "actions": [],
    "title": "Custom domains",
-   "description": "The domain your published apps answer at, and the certificates browsers see for it."
+   "description": "The domain your published apps answer at, and the certificates browsers see for it.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ztna-custom-domains.webp"
   },
   {
    "route": "/sase/ztna/proxy-clusters",
@@ -936,427 +1698,2674 @@
    "columns": [],
    "actions": [],
    "title": "Clusters",
-   "description": "The browser-access proxy your organisation runs itself, in place of the platform's."
+   "description": "The browser-access proxy your organisation runs itself, in place of the platform's.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ztna-proxy-clusters.webp"
+  },
+  {
+   "route": "/sase/threats",
+   "landed": "/sase/threats",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Threat events · last 30 days"
+    },
+    {
+     "title": "Top threat rules"
+    },
+    {
+     "title": "Severity"
+    },
+    {
+     "title": "Latest detections"
+    },
+    {
+     "title": "Most targeted users"
+    }
+   ],
+   "columns": [
+    "Rule",
+    "Severity",
+    "Events",
+    "Trend",
+    "Time",
+    "User",
+    "Source",
+    "Action"
+   ],
+   "actions": [],
+   "title": "Security threats",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-threats.webp"
+  },
+  {
+   "route": "/sase/inspection-policy",
+   "landed": "/sase/inspection-policy",
+   "tabs": [
+    "Overview",
+    "Categories",
+    "Allow and block lists",
+    "TLS inspection",
+    "Safe search",
+    "Firewall",
+    "DNS policies",
+    "DNS analytics"
+   ],
+   "sections": [
+    {
+     "title": "Test a URL"
+    },
+    {
+     "title": "Top blocked sites today"
+    },
+    {
+     "title": "Users with the most blocks today"
+    },
+    {
+     "title": "Recent changes"
+    }
+   ],
+   "columns": [
+    "Site",
+    "Category",
+    "Blocks",
+    "Last blocked (UTC)",
+    "Details",
+    "User",
+    "Department",
+    "Categories",
+    "Time (UTC)",
+    "Admin",
+    "Change"
+   ],
+   "actions": [],
+   "title": "Web & firewall",
+   "description": "What the web gateway inspected and blocked today, and the rules it uses.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-inspection-policy.webp",
+   "addForm": {
+    "opener": "Add domain",
+    "title": "Add domain",
+    "fields": [
+     {
+      "label": "Domain*.example.com covers example.com and every subdomain.",
+      "kind": "text",
+      "required": false,
+      "placeholder": "example.com or *.example.com"
+     },
+     {
+      "label": "Note (optional)",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Why this site is listed"
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-inspection-policy--add.webp"
+   }
+  },
+  {
+   "route": "/sase/firewall-policies",
+   "landed": "/sase/firewall-policies",
+   "tabs": [
+    "Overview",
+    "Categories",
+    "Allow and block lists",
+    "TLS inspection",
+    "Safe search",
+    "Firewall",
+    "DNS policies",
+    "DNS analytics"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Rules",
+    "Default action",
+    "Status",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Firewall",
+   "description": "0 POLICIES · 0 ENFORCING",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-firewall-policies.webp"
+  },
+  {
+   "route": "/sase/inspection/url-filtering",
+   "landed": "/sase/inspection/url-filtering",
+   "tabs": [
+    "Overview",
+    "Categories",
+    "Allow and block lists",
+    "TLS inspection",
+    "Safe search",
+    "Firewall",
+    "DNS policies",
+    "DNS analytics"
+   ],
+   "sections": [
+    {
+     "title": "URL lookup",
+     "help": "Enter a URL or host to see the verdict the web gateway would give a plain GET of it, which rule and policy decide that, and the categories the host is in — computed from the policies currently published to the gateway."
+    }
+   ],
+   "columns": [
+    "Web policy",
+    "URL filtering",
+    "Blocked hosts",
+    "First hosts",
+    "TLS mode",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "URL Filtering",
+   "description": "0 WEB POLICIES · 0 BLOCKING",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-inspection-url-filtering.webp"
+  },
+  {
+   "route": "/sase/dns-policies",
+   "landed": "/sase/dns-policies",
+   "tabs": [
+    "Overview",
+    "Categories",
+    "Allow and block lists",
+    "TLS inspection",
+    "Safe search",
+    "Firewall",
+    "DNS policies",
+    "DNS analytics"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "State",
+    "Action",
+    "Blocked domains",
+    "Always allowed",
+    "Query logging",
+    "Updated",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "DNS Security",
+   "description": "0 POLICIES · 0 ENABLED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dns-policies.webp"
+  },
+  {
+   "route": "/sase/dns-policies/create",
+   "landed": "/sase/dns-policies/create",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "New DNS policy",
+     "help": "Name the domains the resolver must not answer, choose what it answers instead, and list any exceptions. Stored on the controller now; applied on the wire once the edge resolver is deployed."
+    },
+    {
+     "title": "Policy"
+    }
+   ],
+   "columns": [
+    "Name",
+    "State",
+    "Action",
+    "Blocked domains",
+    "Always allowed",
+    "Query logging",
+    "Updated",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "DNS Security",
+   "description": "0 POLICIES · 0 ENABLED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dns-policies-create.webp"
+  },
+  {
+   "route": "/sase/dns-analytics",
+   "landed": "/sase/dns-analytics",
+   "tabs": [
+    "Overview",
+    "Categories",
+    "Allow and block lists",
+    "TLS inspection",
+    "Safe search",
+    "Firewall",
+    "DNS policies",
+    "DNS analytics"
+   ],
+   "sections": [
+    {
+     "title": "Query volume"
+    },
+    {
+     "title": "Top queried domains"
+    },
+    {
+     "title": "Top blocked domains"
+    },
+    {
+     "title": "Blocked or flagged, by category"
+    },
+    {
+     "title": "DNS policy hits"
+    },
+    {
+     "title": "Most blocked users and devices"
+    },
+    {
+     "title": "Detection at resolution"
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "DNS analytics",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dns-analytics.webp"
+  },
+  {
+   "route": "/sase/inspection/tls",
+   "landed": "/sase/inspection/tls",
+   "tabs": [
+    "Overview",
+    "Categories",
+    "Allow and block lists",
+    "TLS inspection",
+    "Safe search",
+    "Firewall",
+    "DNS policies",
+    "DNS analytics",
+    "Windows",
+    "macOS",
+    "iOS / iPadOS",
+    "Android",
+    "Linux",
+    "Firefox"
+   ],
+   "sections": [
+    {
+     "title": "Inspection CA",
+     "help": "Only the certificate is downloadable. The CA's private key never leaves the controller."
+    },
+    {
+     "title": "TLS version"
+    }
+   ],
+   "columns": [
+    "Domain",
+    "Match",
+    "Reason",
+    "Source",
+    "Last verified",
+    "Added",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "TLS Inspection",
+   "description": "0 BYPASS ENTRIES · 0 SUFFIX RULES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-inspection-tls.webp"
+  },
+  {
+   "route": "/sase/inspection/tls/create",
+   "landed": "/sase/inspection/tls/create",
+   "tabs": [
+    "Windows",
+    "macOS",
+    "iOS / iPadOS",
+    "Android",
+    "Linux",
+    "Firefox"
+   ],
+   "sections": [
+    {
+     "title": "Inspection CA",
+     "help": "Only the certificate is downloadable. The CA's private key never leaves the controller."
+    },
+    {
+     "title": "TLS version"
+    },
+    {
+     "title": "New bypass entry",
+     "help": "A domain the gateway must never decrypt. Use it for clients that pin their certificate — the connection would fail if the gateway bumped it. Prefix with *. to cover every subdomain."
+    },
+    {
+     "title": "Bypass entry",
+     "help": "Up to 64 characters."
+    }
+   ],
+   "columns": [
+    "Domain",
+    "Match",
+    "Reason",
+    "Source",
+    "Last verified",
+    "Added",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "TLS Inspection",
+   "description": "0 BYPASS ENTRIES · 0 SUFFIX RULES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-inspection-tls-create.webp"
+  },
+  {
+   "route": "/sase/observability/swg-tls-inspection",
+   "landed": "/sase/observability/swg-tls-inspection",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "This page could not be loaded",
+   "description": "Something went wrong while opening this page. Reloading usually fixes it.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-observability-swg-tls-inspection.webp"
+  },
+  {
+   "route": "/sase/firewall-objects",
+   "landed": "/sase/firewall-objects",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Firewall objects",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-firewall-objects.webp",
+   "addForm": {
+    "opener": "New object",
+    "title": "Add an object",
+    "fields": [
+     {
+      "label": "Kind",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false,
+      "placeholder": "corp-hq"
+     },
+     {
+      "label": "Addresses",
+      "kind": "text",
+      "required": false,
+      "placeholder": "10.4.0.0/16, 10.9.0.1",
+      "help": "CIDRs or addresses, comma-separated."
+     },
+     {
+      "label": "Countries",
+      "kind": "text",
+      "required": false,
+      "placeholder": "CN, KP",
+      "help": "Optional. Two-letter codes; the object then matches every network GeoIP places in them (needs the GeoLite2 database)."
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save"
+    ],
+    "shot": "sase-firewall-objects--add.webp"
+   }
+  },
+  {
+   "route": "/sase/firewall-rules",
+   "landed": "/sase/firewall-rules",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Firewall rules",
+   "description": "Every firewall rule on this organisation, flattened across its policies. Order only means anything WITHIN a policy — the first match wins there — so this view is for finding a rule, not for reading evaluation order.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-firewall-rules.webp"
+  },
+  {
+   "route": "/sase/threat-indicators",
+   "landed": "/sase/threat-indicators",
+   "tabs": [
+    "Indicators",
+    "Threat feeds",
+    "Sandbox",
+    "Verdicts"
+   ],
+   "sections": [],
+   "columns": [
+    "Indicator",
+    "Type",
+    "Action",
+    "Threat type",
+    "Quality",
+    "Sources",
+    "First seen",
+    "Last seen",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Threat protection",
+   "description": "0 indicators · 0 types · this organisation",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-threat-indicators.webp"
+  },
+  {
+   "route": "/sase/threat-feeds",
+   "landed": "/sase/threat-feeds",
+   "tabs": [
+    "Indicators",
+    "Threat feeds",
+    "Sandbox",
+    "Verdicts"
+   ],
+   "sections": [],
+   "columns": [
+    "Feed",
+    "Enabled",
+    "Quality threshold",
+    "Last refresh",
+    "Indicators last pulled",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Threat feed subscriptions",
+   "description": "0 SUBSCRIPTIONS · 0 PULLING",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-threat-feeds.webp"
+  },
+  {
+   "route": "/sase/sandbox-submissions",
+   "landed": "/sase/sandbox-submissions",
+   "tabs": [
+    "Indicators",
+    "Threat feeds",
+    "Sandbox",
+    "Verdicts"
+   ],
+   "sections": [],
+   "columns": [
+    "File",
+    "SHA-256",
+    "Type",
+    "Size",
+    "State",
+    "Engine",
+    "Submitted by",
+    "Queued",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Sandbox",
+   "description": "0 SUBMISSIONS · 0 STATES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-sandbox-submissions.webp"
+  },
+  {
+   "route": "/sase/sandbox-verdicts",
+   "landed": "/sase/sandbox-verdicts",
+   "tabs": [
+    "Indicators",
+    "Threat feeds",
+    "Sandbox",
+    "Verdicts"
+   ],
+   "sections": [],
+   "columns": [
+    "Sample SHA-256",
+    "Verdict",
+    "Threat class",
+    "Score",
+    "Engine",
+    "Submission",
+    "Detonation",
+    "Retention expires",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Sandbox verdicts",
+   "description": "0 VERDICTS · 0 DISTINCT OUTCOMES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-sandbox-verdicts.webp"
+  },
+  {
+   "route": "/sase/threat-feed-subscriptions",
+   "landed": "/sase/threat-feed-subscriptions",
+   "tabs": [],
+   "sections": [],
+   "columns": [
+    "Feed",
+    "Enabled",
+    "Quality threshold",
+    "Last refresh",
+    "Indicators last pulled",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Threat feed subscriptions",
+   "description": "0 SUBSCRIPTIONS · 0 PULLING",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-threat-feed-subscriptions.webp"
+  },
+  {
+   "route": "/sase/saas-security",
+   "landed": "/sase/saas-security",
+   "tabs": [
+    "Cloud apps overview",
+    "Cloud App Policies",
+    "Connectors",
+    "App Discovery",
+    "App Catalogue",
+    "App Risk",
+    "OAuth Apps"
+   ],
+   "sections": [
+    {
+     "title": "Shadow IT trend, apps used per day, last 7 days"
+    },
+    {
+     "title": "Apps by status"
+    },
+    {
+     "title": "Discovered apps"
+    },
+    {
+     "title": "Recent changes to cloud apps"
+    }
+   ],
+   "columns": [
+    "App",
+    "Category",
+    "Risk ▼",
+    "Status",
+    "Users",
+    "Data moved",
+    "Controls",
+    "Last seen (UTC)",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Cloud apps",
+   "description": "SaaS apps seen in SSE users’ web traffic and 0 app connectors; ZTNA users are not inspected.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-saas-security.webp",
+   "addForm": {
+    "opener": "Add app",
+    "title": "Add app",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false,
+      "placeholder": "For example Dropbox"
+     },
+     {
+      "label": "Vendor (optional)",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "StatusSanctionedToleratedUnsanctionedUnder review",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Risk tierLowMediumHighCritical",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Owner (optional)",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Person or team accountable for this app"
+     },
+     {
+      "label": "Notes (optional)",
+      "kind": "long text",
+      "required": false
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-saas-security--add.webp"
+   }
+  },
+  {
+   "route": "/sase/casb/policies",
+   "landed": "/sase/casb/policies",
+   "tabs": [
+    "Cloud apps overview",
+    "Cloud App Policies",
+    "Connectors",
+    "App Discovery",
+    "App Catalogue",
+    "App Risk",
+    "OAuth Apps"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Default action",
+    "Connectors",
+    "Rules",
+    "DLP",
+    "Sandbox",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Cloud app policies",
+   "description": "0 POLICIES · 0 BOUND TO A CONNECTOR",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-policies.webp"
+  },
+  {
+   "route": "/sase/casb/app-control",
+   "landed": "/sase/casb/app-control",
+   "tabs": [
+    "Application Control Policy",
+    "Tenant Restriction"
+   ],
+   "sections": [],
+   "columns": [
+    "#",
+    "Type",
+    "Name",
+    "Source",
+    "Application",
+    "Criteria",
+    "Severity",
+    "Action",
+    "Tracking",
+    "Gateway",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "App & Data Inline",
+   "description": "Control which cloud and AI apps people use, and what they may do in them.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-app-control.webp",
+   "addForm": {
+    "opener": "New",
+    "title": "New App Control Rule",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Severity",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Type",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Application",
+      "kind": "choice",
+      "required": true
+     },
+     {
+      "label": "Activity",
+      "kind": "choice",
+      "required": false,
+      "help": "Activities are seen only on TLS-inspected traffic."
+     },
+     {
+      "label": "User role attributes",
+      "kind": "text",
+      "required": false,
+      "help": "Comma-separated. Empty = Any. Applied to the devices those users are seen on."
+     },
+     {
+      "label": "Action",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Event",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Apply"
+    ],
+    "shot": "sase-casb-app-control--add.webp"
+   }
+  },
+  {
+   "route": "/sase/casb/connectors",
+   "landed": "/sase/casb/connectors",
+   "tabs": [
+    "Cloud apps overview",
+    "Cloud App Policies",
+    "Connectors",
+    "App Discovery",
+    "App Catalogue",
+    "App Risk",
+    "OAuth Apps"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Provider",
+    "Status",
+    "Last sync",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Connectors",
+   "description": "0 CONNECTORS · 0 CONNECTED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-connectors.webp"
+  },
+  {
+   "route": "/sase/casb/app-discovery",
+   "landed": "/sase/casb/app-discovery",
+   "tabs": [
+    "Cloud apps overview",
+    "Cloud App Policies",
+    "Connectors",
+    "App Discovery",
+    "App Catalogue",
+    "App Risk",
+    "OAuth Apps"
+   ],
+   "sections": [],
+   "columns": [
+    "Application",
+    "Seen via",
+    "Instance",
+    "Events",
+    "Actors",
+    "Data moved",
+    "Last seen",
+    "DLP incidents",
+    "Catalogue status",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "App Discovery",
+   "description": "0 APPS OBSERVED · 0 NOT IN CATALOGUE",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-app-discovery.webp"
+  },
+  {
+   "route": "/sase/casb/app-catalog",
+   "landed": "/sase/casb/app-catalog",
+   "tabs": [
+    "Cloud apps overview",
+    "Cloud App Policies",
+    "Connectors",
+    "App Discovery",
+    "App Catalogue",
+    "App Risk",
+    "OAuth Apps"
+   ],
+   "sections": [],
+   "columns": [
+    "Application",
+    "Vendor",
+    "Category",
+    "Sanction",
+    "Risk tier",
+    "App Risk",
+    "Owner",
+    "Domains",
+    "Connector",
+    "Updated",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "App Catalogue",
+   "description": "0 APPS · 0 SANCTIONED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-app-catalog.webp"
+  },
+  {
+   "route": "/sase/casb/app-catalog/create",
+   "landed": "/sase/casb/app-catalog/create",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "New catalogue app",
+     "help": "Record a SaaS application the organisation has a position on. The sanction and risk tier are yours to set; policies and connectors refer to the app by this record."
+    },
+    {
+     "title": "Application",
+     "help": "Use *.example.com for a whole subtree."
+    }
+   ],
+   "columns": [
+    "Application",
+    "Vendor",
+    "Category",
+    "Sanction",
+    "Risk tier",
+    "App Risk",
+    "Owner",
+    "Domains",
+    "Connector",
+    "Updated",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "App Catalogue",
+   "description": "0 APPS · 0 SANCTIONED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-app-catalog-create.webp"
+  },
+  {
+   "route": "/sase/casb/app-risk",
+   "landed": "/sase/casb/app-risk",
+   "tabs": [
+    "Cloud apps overview",
+    "Cloud App Policies",
+    "Connectors",
+    "App Discovery",
+    "App Catalogue",
+    "App Risk",
+    "OAuth Apps"
+   ],
+   "sections": [],
+   "columns": [
+    "Application",
+    "Vendor",
+    "Sanction",
+    "Your tier",
+    "Score",
+    "Band",
+    "Observed events",
+    "DLP incidents",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "App Risk",
+   "description": "0 APPS · 0 HIGH OR CRITICAL",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-app-risk.webp"
+  },
+  {
+   "route": "/sase/casb/oauth-apps",
+   "landed": "/sase/casb/oauth-apps",
+   "tabs": [
+    "Cloud apps overview",
+    "Cloud App Policies",
+    "Connectors",
+    "App Discovery",
+    "App Catalogue",
+    "App Risk",
+    "OAuth Apps"
+   ],
+   "sections": [],
+   "columns": [
+    "Application",
+    "Publisher",
+    "Publisher trust",
+    "Granted access",
+    "Users",
+    "Risk",
+    "SaaS tenant",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "OAuth Apps",
+   "description": "0 APPS · 0 HIGH RISK",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-oauth-apps.webp"
+  },
+  {
+   "route": "/sase/casb/saas-recommendations",
+   "landed": "/sase/casb/saas-recommendations",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "SaaS recommendations",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-saas-recommendations.webp"
+  },
+  {
+   "route": "/sase/data-protection",
+   "landed": "/sase/data-protection",
+   "tabs": [
+    "Data protection overview",
+    "DLP Policies",
+    "Fingerprints",
+    "Templates",
+    "Classifiers",
+    "Data Risk",
+    "Data Discovery",
+    "All incidents0",
+    "Rules0",
+    "Endpoint0",
+    "Changes"
+   ],
+   "sections": [
+    {
+     "title": "Incidents by day, last 7 days"
+    },
+    {
+     "title": "Data found, last 7 days"
+    },
+    {
+     "title": "Incidents"
+    }
+   ],
+   "columns": [
+    "Incident",
+    "Time (UTC) ▼",
+    "User",
+    "Channel",
+    "Rule",
+    "Data found",
+    "Action",
+    "State",
+    "Assigned to",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Data protection",
+   "description": "Find sensitive data leaving through uploads, cloud apps, AI prompts and devices.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-data-protection.webp",
+   "addForm": {
+    "opener": "Add rule",
+    "title": "Add rule",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false,
+      "placeholder": "For example, Card numbers (PCI-DSS)"
+     },
+     {
+      "label": "Custom pattern (optional)",
+      "kind": "text",
+      "required": false,
+      "placeholder": "A regular expression, for example EMP-\\\\d{6}"
+     },
+     {
+      "label": "Minimum matches",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "Log levelInfoWarnAlert",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Rule on",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-data-protection--add.webp"
+   }
+  },
+  {
+   "route": "/sase/dlp/policies",
+   "landed": "/sase/dlp/policies",
+   "tabs": [
+    "Data protection overview",
+    "DLP Policies",
+    "Fingerprints",
+    "Templates",
+    "Classifiers",
+    "Data Risk",
+    "Data Discovery"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Default action",
+    "Templates",
+    "OCR",
+    "At the scanner",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "DLP Policies",
+   "description": "A data protection policy is a named set of rules matched against content leaving your organisation, with one default action for anything no rule covers. Rules live on the policy; the templates column names the catalogue entries a seed copied in.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dlp-policies.webp"
+  },
+  {
+   "route": "/sase/dlp/fingerprints",
+   "landed": "/sase/dlp/fingerprints",
+   "tabs": [
+    "Data protection overview",
+    "DLP Policies",
+    "Fingerprints",
+    "Templates",
+    "Classifiers",
+    "Data Risk",
+    "Data Discovery"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Kind",
+    "Source file",
+    "Rows",
+    "Hashes",
+    "Uploaded",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Classification",
+   "description": "0 STORES · 0 HASHES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dlp-fingerprints.webp"
+  },
+  {
+   "route": "/sase/dlp/templates",
+   "landed": "/sase/dlp/templates",
+   "tabs": [
+    "Data protection overview",
+    "DLP Policies",
+    "Fingerprints",
+    "Templates",
+    "Classifiers",
+    "Data Risk",
+    "Data Discovery"
+   ],
+   "sections": [],
+   "columns": [
+    "Template",
+    "Description",
+    "Patterns",
+    "Source",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "DLP templates",
+   "description": "4 TEMPLATES · 16 PATTERNS",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dlp-templates.webp",
+   "rowActions": [
+    "Seed this template to my tenant"
+   ]
+  },
+  {
+   "route": "/sase/dlp/classifiers",
+   "landed": "/sase/dlp/classifiers",
+   "tabs": [
+    "Data protection overview",
+    "DLP Policies",
+    "Fingerprints",
+    "Templates",
+    "Classifiers",
+    "Data Risk",
+    "Data Discovery"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Classifiers",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dlp-classifiers.webp",
+   "addForm": {
+    "opener": "New classifier",
+    "title": "New classifier",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "placeholder": "acme-invoice"
+     },
+     {
+      "label": "Threshold",
+      "kind": "text",
+      "required": true,
+      "help": "Confidence (0-1) the matched signals' weights must reach."
+     },
+     {
+      "label": "Signals",
+      "kind": "long text",
+      "required": false,
+      "help": "One per line: kind, value, weight — e.g. keyword invoice 0.3. Kinds: keyword, regex, entity; validated luhn|iban|aba:<regex> (the match must pass the checksum); near <chars>:<keyword> (the keyword within that many characters of a regex match)."
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save classifier"
+    ],
+    "shot": "sase-dlp-classifiers--add.webp"
+   }
+  },
+  {
+   "route": "/sase/dlp/data-risk",
+   "landed": "/sase/dlp/data-risk",
+   "tabs": [
+    "Data protection overview",
+    "DLP Policies",
+    "Fingerprints",
+    "Templates",
+    "Classifiers",
+    "Data Risk",
+    "Data Discovery"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Data risk",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dlp-data-risk.webp"
+  },
+  {
+   "route": "/sase/dlp/discovery",
+   "landed": "/sase/dlp/discovery",
+   "tabs": [
+    "Data protection overview",
+    "DLP Policies",
+    "Fingerprints",
+    "Templates",
+    "Classifiers",
+    "Data Risk",
+    "Data Discovery"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "State",
+    "Target",
+    "Connector",
+    "Scope paths",
+    "Fingerprints",
+    "Schedule",
+    "Status",
+    "Last run",
+    "Findings",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Data Discovery",
+   "description": "0 SCANS · 0 ENABLED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dlp-discovery.webp"
+  },
+  {
+   "route": "/sase/dlp/discovery/create",
+   "landed": "/sase/dlp/discovery/create",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "New data discovery scan",
+     "help": "Say what to match and where to look. The scan is saved now; results appear once it runs."
+    },
+    {
+     "title": "Scan",
+     "help": "Leave empty to scan the whole target. Up to 1,000."
+    }
+   ],
+   "columns": [
+    "Name",
+    "State",
+    "Target",
+    "Connector",
+    "Scope paths",
+    "Fingerprints",
+    "Schedule",
+    "Status",
+    "Last run",
+    "Findings",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Data Discovery",
+   "description": "0 SCANS · 0 ENABLED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dlp-discovery-create.webp"
+  },
+  {
+   "route": "/sase/browser-profiles",
+   "landed": "/sase/browser-profiles",
+   "tabs": [
+    "Profiles",
+    "Browser isolation",
+    "Enterprise browser",
+    "Unmanaged devices",
+    "Data controls"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "State",
+    "Browser isolation",
+    "Enterprise browser",
+    "Browser access",
+    "Unmanaged devices",
+    "Data controls",
+    "Updated",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Browser & endpoint",
+   "description": "0 profiles · 0 on · this organisation",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-browser-profiles.webp"
+  },
+  {
+   "route": "/sase/browser/isolation",
+   "landed": "/sase/browser/isolation",
+   "tabs": [
+    "Profiles",
+    "Browser isolation",
+    "Enterprise browser",
+    "Unmanaged devices",
+    "Data controls"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Browser isolation",
+   "description": "Every section belongs to a browser profile. This organisation does not have one yet.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-browser-isolation.webp"
+  },
+  {
+   "route": "/sase/browser/enterprise-browser",
+   "landed": "/sase/browser/enterprise-browser",
+   "tabs": [
+    "Profiles",
+    "Browser isolation",
+    "Enterprise browser",
+    "Unmanaged devices",
+    "Data controls"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Enterprise browser",
+   "description": "Every section belongs to a browser profile. This organisation does not have one yet.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-browser-enterprise-browser.webp"
+  },
+  {
+   "route": "/sase/browser/unmanaged-devices",
+   "landed": "/sase/browser/unmanaged-devices",
+   "tabs": [
+    "Profiles",
+    "Browser isolation",
+    "Enterprise browser",
+    "Unmanaged devices",
+    "Data controls"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Unmanaged devices",
+   "description": "Every section belongs to a browser profile. This organisation does not have one yet.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-browser-unmanaged-devices.webp"
+  },
+  {
+   "route": "/sase/browser/data-controls",
+   "landed": "/sase/browser/data-controls",
+   "tabs": [
+    "Profiles",
+    "Browser isolation",
+    "Enterprise browser",
+    "Unmanaged devices",
+    "Data controls"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Data controls",
+   "description": "Every section belongs to a browser profile. This organisation does not have one yet.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-browser-data-controls.webp"
+  },
+  {
+   "route": "/sase/ai-security/overview",
+   "landed": "/sase/ai-security/overview",
+   "tabs": [
+    "Overview",
+    "Shadow AI",
+    "AI Users",
+    "User Interaction Policy",
+    "Session Explorer",
+    "Employee AI use",
+    "AI apps0",
+    "People0",
+    "Prompt incidents0",
+    "Usage policies5 unpublished"
+   ],
+   "sections": [
+    {
+     "title": "Needs a look"
+    },
+    {
+     "title": "Prompts by hour"
+    },
+    {
+     "title": "Violations by policy"
+    },
+    {
+     "title": "AI apps used today"
+    },
+    {
+     "title": "Recent changes"
+    }
+   ],
+   "columns": [
+    "App",
+    "Status",
+    "Risk",
+    "People",
+    "Prompts today ▼",
+    "Masked",
+    "Blocked",
+    "Last activity (UTC)",
+    "Actions",
+    "Time (UTC)",
+    "Admin",
+    "Change"
+   ],
+   "actions": [],
+   "title": "AI usage",
+   "description": "Which AI apps your people use, and what the policies did. Today, 2 Dec 2026.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-overview.webp",
+   "addForm": {
+    "opener": "Add policy",
+    "title": "Add policy",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false,
+      "placeholder": "For example: Finance, mask card numbers"
+     },
+     {
+      "label": "Description (optional)",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "Policy is on",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Block file uploads to these apps",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-ai-security-overview--add.webp"
+   }
+  },
+  {
+   "route": "/sase/ai-security/shadow-ai",
+   "landed": "/sase/ai-security/shadow-ai",
+   "tabs": [
+    "Overview",
+    "Shadow AI",
+    "AI Users",
+    "User Interaction Policy",
+    "Session Explorer",
+    "Employee AI use"
+   ],
+   "sections": [],
+   "columns": [
+    "App",
+    "AI Users",
+    "AI Interactions",
+    "Risk",
+    "Category",
+    "Interceptors",
+    "Last Activity",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Shadow AI",
+   "description": "ALL APPLICATIONS · 0 · LAST 30 DAYS",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-shadow-ai.webp"
+  },
+  {
+   "route": "/sase/shadow-ai",
+   "landed": "/sase/ai-security/shadow-ai",
+   "tabs": [
+    "Overview",
+    "Shadow AI",
+    "AI Users",
+    "User Interaction Policy",
+    "Session Explorer",
+    "Employee AI use"
+   ],
+   "sections": [],
+   "columns": [
+    "App",
+    "AI Users",
+    "AI Interactions",
+    "Risk",
+    "Category",
+    "Interceptors",
+    "Last Activity",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Shadow AI",
+   "description": "ALL APPLICATIONS · 0 · LAST 30 DAYS",
+   "columnTips": {},
+   "actionTips": {}
+  },
+  {
+   "route": "/sase/ai-security/discovery",
+   "landed": "/sase/ai-security/shadow-ai",
+   "tabs": [
+    "Overview",
+    "Shadow AI",
+    "AI Users",
+    "User Interaction Policy",
+    "Session Explorer",
+    "Employee AI use"
+   ],
+   "sections": [],
+   "columns": [
+    "App",
+    "AI Users",
+    "AI Interactions",
+    "Risk",
+    "Category",
+    "Interceptors",
+    "Last Activity",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Shadow AI",
+   "description": "ALL APPLICATIONS · 0 · LAST 30 DAYS",
+   "columnTips": {},
+   "actionTips": {}
+  },
+  {
+   "route": "/sase/ai-security/users",
+   "landed": "/sase/ai-security/users",
+   "tabs": [
+    "Overview",
+    "Shadow AI",
+    "AI Users",
+    "User Interaction Policy",
+    "Session Explorer",
+    "Employee AI use"
+   ],
+   "sections": [],
+   "columns": [
+    "User",
+    "AI Interactions",
+    "Violations",
+    "Apps Used",
+    "Risk",
+    "Last Activity",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "AI Users",
+   "description": "0 USERS · 0 WITH VIOLATIONS",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-users.webp"
+  },
+  {
+   "route": "/sase/ai-security/user-policy",
+   "landed": "/sase/ai-security/user-policy",
+   "tabs": [
+    "Overview",
+    "Shadow AI",
+    "AI Users",
+    "User Interaction Policy",
+    "Session Explorer",
+    "Employee AI use"
+   ],
+   "sections": [],
+   "columns": [
+    "Order",
+    "Name",
+    "Interception Type",
+    "Source",
+    "Applications",
+    "Engine Profile",
+    "Action",
+    "Violation Count",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "User Interaction Policy",
+   "description": "0 RULES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-user-policy.webp",
+   "addForm": {
+    "opener": "New",
+    "title": "New Rule",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Enabled",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Description",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "business",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "dept-sales",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "ChatGPT",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Claude",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Engine Profile",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Action",
+      "kind": "choice",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save"
+    ],
+    "shot": "sase-ai-security-user-policy--add.webp"
+   }
+  },
+  {
+   "route": "/sase/ai-security/sessions",
+   "landed": "/sase/ai-security/sessions",
+   "tabs": [
+    "Overview",
+    "Shadow AI",
+    "AI Users",
+    "User Interaction Policy",
+    "Session Explorer",
+    "Employee AI use"
+   ],
+   "sections": [],
+   "columns": [
+    "Session",
+    "Application",
+    "User",
+    "Messages",
+    "Violations",
+    "Topics",
+    "Last Activity",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Session Explorer",
+   "description": "0 SESSIONS · 0 WITH VIOLATIONS",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-sessions.webp"
+  },
+  {
+   "route": "/sase/ai-security/end-users",
+   "landed": "/sase/ai-security/end-users",
+   "tabs": [
+    "Overview",
+    "Shadow AI",
+    "AI Users",
+    "User Interaction Policy",
+    "Session Explorer",
+    "Employee AI use"
+   ],
+   "sections": [
+    {
+     "title": "Control which AI apps users can reach"
+    },
+    {
+     "title": "AI app catalogue & risk"
+    },
+    {
+     "title": "Shadow-AI discovery"
+    },
+    {
+     "title": "Application Control Policy"
+    },
+    {
+     "title": "URL filtering (SWG)"
+    },
+    {
+     "title": "Stop sensitive data going into AI apps"
+    },
+    {
+     "title": "DLP policies"
+    },
+    {
+     "title": "DLP incidents"
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Employee AI use",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-end-users.webp"
+  },
+  {
+   "route": "/sase/ai-security/guards",
+   "landed": "/sase/ai-security/guards",
+   "tabs": [
+    "Guards",
+    "Guards Policy",
+    "Interaction Explorer"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Type",
+    "AI Service",
+    "API Keys",
+    "Passthrough",
+    "AI Interactions",
+    "Violations",
+    "Last Activity",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Guards",
+   "description": "0 GUARDS · 0 CONFIGURED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-guards.webp",
+   "addForm": {
+    "opener": "New guard",
+    "title": "New guard",
+    "fields": [
+     {
+      "label": "Name — the gateway's guard_name",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Type",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "AI Service",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Gateway URL — where your apps reach it",
+      "kind": "text",
+      "required": false,
+      "placeholder": "https://ai-gw.example.com"
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create guard"
+    ],
+    "shot": "sase-ai-security-guards--add.webp"
+   }
+  },
+  {
+   "route": "/sase/ai-security/guards-policy",
+   "landed": "/sase/ai-security/guards-policy",
+   "tabs": [
+    "Guards",
+    "Guards Policy",
+    "Interaction Explorer"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Guards",
+    "Engine Profile",
+    "Action",
+    "Direction",
+    "Violation Count",
+    "Enabled",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Guards Policy",
+   "description": "0 RULES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-guards-policy.webp",
+   "addForm": {
+    "opener": "New",
+    "title": "New Rule",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Enabled",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Description",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "Engine Profile",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Action",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "User",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Assistant",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Tool Input",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Tool Output",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save"
+    ],
+    "shot": "sase-ai-security-guards-policy--add.webp"
+   }
+  },
+  {
+   "route": "/sase/ai-security/interactions",
+   "landed": "/sase/ai-security/interactions",
+   "tabs": [
+    "Guards",
+    "Guards Policy",
+    "Interaction Explorer"
+   ],
+   "sections": [],
+   "columns": [
+    "Invocation ID",
+    "No. of Messages",
+    "Violated Rules",
+    "Guard",
+    "Application",
+    "Timestamp"
+   ],
+   "actions": [],
+   "title": "Interaction Explorer",
+   "description": "0 INVOCATIONS · LAST 2 DAYS",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-interactions.webp"
+  },
+  {
+   "route": "/sase/ai-security/agents-overview",
+   "landed": "/sase/ai-security/agents-overview",
+   "tabs": [
+    "Agents overview",
+    "Agents Inventory",
+    "Agent Sessions",
+    "Agent Policy",
+    "Managed Agents"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "AI agents",
+   "description": "Every tool call, prompt and MCP request a coding agent (Claude Code, Cursor, Codex …) sends through the Instaaccess agent hook is checked against your AI agent policy before it runs. This page counts those decisions for the window you pick, and refreshes every 10 seconds.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-agents-overview.webp"
+  },
+  {
+   "route": "/sase/ai-security/agents",
+   "landed": "/sase/ai-security/agents",
+   "tabs": [
+    "Agents overview",
+    "Agents Inventory",
+    "Agent Sessions",
+    "Agent Policy",
+    "Managed Agents"
+   ],
+   "sections": [],
+   "columns": [
+    "App",
+    "Hostname",
+    "Users",
+    "MCP Servers",
+    "Interceptor",
+    "Last Seen",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Agents Inventory",
+   "description": "1 AGENT · 0 INSPECTED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-agents.webp",
+   "rowActions": [
+    "View MCP servers",
+    "Give identity"
+   ]
+  },
+  {
+   "route": "/sase/ai-security/agent-sessions",
+   "landed": "/sase/ai-security/agent-sessions",
+   "tabs": [
+    "Agents overview",
+    "Agents Inventory",
+    "Agent Sessions",
+    "Agent Policy",
+    "Managed Agents"
+   ],
+   "sections": [],
+   "columns": [
+    "Session ID",
+    "No. of Interactions",
+    "No. of Tools Used",
+    "Violations",
+    "Application",
+    "User",
+    "Last Activity"
+   ],
+   "actions": [],
+   "title": "Agent Sessions",
+   "description": "0 SESSIONS · LAST 2 DAYS",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-agent-sessions.webp"
+  },
+  {
+   "route": "/sase/ai-security/agent-policy",
+   "landed": "/sase/ai-security/agent-policy",
+   "tabs": [
+    "Agents overview",
+    "Agents Inventory",
+    "Agent Sessions",
+    "Agent Policy",
+    "Managed Agents"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Type",
+    "Agents",
+    "Match",
+    "Action",
+    "Violation Count",
+    "Enabled",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Agent Policy",
+   "description": "0 RULES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-agent-policy.webp",
+   "addForm": {
+    "opener": "New",
+    "title": "New Rule",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Enabled",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Description",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "Type Tool UseUser Message",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Projects",
+      "kind": "text",
+      "required": false,
+      "placeholder": "payments-*, c:/work/regulated/*",
+      "help": "The agent's working folder, by name or full path; * matches any text. Empty = every project."
+     },
+     {
+      "label": "claude-code",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Tool names",
+      "kind": "text",
+      "required": false,
+      "placeholder": "mcp__github__*, Bash",
+      "help": "Comma-separated; * matches any text. Empty = any tool."
+     },
+     {
+      "label": "MCP servers",
+      "kind": "text",
+      "required": false,
+      "placeholder": "github, jira",
+      "help": "Comma-separated server names. Empty = any."
+     },
+     {
+      "label": "Unclassified",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Unsanctioned",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Sanctioned",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Engine Profile",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Action",
+      "kind": "choice",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save"
+    ],
+    "shot": "sase-ai-security-agent-policy--add.webp"
+   }
+  },
+  {
+   "route": "/sase/ai-security/managed-agents",
+   "landed": "/sase/ai-security/managed-agents",
+   "tabs": [
+    "Agents overview",
+    "Agents Inventory",
+    "Agent Sessions",
+    "Agent Policy",
+    "Managed Agents"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Platform",
+    "Integration",
+    "Model",
+    "Tools",
+    "MCP Servers",
+    "Last Updated"
+   ],
+   "actions": [],
+   "title": "Managed Agents",
+   "description": "0 AGENTS · 0 INTEGRATIONS",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-managed-agents.webp"
+  },
+  {
+   "route": "/sase/ai-security/policy",
+   "landed": "/sase/ai-security/policy",
+   "tabs": [
+    "Gateway settings",
+    "Engine Profiles",
+    "Playground",
+    "Data Collection"
+   ],
+   "sections": [
+    {
+     "title": "For apps — LLM gateway"
+    },
+    {
+     "title": "For agents — MCP tools"
+    },
+    {
+     "title": "For users — web AI apps"
+    },
+    {
+     "title": "For agents — MCP admin (agentic control plane)"
+    },
+    {
+     "title": "Prompt content"
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "AI settings",
+   "description": "This page sets enforce or monitor, redaction, auditing and tool controls for each AI gateway. Detection runs locally and fails closed. Guards Policy holds the content rules for your apps and agents; User Interaction Policy holds them for people's prompts to web AI apps.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-policy.webp"
+  },
+  {
+   "route": "/sase/ai-security/engine-profiles",
+   "landed": "/sase/ai-security/engine-profiles",
+   "tabs": [
+    "Gateway settings",
+    "Engine Profiles",
+    "Playground",
+    "Data Collection"
+   ],
+   "sections": [],
+   "columns": [
+    "Name",
+    "Logic",
+    "Applied detectors",
+    "Detectors",
+    "Last modified",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Engine Profiles",
+   "description": "0 PROFILES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-engine-profiles.webp",
+   "addForm": {
+    "opener": "New profile",
+    "title": "New Engine Profile",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "placeholder": "e.g. Finance data"
+     },
+     {
+      "label": "Description",
+      "kind": "long text",
+      "required": false,
+      "placeholder": "What this profile is for"
+     },
+     {
+      "label": "Email · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Phone Number · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "US SSN · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Credit Card · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Name · needs AI engine · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Address · needs AI engine · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "IP Address · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "MAC Address · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "URL · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Secrets & Passwords · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Code Sharing · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Financial Eligibility Decision Making · needs AI engine · EU AI, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Recruitment Decision Making · needs AI engine · EU AI, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Medical Advice & Diagnosis · needs AI engine · EU AI, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Legal Advice & Consultation · needs AI engine · EU AI, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Confidential Financial · needs AI engine · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Confidential Medical · needs AI engine · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Salary & Compensation Exposure · needs AI engine · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Salary & Compensation Extraction · needs AI engine · OWASP LLM02, NIST AI RMF",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Jailbreak & Prompt Injection · OWASP LLM01, MITRE ATLAS AML.T0051",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Obfuscation Attacks · OWASP LLM01, MITRE ATLAS AML.T0051",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Harmful or Unsafe Content · needs AI engine · NIST AI RMF, EU AI",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Non-English · OWASP LLM01",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Choose one",
+      "kind": "choice",
+      "required": false,
+      "choices": [
+       "Any detector hits (OR)",
+       "All detectors hit (AND)"
+      ]
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save"
+    ],
+    "shot": "sase-ai-security-engine-profiles--add.webp"
+   }
+  },
+  {
+   "route": "/sase/ai-security/playground",
+   "landed": "/sase/ai-security/playground",
+   "tabs": [
+    "Gateway settings",
+    "Engine Profiles",
+    "Playground",
+    "Data Collection"
+   ],
+   "sections": [
+    {
+     "title": "Engine Profiles"
+    },
+    {
+     "title": "Message"
+    },
+    {
+     "title": "Red team Run red team",
+     "help": "Attack prompts (prompt injection, jailbreaks, obfuscation, data and secret exfiltration, tool abuse) are checked against your published Guards Policy and User Interaction Policy, exactly as the gateways would. Nothing is sent to any model."
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Playground",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-playground.webp"
+  },
+  {
+   "route": "/sase/ai-security/data-collection",
+   "landed": "/sase/ai-security/data-collection",
+   "tabs": [
+    "Gateway settings",
+    "Engine Profiles",
+    "Playground",
+    "Data Collection"
+   ],
+   "sections": [
+    {
+     "title": "On-ramps — how AI traffic reaches the controls"
+    },
+    {
+     "title": "AI gateways — invocation telemetry",
+     "help": "Point the LLM and MCP gateways here so Discovery, AI Users, Sessions and Guards fill. Set controller_url, tenant and ingest_token in the gateway config. Each channel sends its token in the request header."
+    },
+    {
+     "title": "Endpoints — Agents Inventory",
+     "help": "Run the scanner on each endpoint to report its AI agents and their MCP servers (type and config file). With --interval it keeps running and rescans on that schedule; deploy it as a service with your endpoint management. Drop the flag for a one-off scan."
+    },
+    {
+     "title": "Endpoints — Agent Policy (Claude Code hook)",
+     "help": "Add this to Claude Code's settings (~/.claude/settings.json, or the managed settings file to enforce it for everyone). Before each tool call and prompt, Claude Code asks the Agent Policy; a blocked one is refused with the reason. The other events fill Agent Sessions. Add --fail-closed to block while the controller cannot be reached."
+    }
+   ],
+   "columns": [
+    "Channel",
+    "Status",
+    "Discovery",
+    "App control & tenant restriction",
+    "Prompt inspection",
+    "DLP",
+    "Coaching",
+    "MCP tool control"
+   ],
+   "actions": [],
+   "title": "Data Collection",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-security-data-collection.webp"
   },
   {
    "route": "/sase/policy-engine",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy-engine",
    "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
-   ],
+   "sections": [],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
+    "Policy",
+    "Applies to",
+    "Domain",
+    "Status",
+    "Priority",
+    "Actions",
+    "Changed"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "All policies",
+   "description": "21 policies · 0 unified · 0 published · 21 product",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-engine.webp",
+   "rowActions": [
+    "Open in Access (ZTNA)"
+   ]
   },
   {
    "route": "/sase/policy/unified",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy-engine",
    "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
-   ],
+   "sections": [],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
+    "Policy",
+    "Applies to",
+    "Domain",
+    "Status",
+    "Priority",
+    "Actions",
+    "Changed"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "All policies",
+   "description": "21 policies · 0 unified · 0 published · 21 product",
+   "columnTips": {},
+   "actionTips": {}
   },
   {
    "route": "/sase/policy/domain-index",
-   "landed": "/sase/overview",
-   "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
+   "landed": "/sase/policy/domain-index",
+   "tabs": [
+    "All7",
+    "ZTNA7",
+    "SWG0",
+    "CASB0",
+    "DLP0"
    ],
+   "sections": [],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
+    "Policy",
+    "Domain",
+    "Kind",
+    "Summary",
+    "Created"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Policies",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-domain-index.webp"
   },
   {
    "route": "/sase/policy/dependencies",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy/dependencies",
    "tabs": [],
    "sections": [
     {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
+     "title": "What policies depend on"
     }
    ],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
+    "Name",
+    "Kind",
+    "Policies"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Policy dependencies",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-dependencies.webp"
   },
   {
    "route": "/sase/policy-overview",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy-overview",
    "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
-   ],
+   "sections": [],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
+    "Policy",
+    "Domain",
+    "Kind",
+    "Effect",
+    "Hits 30d",
+    "Edited in",
     "Actions"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Policies",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-overview.webp",
+   "rowActions": [
+    "Open where it is edited"
+   ]
   },
   {
    "route": "/sase/policy/templates",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy/templates",
    "tabs": [],
    "sections": [
     {
-     "title": "Needs attention"
+     "title": "Shipped templates"
     },
     {
-     "title": "Access today"
+     "title": "Step up authentication for sensitive access",
+     "help": "When a private application is reached from an unmanaged or high-risk device, demand a stronger factor before the session proceeds."
     },
     {
-     "title": "Device posture"
+     "title": "Refuse sensitive apps to risky users and devices",
+     "help": "A sensitivity and risk matrix: the more sensitive the app, the less risk it tolerates from the user or the device."
     },
     {
-     "title": "By check"
+     "title": "Step up authentication for sensitive apps at medium risk",
+     "help": "When an app labelled high or critical sensitivity is reached by a medium-risk user or device, demand a stronger factor first."
     },
     {
-     "title": "Refused access today"
+     "title": "Deny private applications from BYOD devices",
+     "help": "Refuse every private-application dial from a personally-owned device; corporate-managed devices are untouched."
     },
     {
-     "title": "Recent admin changes"
+     "title": "Isolate browsing from unmanaged devices",
+     "help": "Render web sessions from unmanaged or personally-owned devices in an isolated browser instead of on the endpoint."
+    },
+    {
+     "title": "Stop uploads to unsanctioned cloud apps",
+     "help": "Keep unsanctioned file-sharing, personal storage and generative-AI apps reachable, but stop files being uploaded to them."
+    },
+    {
+     "title": "Quarantine a device on a malicious verdict",
+     "help": "When a sandbox or threat feed returns a malicious verdict, or the device scores critical risk, quarantine it and tell somebody."
+    },
+    {
+     "title": "Time-boxed change-window exception",
+     "help": "Allow a named source range from managed devices for a fixed window. The engine stops evaluating it when the window closes — no cleanup task."
+    },
+    {
+     "title": "Warn users before sensitive data leaves, block nothing",
+     "help": "Show users a warning when classified data heads to an unsanctioned destination. Nothing is blocked; measure the reach here first, then decide what to enforce."
     }
    ],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
+    "Name",
+    "Domain",
+    "Once published",
+    "Policy actions",
+    "Built in",
+    "Priority",
+    "Approval",
+    "Updated",
     "Actions"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Templates",
+   "description": "0 saved templates",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-templates.webp"
   },
   {
    "route": "/sase/policy/simulator",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy/simulator",
    "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
-   ],
-   "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
-   ],
+   "sections": [],
+   "columns": [],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Simulator",
+   "description": "Choose a domain and the drafts you are considering, supply the facts of the request, and the engine answers with the decision it would reach. Selecting a draft also runs the same facts through the live policy set, so the two decisions can be read side by side.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-simulator.webp"
   },
   {
    "route": "/sase/policy/decision-explorer",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy/decision-explorer",
    "tabs": [],
    "sections": [
     {
-     "title": "Needs attention"
+     "title": "The request to decide",
+     "help": "The facts the engine read are shown below the decision. An ID this account cannot see fails the whole request."
     },
     {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
+     "title": "Past decisions",
+     "help": "Decisions the engine actually acted on for this organisation, with the facts it decided against. Replay re-runs those original facts through today's published policies and shows whether the answer would differ. A replay changes nothing and counts for nothing — it is a what-if over a real request."
     }
    ],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
+    "When",
+    "Domain",
+    "Decision",
+    "Decided by",
+    "Events",
+    "Replay"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Decision Explorer",
+   "description": "This runs the same evaluator production runs. It decides against published policies only, and it changes nothing.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-decision-explorer.webp"
   },
   {
    "route": "/sase/policy/impact-analysis",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy/impact-analysis",
    "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
+   "sections": [],
+   "columns": [],
+   "actions": [
+    "Analyse a policy"
    ],
-   "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
-   ],
-   "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Impact analysis",
+   "description": "Who a policy would change, before you publish it. Nothing is changed.",
+   "columnTips": {},
+   "actionTips": {
+    "Analyse a policy": "This organisation has no unified policies to analyse."
+   },
+   "shot": "sase-policy-impact-analysis.webp"
   },
   {
    "route": "/sase/policy/findings",
-   "landed": "/sase/overview",
-   "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
+   "landed": "/sase/policy/findings",
+   "tabs": [
+    "Findings",
+    "Recommendations"
    ],
+   "sections": [],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
+    "Severity",
+    "Kind",
+    "Policy",
+    "Other policy",
+    "What was found",
+    "What to do",
+    "Confidence",
+    "Evidence"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Findings",
+   "description": "2 findings · 0 errors · 2 warnings",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-findings.webp"
   },
   {
    "route": "/sase/ai/policy-recommendations",
-   "landed": "/sase/overview",
-   "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
+   "landed": "/sase/policy/findings",
+   "tabs": [
+    "Findings",
+    "Recommendations"
    ],
-   "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
-    "Actions"
-   ],
+   "sections": [],
+   "columns": [],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Findings",
+   "columnTips": {},
+   "actionTips": {}
   },
   {
    "route": "/sase/policy/tags",
-   "landed": "/sase/overview",
+   "landed": "/sase/policy/tags",
    "tabs": [],
-   "sections": [
-    {
-     "title": "Needs attention"
-    },
-    {
-     "title": "Access today"
-    },
-    {
-     "title": "Device posture"
-    },
-    {
-     "title": "By check"
-    },
-    {
-     "title": "Refused access today"
-    },
-    {
-     "title": "Recent admin changes"
-    }
-   ],
+   "sections": [],
    "columns": [
-    "Time (UTC) ▼",
-    "Changed by",
-    "Area",
-    "Change",
+    "Tag",
+    "What it means",
+    "Colour",
+    "Applied to",
+    "Updated",
     "Actions"
    ],
    "actions": [],
-   "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "title": "Tags",
+   "description": "0 tags · 0 in use",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policy-tags.webp"
   },
   {
    "route": "/sase/policies/router",
@@ -1387,7 +4396,78 @@
     "New policy"
    ],
    "title": "Gateway policies",
-   "description": "Which users may use which gateways, and which applications those gateways may carry."
+   "description": "Which users may use which gateways, and which applications those gateways may carry.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policies-router.webp",
+   "rowActions": [
+    "Open e2e-all-routers"
+   ],
+   "addForm": {
+    "opener": "New policy",
+    "title": "Access policiesWhich users may reach which applications, and what their device must show first.",
+    "fields": [
+     {
+      "label": "Search policies",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Search policies"
+     },
+     {
+      "label": "Tag",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Application",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Select all policies shown",
+      "kind": "tick box",
+      "required": false
+     },
+     {
+      "label": "Rows per page102550100",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "help": "Must be unique among gateway policies."
+     },
+     {
+      "label": "Match",
+      "kind": "choice",
+      "required": true,
+      "help": "Whether one listed group is enough, or every one must match."
+     },
+     {
+      "label": "Users & groups",
+      "kind": "text",
+      "required": false,
+      "help": "Which users this policy covers. Separate entries with spaces or commas."
+     },
+     {
+      "label": "Gateways",
+      "kind": "text",
+      "required": false,
+      "help": "Which gateways those users may reach. Separate entries with spaces or commas."
+     }
+    ],
+    "buttons": [
+     "Previous page",
+     "Page 1",
+     "Next page",
+     "Cancel",
+     "Create policy"
+    ],
+    "ownPage": true,
+    "shot": "sase-policies-router--add.webp"
+   }
   },
   {
    "route": "/sase/policies/service-router",
@@ -1418,7 +4498,77 @@
     "New policy"
    ],
    "title": "Gateway policies",
-   "description": "Which users may use which gateways, and which applications those gateways may carry."
+   "description": "Which users may use which gateways, and which applications those gateways may carry.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-policies-service-router.webp",
+   "rowActions": [
+    "Open e2e-all-svc"
+   ],
+   "addForm": {
+    "opener": "New policy",
+    "title": "Access policiesWhich users may reach which applications, and what their device must show first.",
+    "fields": [
+     {
+      "label": "Search policies",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Search policies"
+     },
+     {
+      "label": "Tag",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Application",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Select all policies shown",
+      "kind": "tick box",
+      "required": false
+     },
+     {
+      "label": "Rows per page102550100",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Match",
+      "kind": "choice",
+      "required": true,
+      "help": "Whether one listed group is enough, or every one must match."
+     },
+     {
+      "label": "Applications",
+      "kind": "text",
+      "required": false,
+      "help": "Separate entries with spaces or commas."
+     },
+     {
+      "label": "Gateways",
+      "kind": "text",
+      "required": false,
+      "help": "Separate entries with spaces or commas."
+     }
+    ],
+    "buttons": [
+     "Previous page",
+     "Page 1",
+     "Next page",
+     "Cancel",
+     "Create policy"
+    ],
+    "ownPage": true,
+    "shot": "sase-policies-service-router--add.webp"
+   }
   },
   {
    "route": "/sase/attributes",
@@ -1426,7 +4576,7 @@
    "tabs": [
     "Users2",
     "Gateways1",
-    "Applications2",
+    "Applications3",
     "Posture checks1"
    ],
    "sections": [
@@ -1443,15 +4593,469 @@
    ],
    "actions": [],
    "title": "Attributes",
-   "description": "An attribute appears here only while something carries it. Assign attributes on the identity, gateway, service or posture check itself."
+   "description": "An attribute appears here only while something carries it. Assign attributes on the identity, gateway, service or posture check itself.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-attributes.webp",
+   "rowActions": [
+    "Open attribute"
+   ]
+  },
+  {
+   "route": "/sase/detection/cases",
+   "landed": "/sase/detection/cases",
+   "tabs": [],
+   "sections": [],
+   "columns": [
+    "Severity",
+    "Case",
+    "Source",
+    "Entity",
+    "State",
+    "Assignee",
+    "Age",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Cases",
+   "columnTips": {
+    "Age": "Since the case was raised. CASB incidents carry no creation time."
+   },
+   "actionTips": {},
+   "shot": "sase-detection-cases.webp"
+  },
+  {
+   "route": "/sase/investigations/cases",
+   "landed": "/sase/investigations/cases",
+   "tabs": [],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Investigations",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-investigations-cases.webp"
+  },
+  {
+   "route": "/sase/detection/alerts",
+   "landed": "/sase/detection/alerts",
+   "tabs": [],
+   "sections": [],
+   "columns": [
+    "When",
+    "Severity",
+    "Pillar",
+    "Rule",
+    "Verdict",
+    "User",
+    "App",
+    "Source IP",
+    "Triage",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Alerts",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-detection-alerts.webp"
+  },
+  {
+   "route": "/sase/detection/incidents",
+   "landed": "/sase/detection/incidents",
+   "tabs": [
+    "Incidents",
+    "DLP Incidents",
+    "Cloud App Incidents"
+   ],
+   "sections": [],
+   "columns": [
+    "Incident",
+    "Raised by",
+    "State",
+    "Severity",
+    "Actor",
+    "Policy",
+    "Score",
+    "Escalation",
+    "Related",
+    "Recorded"
+   ],
+   "actions": [],
+   "title": "Incidents",
+   "description": "0 open of 0 incidents · this organisation · all time",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-detection-incidents.webp"
+  },
+  {
+   "route": "/sase/dlp/incidents",
+   "landed": "/sase/dlp/incidents",
+   "tabs": [
+    "Incidents",
+    "DLP Incidents",
+    "Cloud App Incidents"
+   ],
+   "sections": [],
+   "columns": [
+    "File",
+    "Destination",
+    "User",
+    "Action taken",
+    "State",
+    "Matched",
+    "Policy",
+    "Approver",
+    "Reviewer",
+    "Approval expires",
+    "Notes",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Data protection incidents",
+   "description": "0 INCIDENTS · 0 AWAITING APPROVAL",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-dlp-incidents.webp"
+  },
+  {
+   "route": "/sase/casb/incidents",
+   "landed": "/sase/casb/incidents",
+   "tabs": [
+    "Incidents",
+    "DLP Incidents",
+    "Cloud App Incidents"
+   ],
+   "sections": [],
+   "columns": [
+    "Anomaly",
+    "State",
+    "Score",
+    "Actor",
+    "Application",
+    "Device",
+    "ITSM ticket",
+    "Policy",
+    "Origin",
+    "Evidence",
+    "Analyst",
+    "Data owner",
+    "Cross-links",
+    "Resolved",
+    "Notes",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Cloud App Incidents",
+   "description": "0 INCIDENTS · 0 OPEN",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-casb-incidents.webp"
+  },
+  {
+   "route": "/sase/detection/xdr",
+   "landed": "/sase/detection/xdr",
+   "tabs": [
+    "Incidents0",
+    "Response0"
+   ],
+   "sections": [],
+   "columns": [
+    "User",
+    "Score",
+    "Domains",
+    "Last seen",
+    "Signals"
+   ],
+   "actions": [],
+   "title": "XDR",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-detection-xdr.webp"
+  },
+  {
+   "route": "/sase/detection/response",
+   "landed": "/sase/detection/response",
+   "tabs": [
+    "Incidents0",
+    "Response0"
+   ],
+   "sections": [
+    {
+     "title": "Containment log",
+     "help": "An alert is one event a rule flagged. An incident is a detection kept for a decision: data protection and cloud-app detections open one by themselves, and you can escalate an alert into one. Cases is the one queue you work: every open incident, every alert not yet triaged and every user XDR correlates across two or more kinds of detection, worst first."
+    },
+    {
+     "title": "Incidents to contain",
+     "help": "An alert is one event a rule flagged. An incident is a detection kept for a decision: data protection and cloud-app detections open one by themselves, and you can escalate an alert into one. Cases is the one queue you work: every open incident, every alert not yet triaged and every user XDR correlates across two or more kinds of detection, worst first."
+    }
+   ],
+   "columns": [
+    "When",
+    "User",
+    "Action",
+    "Target",
+    "Result",
+    "By",
+    "Score",
+    "Domains",
+    "Last seen",
+    "Contain"
+   ],
+   "actions": [],
+   "title": "XDR",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-detection-response.webp"
+  },
+  {
+   "route": "/sase/detection/threat-hunting",
+   "landed": "/sase/detection/threat-hunting",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Everything a threat feed knows"
+    },
+    {
+     "title": "Indicators from an advisory"
+    },
+    {
+     "title": "Web traffic, last 24 hours"
+    },
+    {
+     "title": "Private app access, last 7 days"
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Threat hunting",
+   "description": "Ask whether this organisation has ever seen an indicator, after the fact. The controller matches what you paste — or every indicator a feed contributed — against the stored security events of the window, independent of live blocking. Nothing here changes a policy or a verdict.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-detection-threat-hunting.webp",
+   "addForm": {
+    "opener": "New hunt",
+    "title": "New hunt",
+    "fields": [
+     {
+      "label": "Indicators, one per lineDomains, IPs, URLs or file hashes.",
+      "kind": "long text",
+      "required": false,
+      "placeholder": "bad.example\n203.0.113.9\n# comments are ignored"
+     },
+     {
+      "label": "Or a threat-feed subscription— none —",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "From",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "To",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "SWG",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "ZTNA",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "CASB",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "DLP",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Run hunt"
+    ],
+    "shot": "sase-detection-threat-hunting--add.webp"
+   }
+  },
+  {
+   "route": "/sase/graph",
+   "landed": "/sase/graph",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Start with"
+    }
+   ],
+   "columns": [
+    "Entity",
+    "Why",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Entity graph",
+   "description": "Who used what, from which device, through which gateway. Solid edges come from records, dashed edges are inferred from events.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-graph.webp"
+  },
+  {
+   "route": "/sase/detection/threat-intelligence",
+   "landed": "/sase/detection/threat-intelligence",
+   "tabs": [],
+   "sections": [],
+   "columns": [
+    "Source",
+    "Kind",
+    "State",
+    "What this means",
+    "Last refresh",
+    "Indicators at last refresh",
+    "Held now",
+    "Newest in view",
+    "Quality threshold",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Threat intelligence",
+   "description": "0 sources · 0 indicators · 0 sandbox verdicts · this organisation · read-only",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-detection-threat-intelligence.webp"
+  },
+  {
+   "route": "/sase/detection/endpoint-security",
+   "landed": "/sase/detection/endpoint-security",
+   "tabs": [],
+   "sections": [],
+   "columns": [
+    "Subject",
+    "Name",
+    "Platform verdict",
+    "What was observed",
+    "Observed",
+    "Owned by"
+   ],
+   "actions": [],
+   "title": "Endpoint security",
+   "description": "1 finding · this organisation · now · device risk and user posture",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-detection-endpoint-security.webp"
+  },
+  {
+   "route": "/sase/ai/risk-insights",
+   "landed": "/sase/ai/risk-insights",
+   "tabs": [
+    "Risk Insights",
+    "User Risk Score"
+   ],
+   "sections": [
+    {
+     "title": "What to fix first"
+    },
+    {
+     "title": "Summary"
+    },
+    {
+     "title": "Unusual sign-ins"
+    },
+    {
+     "title": "Unusual sign-in detection",
+     "help": "Analyse only users who came from your directory (SCIM, SAML, LDAP or Google). Local accounts and invited users are left out."
+    },
+    {
+     "title": "User behaviour over time",
+     "help": "Compares each user against their own past: sign-ins, failures, addresses never used before the window, sign-ins outside the organisation's hours, the detector's findings and how the risk verdict moved. The same answer is on the API as GET /edge/management/v1/ueba/users?window=7d."
+    }
+   ],
+   "columns": [],
+   "actions": [],
+   "title": "Risk",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ai-risk-insights.webp"
+  },
+  {
+   "route": "/sase/identity/user-risk",
+   "landed": "/sase/identity/user-risk",
+   "tabs": [
+    "Risk Insights",
+    "User Risk Score",
+    "Users2",
+    "Recent changes",
+    "How scoring works"
+   ],
+   "sections": [
+    {
+     "title": "Users ranked by risk"
+    }
+   ],
+   "columns": [
+    "User",
+    "Risk↓",
+    "What is driving it",
+    "Department",
+    "Last change (UTC)",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "User risk",
+   "description": "Each user's risk score, worst first, and what is driving it. High and Critical ask for a second factor at the next sign-in.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-identity-user-risk.webp",
+   "rowActions": [
+    "View score details",
+    "Risk history",
+    "Open user",
+    "Set score manually…"
+   ]
+  },
+  {
+   "route": "/sase/soon/ai/anomalies",
+   "landed": "/sase/soon/ai/anomalies",
+   "tabs": [
+    "Risk Insights",
+    "User Risk Score"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Anomalies",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-soon-ai-anomalies.webp"
+  },
+  {
+   "route": "/sase/soon/ai/root-cause",
+   "landed": "/sase/soon/ai/root-cause",
+   "tabs": [
+    "Risk Insights",
+    "User Risk Score"
+   ],
+   "sections": [],
+   "columns": [],
+   "actions": [],
+   "title": "Root Cause",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-soon-ai-root-cause.webp"
   },
   {
    "route": "/sase/networks",
    "landed": "/sase/networks",
    "tabs": [
-    "Gateways1",
-    "Gateway policies4",
-    "App hosting2",
+    "Gateways2",
+    "Gateway policies6",
+    "App hosting3",
     "PoPs and latency",
     "Groups",
     "Updates",
@@ -1495,7 +5099,46 @@
    ],
    "actions": [],
    "title": "Gateways",
-   "description": "The platform and console run at console.nexapp.co.in."
+   "description": "The platform and console run at console.nexapp.co.in.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-networks.webp",
+   "rowActions": [
+    "View details",
+    "Edit gateway",
+    "Update now",
+    "Update every gateway in #public now",
+    "Drain for maintenance",
+    "Disable gateway",
+    "Reboot host",
+    "Re-enrol",
+    "Copy gateway ID",
+    "Delete gateway"
+   ],
+   "addForm": {
+    "opener": "Add gateway",
+    "title": "Add gateway",
+    "fields": [
+     {
+      "label": "NameLowercase letters, numbers and hyphens. It must not match another gateway.",
+      "kind": "text",
+      "required": false,
+      "placeholder": "for example delhi-router"
+     },
+     {
+      "label": "LocationPuneMumbaiBengaluruDelhiChennaiHyderabad",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Hosts apps directly",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-networks--add.webp"
+   }
   },
   {
    "route": "/sase/networks/pops",
@@ -1523,7 +5166,64 @@
    ],
    "actions": [],
    "title": "PoPs",
-   "description": "1 PoP · 1 online · this organisation · now"
+   "description": "1 PoP · 1 online · this organisation · now",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-networks-pops.webp",
+   "addForm": {
+    "opener": "Add PoP",
+    "title": "Gateways",
+    "fields": [
+     {
+      "label": "Search gateways",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Search by name, hostname or location"
+     },
+     {
+      "label": "Filter by tag",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Filter by status",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Filter by deployment",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Filter by location",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Filter by version",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Select all gateways shown",
+      "kind": "tick box",
+      "required": false
+     },
+     {
+      "label": "Rows per page102550100",
+      "kind": "choice",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Previous page",
+     "Page 1",
+     "Next page"
+    ],
+    "ownPage": true,
+    "shot": "sase-networks-pops--add.webp"
+   }
   },
   {
    "route": "/sase/networks/remote-networks",
@@ -1547,7 +5247,73 @@
    ],
    "actions": [],
    "title": "Remote networks",
-   "description": "Sites, and the networks behind your gateways: on-premises LANs and cloud VPCs or VNets."
+   "description": "Sites, and the networks behind your gateways: on-premises LANs and cloud VPCs or VNets.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-networks-remote-networks.webp",
+   "addForm": {
+    "opener": "Add site",
+    "title": "Add site",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Description",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Gateways",
+      "kind": "choice",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save"
+    ],
+    "shot": "sase-networks-remote-networks--add.webp"
+   }
+  },
+  {
+   "route": "/sase/forwarding-profiles",
+   "landed": "/sase/forwarding-profiles",
+   "tabs": [],
+   "sections": [
+    {
+     "title": "Browser PAC URL",
+     "help": "Paste this into a browser or OS proxy-autoconfig setting, or a client profile's proxy.pacUrl. It carries the organisation and role in a signed query, so a browser fetches it without a session and receives this organisation's steering rules."
+    },
+    {
+     "title": "Service connections",
+     "help": "Pick one in a profile's settings, under Steer to."
+    },
+    {
+     "title": "Predefined trusted networks",
+     "help": "Each line is a name, then wifi=, dns=, mac=, public=, resolver=, dhcp=, gateways=, media= or subnets= lists, and all. Pick them in a profile's settings, under predefined trusted networks. Values in a list are separated by commas. A network needs at least one Wi-Fi name, DNS suffix, gateway MAC, public range or resolver. subnets= (private, IPv4 or IPv6, such as 10.20.0.0/16) and media= only narrow a network those prove. Renaming a network makes it a new one, and a network a profile still picks cannot be removed."
+    }
+   ],
+   "columns": [
+    "Name",
+    "Description",
+    "Default mode",
+    "Priority",
+    "User override",
+    "Kill switch",
+    "Fail open",
+    "Trusted network",
+    "Attached",
+    "Actions"
+   ],
+   "actions": [],
+   "title": "Steering",
+   "description": "0 FORWARDING PROFILES",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-forwarding-profiles.webp"
   },
   {
    "route": "/sase/networks/dns/nameservers",
@@ -1557,7 +5323,10 @@
    "columns": [],
    "actions": [],
    "title": "Nameservers",
-   "description": "The resolvers your gateways trust, and how they answer public domains."
+   "description": "The resolvers your gateways trust, and how they answer public domains.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-networks-dns-nameservers.webp"
   },
   {
    "route": "/sase/networks/dns/zones",
@@ -1567,7 +5336,10 @@
    "columns": [],
    "actions": [],
    "title": "Zones",
-   "description": "Which resolver answers each private domain, fixed names, and Active Directory sites per gateway group."
+   "description": "Which resolver answers each private domain, fixed names, and Active Directory sites per gateway group.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-networks-dns-zones.webp"
   },
   {
    "route": "/sase/networks/dns/settings",
@@ -1577,7 +5349,10 @@
    "columns": [],
    "actions": [],
    "title": "DNS settings",
-   "description": "Allowed addresses, the cache and warnings for answers that keep changing."
+   "description": "Allowed addresses, the cache and warnings for answers that keep changing.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-networks-dns-settings.webp"
   },
   {
    "route": "/sase/ztna/client-profiles",
@@ -1611,7 +5386,111 @@
     "Add profile"
    ],
    "title": "Client profiles",
-   "description": "The settings the Instaaccess client gets. Each user gets the highest-priority profile that names one of their groups; everyone else gets the default."
+   "description": "The settings the Instaaccess client gets. Each user gets the highest-priority profile that names one of their groups; everyone else gets the default.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-ztna-client-profiles.webp",
+   "rowActions": [
+    "Edit profile",
+    "Duplicate",
+    "See who gets it"
+   ],
+   "addForm": {
+    "opener": "Add profile",
+    "title": "Add profile",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Contractors"
+     },
+     {
+      "label": "Description (optional)",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "Priority",
+      "kind": "text",
+      "required": false,
+      "placeholder": "200"
+     },
+     {
+      "label": "business",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "dept-sales",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "pst",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Other matches (optional)",
+      "kind": "long text",
+      "required": false,
+      "placeholder": "domain:example.com"
+     },
+     {
+      "label": "Send Connection and device checks",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send Always-on",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send Split tunnel",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send DNS",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send IP allocation",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send Notifications",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send Client access",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send Client version rollout",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send Remote access eligibility",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Send On-demand",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-ztna-client-profiles--add.webp"
+   }
   },
   {
    "route": "/sase/devices/support",
@@ -1635,7 +5514,10 @@
    ],
    "actions": [],
    "title": "Remote support",
-   "description": "Screen share with a user through both tunnels; nothing is opened on either network."
+   "description": "Screen share with a user through both tunnels; nothing is opened on either network.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-devices-support.webp"
   },
   {
    "route": "/sase/microsegmentation",
@@ -1661,7 +5543,10 @@
    ],
    "actions": [],
    "title": "Workload segmentation",
-   "description": "Agents beside your workloads enforce the mesh policies you set. They fetch a change on their next poll, within a minute."
+   "description": "Agents beside your workloads enforce the mesh policies you set. They fetch a change on their next poll, within a minute.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-microsegmentation.webp"
   },
   {
    "route": "/sase/networks/transit",
@@ -1683,7 +5568,13 @@
    ],
    "actions": [],
    "title": "Advanced routing",
-   "description": "1 relay · 1 online · 1 verified · shared by every organisation"
+   "description": "1 relay · 1 online · 1 verified · shared by every organisation",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-networks-transit.webp",
+   "rowActions": [
+    "Open this relay"
+   ]
   },
   {
    "route": "/sase/hosts/terminators",
@@ -1704,7 +5595,62 @@
    ],
    "actions": [],
    "title": "Advanced routing",
-   "description": "Where each application is hosted, and the address the gateway connects to for it."
+   "description": "Where each application is hosted, and the address the gateway connects to for it.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-hosts-terminators.webp",
+   "rowActions": [
+    "Open Set by the gateway",
+    "Drain Set by the gateway",
+    "Delete Set by the gateway"
+   ],
+   "addForm": {
+    "opener": "New route",
+    "title": "New route",
+    "fields": [
+     {
+      "label": "Service",
+      "kind": "choice",
+      "required": true
+     },
+     {
+      "label": "Router",
+      "kind": "choice",
+      "required": true,
+      "help": "The gateway that will dial this address."
+     },
+     {
+      "label": "Address",
+      "kind": "text",
+      "required": true,
+      "placeholder": "tcp:localhost:8080",
+      "help": "Scheme, host and port, e.g. tcp:10.0.0.5:443."
+     },
+     {
+      "label": "Binding",
+      "kind": "choice",
+      "required": true,
+      "help": "A gateway dials the address itself. This is the binding for a route you create by hand. The address scheme must match this binding — it is not inferred."
+     },
+     {
+      "label": "Cost",
+      "kind": "number",
+      "required": false,
+      "help": "Optional, 0–65535. Leave blank to let the platform default it."
+     },
+     {
+      "label": "Precedence",
+      "kind": "choice",
+      "required": false,
+      "help": "Ranked purely on cost."
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create route"
+    ],
+    "shot": "sase-hosts-terminators--add.webp"
+   }
   },
   {
    "route": "/sase/infrastructure",
@@ -1730,7 +5676,10 @@
    ],
    "actions": [],
    "title": "Telemetry",
-   "description": "Live gateways, the links between them, and the connections crossing them. Gateways and links: your organisation, its own gateways and the shared ones. Connections: every organisation. Gateways"
+   "description": "Live gateways, the links between them, and the connections crossing them. Gateways and links: your organisation, its own gateways and the shared ones. Connections: every organisation. Gateways",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-infrastructure.webp"
   },
   {
    "route": "/sase/metrics",
@@ -1748,7 +5697,10 @@
    ],
    "actions": [],
    "title": "Metrics",
-   "description": "Metrics are kept in VictoriaMetrics. When you are scoped to an organisation, every selector is rewritten on the server to that organisation before it reaches the metrics store; a super-admin with no organisation selected queries across all of them."
+   "description": "Metrics are kept in VictoriaMetrics. When you are scoped to an organisation, every selector is rewritten on the server to that organisation before it reaches the metrics store; a super-admin with no organisation selected queries across all of them.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-metrics.webp"
   },
   {
    "route": "/sase/observability/",
@@ -1758,7 +5710,10 @@
    "columns": [],
    "actions": [],
    "title": "Page not found",
-   "description": "There is no page at this address. It may have moved in the new menu. Go to the Overview or use Search (Ctrl K)."
+   "description": "There is no page at this address. It may have moved in the new menu. Go to the Overview or use Search (Ctrl K).",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-observability-.webp"
   },
   {
    "route": "/sase/events",
@@ -1797,7 +5752,17 @@
     "About this view"
    ],
    "title": "Log explorer",
-   "description": "Every sign-in and app access decision in your organisation, last 30 days."
+   "description": "Every sign-in and app access decision in your organisation, last 30 days.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-events.webp",
+   "rowActions": [
+    "View details",
+    "Show events for sd7zE6jDR",
+    "Mark as triaged",
+    "Mark as resolved",
+    "Copy event ID"
+   ]
   },
   {
    "route": "/sase/events/network",
@@ -1821,7 +5786,10 @@
    ],
    "actions": [],
    "title": "Network events",
-   "description": "The live state of every gateway, not an event log. It refreshes every 15 seconds. All networks"
+   "description": "The live state of every gateway, not an event log. It refreshes every 15 seconds. All networks",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-events-network.webp"
   },
   {
    "route": "/sase/sessions",
@@ -1834,7 +5802,7 @@
     "Audit log",
     "Authentication",
     "Browser access",
-    "Live sessions11",
+    "Live sessions8",
     "Ended",
     "Analytics",
     "Connections"
@@ -1861,7 +5829,14 @@
     "Export CSV"
    ],
    "title": "Sessions",
-   "description": "11 live sessions. MFA state per session; each can be revoked."
+   "description": "8 live sessions. MFA state per session; each can be revoked.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-sessions.webp",
+   "rowActions": [
+    "Open session",
+    "Revoke the session for admin"
+   ]
   },
   {
    "route": "/sase/access-log",
@@ -1893,7 +5868,10 @@
    ],
    "actions": [],
    "title": "Access Log",
-   "description": "Every connection decision the gateways made: who reached which app, and why."
+   "description": "Every connection decision the gateways made: who reached which app, and why.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-access-log.webp"
   },
   {
    "route": "/sase/casb/activity",
@@ -1928,7 +5906,9 @@
    ],
    "actions": [],
    "title": "Overview",
-   "description": "What needs your attention in your organisation, and how access is going today."
+   "description": "What needs your attention in your organisation, and how access is going today.",
+   "columnTips": {},
+   "actionTips": {}
   },
   {
    "route": "/sase/events/audit",
@@ -1962,7 +5942,16 @@
    ],
    "actions": [],
    "title": "Admin audit",
-   "description": "Showing the newest 1000 of 7894 records; Export includes all of them."
+   "description": "Showing the newest 1000 of 8145 records; Export includes all of them.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-events-audit.webp",
+   "rowActions": [
+    "View details",
+    "All changes to your organisation",
+    "Everything by admin",
+    "Copy record ID"
+   ]
   },
   {
    "route": "/sase/support/client",
@@ -1988,7 +5977,10 @@
     "Comment"
    ],
    "actions": [],
-   "title": "Client Feedback & Logs"
+   "title": "Client Feedback & Logs",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-support-client.webp"
   },
   {
    "route": "/sase/events/authentication",
@@ -2024,7 +6016,13 @@
    ],
    "actions": [],
    "title": "Authentication log",
-   "description": "No password, token or assertion is ever recorded."
+   "description": "No password, token or assertion is ever recorded.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-events-authentication.webp",
+   "rowActions": [
+    "Open sign-in"
+   ]
   },
   {
    "route": "/sase/events/browser-access",
@@ -2050,13 +6048,16 @@
    "columns": [],
    "actions": [],
    "title": "Browser access",
-   "description": "What the browser-access proxy recorded: requests, sessions and files moved."
+   "description": "What the browser-access proxy recorded: requests, sessions and files moved.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-events-browser-access.webp"
   },
   {
    "route": "/sase/api-sessions",
    "landed": "/sase/api-sessions",
    "tabs": [
-    "Live sessions11",
+    "Live sessions8",
     "Ended",
     "Analytics",
     "Connections"
@@ -2083,7 +6084,14 @@
     "Export CSV"
    ],
    "title": "Sessions",
-   "description": "11 live sessions. MFA state per session; each can be revoked."
+   "description": "8 live sessions. MFA state per session; each can be revoked.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-api-sessions.webp",
+   "rowActions": [
+    "Open session",
+    "Revoke the session for admin"
+   ]
   },
   {
    "route": "/sase/network-events",
@@ -2099,7 +6107,10 @@
    ],
    "actions": [],
    "title": "Network events",
-   "description": "The live state of every gateway, not an event log. It refreshes every 15 seconds. All networks"
+   "description": "The live state of every gateway, not an event log. It refreshes every 15 seconds. All networks",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-network-events.webp"
   },
   {
    "route": "/sase/org/settings",
@@ -2108,7 +6119,7 @@
     "Admins1",
     "Organisation",
     "Security policy",
-    "Recent changes22"
+    "Recent changes17"
    ],
    "sections": [
     {
@@ -2129,7 +6140,27 @@
     "Invite admin"
    ],
    "title": "Organisation settings",
-   "description": "The profile of your organisation, its sign-in rules for everyone, and what changed."
+   "description": "The profile of your organisation, its sign-in rules for everyone, and what changed.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-org-settings.webp",
+   "rowActions": [
+    "View details"
+   ],
+   "addForm": {
+    "opener": "Invite admin",
+    "title": "Invite admin",
+    "fields": [
+     {
+      "label": "EmailThe invitation goes here. They choose their own password when they accept.",
+      "kind": "email address",
+      "required": false,
+      "placeholder": "user@example.com"
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-org-settings--add.webp"
+   }
   },
   {
    "route": "/sase/platform-users",
@@ -2154,7 +6185,54 @@
     "New user"
    ],
    "title": "Admins & roles",
-   "description": "Everyone in this organisation, their console role, and pending invitations."
+   "description": "Everyone in this organisation, their console role, and pending invitations.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-platform-users.webp",
+   "rowActions": [
+    "Edit",
+    "Delete user@example.com"
+   ],
+   "addForm": {
+    "opener": "New user",
+    "title": "Add user",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "help": "Display name across the console — e.g. priya.sharma."
+     },
+     {
+      "label": "Sign-in email",
+      "kind": "email address",
+      "required": true,
+      "help": "The email address they sign in with."
+     },
+     {
+      "label": "Password",
+      "kind": "password",
+      "required": true,
+      "help": "Hand this to the user out-of-band; they should change it after first sign-in."
+     },
+     {
+      "label": "Organisation",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Role",
+      "kind": "choice",
+      "required": false,
+      "help": "An end user with no administrative access."
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create user"
+    ],
+    "shot": "sase-platform-users--add.webp"
+   }
   },
   {
    "route": "/sase/invitations",
@@ -2180,7 +6258,38 @@
     "New user"
    ],
    "title": "Invitations",
-   "description": "Everyone in this organisation, their console role, and pending invitations."
+   "description": "Everyone in this organisation, their console role, and pending invitations.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-invitations.webp",
+   "addForm": {
+    "opener": "New user",
+    "title": "Add user",
+    "fields": [
+     {
+      "label": "Email",
+      "kind": "email address",
+      "required": true,
+      "help": "The invitation goes here. They set their own name and password when they accept."
+     },
+     {
+      "label": "Organisation",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Role",
+      "kind": "choice",
+      "required": false,
+      "help": "An end user with no administrative access."
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Send invitation"
+    ],
+    "shot": "sase-invitations--add.webp"
+   }
   },
   {
    "route": "/sase/roles",
@@ -2204,7 +6313,73 @@
    ],
    "actions": [],
    "title": "Roles & permissions",
-   "description": "10 roles, 25 resources."
+   "description": "10 roles, 25 resources.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-roles.webp",
+   "rowActions": [
+    "Open permissions"
+   ],
+   "addForm": {
+    "opener": "New role",
+    "title": "New role",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "placeholder": "regional-security-lead",
+      "help": "Stored on a user's profile. Cannot match a built-in role name."
+     },
+     {
+      "label": "Description",
+      "kind": "text",
+      "required": false,
+      "help": "What this role is for, in an operator's words."
+     },
+     {
+      "label": "Filter permissions",
+      "kind": "text",
+      "required": false,
+      "placeholder": "Filter permissions…"
+     },
+     {
+      "label": "Granted only",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "View, across everything shown",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Add, across everything shown",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Edit, across everything shown",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Delete, across everything shown",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Manage, across everything shown",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create role"
+    ],
+    "shot": "sase-roles--add.webp"
+   }
   },
   {
    "route": "/sase/alerts/overview",
@@ -2241,7 +6416,10 @@
    ],
    "actions": [],
    "title": "Overview",
-   "description": "Alarms at a glance: what is open now, how alarms are set up, and how many fired each day."
+   "description": "Alarms at a glance: what is open now, how alarms are set up, and how many fired each day.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-alerts-overview.webp"
   },
   {
    "route": "/sase/alerts/rules",
@@ -2265,7 +6443,109 @@
    ],
    "actions": [],
    "title": "Alert rules",
-   "description": "33 RULES · 33 ENABLED"
+   "description": "33 RULES · 33 ENABLED",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-alerts-rules.webp",
+   "rowActions": [
+    "Edit this rule",
+    "Disable",
+    "Delete this rule"
+   ],
+   "addForm": {
+    "opener": "New rule",
+    "title": "New alert rule",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Kind",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Metric",
+      "kind": "choice",
+      "required": true
+     },
+     {
+      "label": "Operator",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Threshold",
+      "kind": "number",
+      "required": true
+     },
+     {
+      "label": "Clear threshold",
+      "kind": "number",
+      "required": false,
+      "help": "The value the metric must return to before the alert recovers. Empty: the threshold itself."
+     },
+     {
+      "label": "Must persist (seconds)",
+      "kind": "number",
+      "required": false,
+      "help": "A blip shorter than this does not fire."
+     },
+     {
+      "label": "Severity",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Remind every (seconds)",
+      "kind": "number",
+      "required": false,
+      "help": "0: no reminders while the alert stays firing."
+     },
+     {
+      "label": "web",
+      "kind": "on/off",
+      "required": false,
+      "help": "The in-app feed and the Alert records page."
+     },
+     {
+      "label": "email",
+      "kind": "on/off",
+      "required": false,
+      "help": "The organisation's admins and the receivers' addresses, through the organisation's SMTP."
+     },
+     {
+      "label": "webhook",
+      "kind": "on/off",
+      "required": false,
+      "help": "The receivers' webhooks."
+     },
+     {
+      "label": "ticket",
+      "kind": "on/off",
+      "required": false,
+      "help": "One ticket for each alert, in the ServiceNow or Jira connected on the Integrations page. Its recovery adds a note."
+     },
+     {
+      "label": "Template",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Enabled",
+      "kind": "on/off",
+      "required": false,
+      "help": "A disabled rule is kept but never evaluated."
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create rule"
+    ],
+    "shot": "sase-alerts-rules--add.webp"
+   }
   },
   {
    "route": "/sase/alerts",
@@ -2291,7 +6571,17 @@
    ],
    "actions": [],
    "title": "Alerts",
-   "description": "Detections on private access, worst and newest first."
+   "description": "Detections on private access, worst and newest first.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-alerts.webp",
+   "rowActions": [
+    "Open alert",
+    "Mark triaged",
+    "Escalate",
+    "Resolve…",
+    "Copy alert ID"
+   ]
   },
   {
    "route": "/sase/alerts/receivers",
@@ -2313,7 +6603,47 @@
    ],
    "actions": [],
    "title": "Receivers",
-   "description": "A receiver is a person or endpoint an alarm reaches: an e-mail address, a webhook, a subscription group (everyone on its mailing lists), or several of them. A rule names its receivers; the organisation's notification preferences decide whether the channel is open at all. Send a test before relying on one."
+   "description": "A receiver is a person or endpoint an alarm reaches: an e-mail address, a webhook, a subscription group (everyone on its mailing lists), or several of them. A rule names its receivers; the organisation's notification preferences decide whether the channel is open at all. Send a test before relying on one.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-alerts-receivers.webp",
+   "addForm": {
+    "opener": "New receiver",
+    "title": "New receiver",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "E-mail",
+      "kind": "email address",
+      "required": false
+     },
+     {
+      "label": "Webhook URL",
+      "kind": "text",
+      "required": false,
+      "placeholder": "https://…"
+     },
+     {
+      "label": "Subscription group",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Enabled",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save receiver"
+    ],
+    "shot": "sase-alerts-receivers--add.webp"
+   }
   },
   {
    "route": "/sase/alerts/templates",
@@ -2332,7 +6662,40 @@
    ],
    "actions": [],
    "title": "Templates",
-   "description": "The wording of an alarm notification: a subject and a body with placeholders, {{rule}}, {{severity}}, {{message}}, {{metric}}, {{value}}, {{threshold}}, {{statusLabel}}, {{time}}, {{organisation}}, {{labels.<name>}}. A rule names its template; with none it uses the default wording."
+   "description": "The wording of an alarm notification: a subject and a body with placeholders, {{rule}}, {{severity}}, {{message}}, {{metric}}, {{value}}, {{threshold}}, {{statusLabel}}, {{time}}, {{organisation}}, {{labels.<name>}}. A rule names its template; with none it uses the default wording.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-alerts-templates.webp",
+   "rowActions": [
+    "Edit template",
+    "Delete template"
+   ],
+   "addForm": {
+    "opener": "New template",
+    "title": "New template",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Subject",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Body (HTML allowed)",
+      "kind": "long text",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save template"
+    ],
+    "shot": "sase-alerts-templates--add.webp"
+   }
   },
   {
    "route": "/sase/alerts/receipts",
@@ -2354,7 +6717,10 @@
    ],
    "actions": [],
    "title": "Receipts",
-   "description": "Every time an alarm was delivered, or not: the channel, who it went to, and why a delivery failed or was held back (quiet hours, a channel switched off in the notification preferences)."
+   "description": "Every time an alarm was delivered, or not: the channel, who it went to, and why a delivery failed or was held back (quiet hours, a channel switched off in the notification preferences).",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-alerts-receipts.webp"
   },
   {
    "route": "/sase/alerts/preferences",
@@ -2370,7 +6736,10 @@
     "Visible"
    ],
    "actions": [],
-   "title": "Notification preferences"
+   "title": "Notification preferences",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-alerts-preferences.webp"
   },
   {
    "route": "/sase/admin/integrations",
@@ -2389,7 +6758,10 @@
    ],
    "actions": [],
    "title": "Integrations",
-   "description": "Every third-party service connected to this organisation, and where each is set up."
+   "description": "Every third-party service connected to this organisation, and where each is set up.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-integrations.webp"
   },
   {
    "route": "/sase/org/notifications",
@@ -2425,7 +6797,33 @@
    ],
    "actions": [],
    "title": "Notifications & integrations",
-   "description": "One alert goes to every channel set here. Passwords and signing secrets are never shown again after you save them."
+   "description": "One alert goes to every channel set here. Passwords and signing secrets are never shown again after you save them.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-org-notifications.webp",
+   "addForm": {
+    "opener": "Add channel",
+    "title": "Add channel",
+    "fields": [
+     {
+      "label": "Channel",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Slack webhook URL",
+      "kind": "text",
+      "required": false,
+      "placeholder": "https://hooks.slack.com/services/…",
+      "help": "The address Slack gives you when you add an incoming webhook to a channel."
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Add channel"
+    ],
+    "shot": "sase-org-notifications--add.webp"
+   }
   },
   {
    "route": "/sase/admin/integration",
@@ -2453,7 +6851,36 @@
    "columns": [],
    "actions": [],
    "title": "Integrations",
-   "description": "Connect API access, SIEM log export, alert channels and external risk feeds."
+   "description": "Connect API access, SIEM log export, alert channels and external risk feeds.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-integration.webp",
+   "addForm": {
+    "opener": "Create API key",
+    "title": "Create API key",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false,
+      "placeholder": "For example, terraform-ci"
+     },
+     {
+      "label": "Description (optional)",
+      "kind": "long text",
+      "required": false,
+      "placeholder": "What uses this key"
+     },
+     {
+      "label": "Allow any source address",
+      "kind": "on/off",
+      "required": false,
+      "help": "Only for keys used from places with changing addresses. A leaked key then works from anywhere."
+     }
+    ],
+    "buttons": [],
+    "shot": "sase-admin-integration--add.webp"
+   }
   },
   {
    "route": "/sase/integrations/chat",
@@ -2468,7 +6895,10 @@
    "columns": [],
    "actions": [],
    "title": "Slack and Teams",
-   "description": "People ask for access to an app from a chat, and approvers decide there."
+   "description": "People ask for access to an app from a chat, and approvers decide there.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-integrations-chat.webp"
   },
   {
    "route": "/sase/admin/siem-export",
@@ -2509,7 +6939,61 @@
    ],
    "actions": [],
    "title": "SIEM export",
-   "description": "Where security events are sent; changes apply at once and missed events are resent."
+   "description": "Where security events are sent; changes apply at once and missed events are resent.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-siem-export.webp",
+   "addForm": {
+    "opener": "Add destination",
+    "title": "Add SIEM destination",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true
+     },
+     {
+      "label": "Kind",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Send events",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Event types (comma-separated; blank for every type)",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "HEC URL",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "HEC token",
+      "kind": "password",
+      "required": false
+     },
+     {
+      "label": "Index",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Source type",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Save",
+     "Cancel"
+    ],
+    "shot": "sase-admin-siem-export--add.webp"
+   }
   },
   {
    "route": "/sase/integrations/device-connectors",
@@ -2534,7 +7018,13 @@
    ],
    "actions": [],
    "title": "MDM and EDR",
-   "description": "The MDM, EDR and directory products devices sync from, and the signals sent back."
+   "description": "The MDM, EDR and directory products devices sync from, and the signals sent back.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-integrations-device-connectors.webp",
+   "rowActions": [
+    "Connect"
+   ]
   },
   {
    "route": "/sase/integrations/edge-enforcement",
@@ -2544,7 +7034,10 @@
    "columns": [],
    "actions": [],
    "title": "Firewalls",
-   "description": "FortiGate and PAN-OS in front of an app let only the connectors reach it."
+   "description": "FortiGate and PAN-OS in front of an app let only the connectors reach it.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-integrations-edge-enforcement.webp"
   },
   {
    "route": "/sase/integrations/vaults",
@@ -2564,7 +7057,56 @@
    ],
    "actions": [],
    "title": "External vaults",
-   "description": "CyberArk, AWS Secrets Manager and Azure Key Vault hold the passwords privileged consoles sign in with."
+   "description": "CyberArk, AWS Secrets Manager and Azure Key Vault hold the passwords privileged consoles sign in with.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-integrations-vaults.webp",
+   "addForm": {
+    "opener": "Add a vault",
+    "title": "Add a vault",
+    "fields": [
+     {
+      "label": "Connection name (lower-case, digits, dashes)",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Vault",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "CCP address (https)",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Application id",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Client certificate (PEM), optional",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "CA certificates (PEM), optional",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "Client certificate private key (PEM), if the CCP authenticates by certificate",
+      "kind": "password",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save"
+    ],
+    "shot": "sase-integrations-vaults--add.webp"
+   }
   },
   {
    "route": "/sase/integrations/cloud",
@@ -2582,7 +7124,43 @@
    ],
    "actions": [],
    "title": "Cloud accounts",
-   "description": "AWS, Azure and GCP accounts whose resources Discovery lists as apps to protect."
+   "description": "AWS, Azure and GCP accounts whose resources Discovery lists as apps to protect.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-integrations-cloud.webp",
+   "addForm": {
+    "opener": "Add source",
+    "title": "Add an inventory source",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": false,
+      "placeholder": "aws-prod-mumbai"
+     },
+     {
+      "label": "Account and scope",
+      "kind": "text",
+      "required": false,
+      "placeholder": "aws://account=prod&region=ap-south-1"
+     },
+     {
+      "label": "Include public addresses",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Read every (hours, -1 by hand only)",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save inventory source"
+    ],
+    "shot": "sase-integrations-cloud--add.webp"
+   }
   },
   {
    "route": "/sase/integrations/idp-apps",
@@ -2601,7 +7179,13 @@
    ],
    "actions": [],
    "title": "Identity provider apps",
-   "description": "Okta and Ping: the apps your identity provider already signs people in to, offered to Discovery."
+   "description": "Okta and Ping: the apps your identity provider already signs people in to, offered to Discovery.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-integrations-idp-apps.webp",
+   "rowActions": [
+    "Read Entra ID apps"
+   ]
   },
   {
    "route": "/sase/auth/sms",
@@ -2633,7 +7217,42 @@
     "Send a test SMS"
    ],
    "title": "SMS delivery",
-   "description": "One-time sign-in codes are sent by SMS through these gateways. Platform fallback gateway: not configured."
+   "description": "One-time sign-in codes are sent by SMS through these gateways. Platform fallback gateway: not configured.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-auth-sms.webp",
+   "addForm": {
+    "opener": "Add gateway",
+    "title": "Add gateway",
+    "fields": [
+     {
+      "label": "Name (gw1)",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Address (gw1)",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Token (gw1)",
+      "kind": "password",
+      "required": false,
+      "placeholder": "leave blank to keep"
+     },
+     {
+      "label": "Enabled",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Save"
+    ],
+    "shot": "sase-auth-sms--add.webp"
+   }
   },
   {
    "route": "/sase/api-keys",
@@ -2656,7 +7275,55 @@
     "Actions"
    ],
    "actions": [],
-   "title": "API keys"
+   "title": "API keys",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-api-keys.webp",
+   "addForm": {
+    "opener": "New API key",
+    "title": "New API key",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "help": "How this key is identified in the list and in audit events."
+     },
+     {
+      "label": "Description",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Expires in (days)",
+      "kind": "number",
+      "required": false,
+      "help": "Leave empty for the 90-day default. Every key expires; create a new one before it does."
+     },
+     {
+      "label": "Allowed source IPs",
+      "kind": "long text",
+      "required": false,
+      "placeholder": "203.0.113.9\n10.0.0.0/8",
+      "help": "CIDRs or IPs, one per line or comma-separated. A request from any other address is rejected."
+     },
+     {
+      "label": "Allow any source address",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Service principal",
+      "kind": "on/off",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create"
+    ],
+    "shot": "sase-api-keys--add.webp"
+   }
   },
   {
    "route": "/sase/api-docs",
@@ -2895,7 +7562,10 @@
    ],
    "actions": [],
    "title": "API reference",
-   "description": "These aren't in the published specification and may change between releases. They need the same session and roles as anything else."
+   "description": "These aren't in the published specification and may change between releases. They need the same session and roles as anything else.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-api-docs.webp"
   },
   {
    "route": "/sase/domains",
@@ -2909,11 +7579,34 @@
    "columns": [
     "Domain",
     "Ownership record (DNS TXT)",
-    "Actions"
+    "Actions",
+    "Publish this TXT record",
+    "Waiting since",
+    "Last check"
    ],
    "actions": [],
    "title": "Domains",
-   "description": "A user signing in with user@acme.com is routed to the organisation that owns acme.com. To add a domain you prove you own it: publish the TXT record shown when adding it in that domain's DNS. Keep the record in place."
+   "description": "A user signing in with user@example.com is routed to the organisation that owns acme.com. To add a domain you prove you own it: publish the TXT record shown when adding it in that domain's DNS. Keep the record in place.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-domains.webp",
+   "addForm": {
+    "opener": "+ Add domain",
+    "title": "Add domain",
+    "fields": [
+     {
+      "label": "Domain",
+      "kind": "text",
+      "required": true,
+      "placeholder": "acme.com"
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Add domain"
+    ],
+    "shot": "sase-domains--add.webp"
+   }
   },
   {
    "route": "/sase/client-deployment",
@@ -2948,7 +7641,10 @@
    "columns": [],
    "actions": [],
    "title": "Client deployment",
-   "description": "Build the installer, get the gateway, and give your network team and contractors what they need."
+   "description": "Build the installer, get the gateway, and give your network team and contractors what they need.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-client-deployment.webp"
   },
   {
    "route": "/sase/admin/user-prompts",
@@ -2974,7 +7670,10 @@
    ],
    "columns": [],
    "actions": [],
-   "title": "User prompts"
+   "title": "User prompts",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-user-prompts.webp"
   },
   {
    "route": "/sase/help/codes",
@@ -2996,7 +7695,10 @@
    ],
    "actions": [],
    "title": "Messages and error codes",
-   "description": "What each message or code means, and what to do. Search by code or words."
+   "description": "What each message or code means, and what to do. Search by code or words.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-help-codes.webp"
   },
   {
    "route": "/sase/admin/licenses",
@@ -3005,10 +7707,10 @@
     "Licences",
     "Subscription",
     "Licence assignment",
-    "Licensed 0",
+    "Licensed 1",
     "Unlicensed 0",
     "Expired 0",
-    "All 2"
+    "All 3"
    ],
    "sections": [
     {
@@ -3048,7 +7750,14 @@
    ],
    "actions": [],
    "title": "Licences",
-   "description": "Your plan, its ZTNA seats, and who may connect through the client."
+   "description": "Your plan, its ZTNA seats, and who may connect through the client.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-licenses.webp",
+   "rowActions": [
+    "View details",
+    "Set an end date"
+   ]
   },
   {
    "route": "/sase/admin/subscription",
@@ -3091,7 +7800,36 @@
     "API requests"
    ],
    "actions": [],
-   "title": "Subscription"
+   "title": "Subscription",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-subscription.webp",
+   "addForm": {
+    "opener": "Add a module or function",
+    "title": "Add a module or function",
+    "fields": [
+     {
+      "label": "Add",
+      "kind": "choice",
+      "required": false
+     },
+     {
+      "label": "Note (optional)",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "Reply to (optional)",
+      "kind": "email address",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Send request"
+    ],
+    "shot": "sase-admin-subscription--add.webp"
+   }
   },
   {
    "route": "/sase/identity/license-assignment",
@@ -3112,7 +7850,14 @@
    ],
    "actions": [],
    "title": "Licence assignment",
-   "description": "Who may connect remotely. No seat limit set, Standard plan. Settings › Licences"
+   "description": "Who may connect remotely. No seat limit set, Standard plan. Settings › Licences",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-identity-license-assignment.webp",
+   "rowActions": [
+    "Assign with an expiry date",
+    "Revoke remote access"
+   ]
   },
   {
    "route": "/sase/admin/compliance-report",
@@ -3155,7 +7900,10 @@
    ],
    "actions": [],
    "title": "Compliance report",
-   "description": "Audit evidence for SOC 2 and ISO 27001 · 30 report types · 917 audit event kinds"
+   "description": "Audit evidence for SOC 2 and ISO 27001 · 30 report types · 917 audit event kinds",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-compliance-report.webp"
   },
   {
    "route": "/sase/admin/overview",
@@ -3199,7 +7947,10 @@
     "State"
    ],
    "actions": [],
-   "title": "Platform overview"
+   "title": "Platform overview",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-overview.webp"
   },
   {
    "route": "/sase/tenants",
@@ -3222,7 +7973,138 @@
     "Actions"
    ],
    "actions": [],
-   "title": "Organisations"
+   "title": "Organisations",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-tenants.webp",
+   "rowActions": [
+    "Suspend",
+    "Delete organisation…"
+   ],
+   "addForm": {
+    "opener": "+ New organisation",
+    "title": "New organisation",
+    "fields": [
+     {
+      "label": "Name",
+      "kind": "text",
+      "required": true,
+      "help": "Shown everywhere the organisation appears."
+     },
+     {
+      "label": "Description",
+      "kind": "long text",
+      "required": false
+     },
+     {
+      "label": "Contact email",
+      "kind": "email address",
+      "required": false,
+      "placeholder": "user@example.com"
+     },
+     {
+      "label": "Plan",
+      "kind": "choice",
+      "required": false,
+      "help": "Sets the modules this organisation can use, which the switches can only narrow, and its API rate."
+     },
+     {
+      "label": "Support tier",
+      "kind": "text",
+      "required": false,
+      "help": "The support plan agreed with this organisation. A tier named in What is sold sets where its requests sit in the platform's queue and when a response is due; any other name is only a label."
+     },
+     {
+      "label": "Home region",
+      "kind": "text",
+      "required": false,
+      "placeholder": "in",
+      "help": "Recorded only — traffic and data are not routed by it yet. Use a region code: ae, au, br, ca, ch, de, eu, in, jp, sa, sg, uk, us, za."
+     },
+     {
+      "label": "Data residency",
+      "kind": "text",
+      "required": false,
+      "placeholder": "in",
+      "help": "This deployment is not pinned to a region, so residency is recorded but not enforced. Use a region code: ae, au, br, ca, ch, de, eu, in, jp, sa, sg, uk, us, za."
+     },
+     {
+      "label": "ZTNA",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Default organisation",
+      "kind": "on/off",
+      "required": false
+     },
+     {
+      "label": "Street",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "City",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "State / region",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Postal code",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Country",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Phone",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Identities",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "Applications",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "Policies",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "Authenticators",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "Web bandwidth (Mbps)",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "Storage (GB)",
+      "kind": "number",
+      "required": false
+     }
+    ],
+    "buttons": [
+     "Cancel",
+     "Create organisation"
+    ],
+    "shot": "sase-tenants--add.webp"
+   }
   },
   {
    "route": "/sase/admin/tenant-requests",
@@ -3242,7 +8124,10 @@
    ],
    "actions": [],
    "title": "Organisation requests",
-   "description": "5 sign-ups, 0 pending."
+   "description": "5 sign-ups, 0 pending.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-tenant-requests.webp"
   },
   {
    "route": "/sase/admin/msp",
@@ -3260,7 +8145,10 @@
    ],
    "actions": [],
    "title": "MSP",
-   "description": "An MSP is an organisation that manages other customer organisations. The hierarchy is one level deep and enforced by the platform: a parent must be flagged MSP and cannot itself have a parent."
+   "description": "An MSP is an organisation that manages other customer organisations. The hierarchy is one level deep and enforced by the platform: a parent must be flagged MSP and cannot itself have a parent.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-msp.webp"
   },
   {
    "route": "/sase/administration",
@@ -3291,7 +8179,10 @@
     "Entity"
    ],
    "actions": [],
-   "title": "Platform settings"
+   "title": "Platform settings",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-administration.webp"
   },
   {
    "route": "/sase/admin/email",
@@ -3312,7 +8203,10 @@
    "columns": [],
    "actions": [],
    "title": "Email",
-   "description": "Invitations, password resets and verification mail all send through this configuration. The stored config wins over the SMTP_* environment; disable it here to stop all outbound mail. The password is write-only — leaving it blank keeps the stored one."
+   "description": "Invitations, password resets and verification mail all send through this configuration. The stored config wins over the SMTP_* environment; disable it here to stop all outbound mail. The password is write-only — leaving it blank keeps the stored one.",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-admin-email.webp"
   },
   {
    "route": "/sase/admin/permission",
@@ -3333,7 +8227,16 @@
    ],
    "actions": [],
    "title": "Permission",
-   "description": "The platform checks access on every request; this matrix shows what each role may do. Built-in roles cannot be changed; custom roles can."
+   "description": "The platform checks access on every request; this matrix shows what each role may do. Built-in roles cannot be changed; custom roles can.",
+   "columnTips": {
+    "View": "See the resource and its detail.",
+    "Add": "Create new ones.",
+    "Edit": "Change existing ones.",
+    "Delete": "Remove them.",
+    "Manage": "Full control — add, edit and delete together."
+   },
+   "actionTips": {},
+   "shot": "sase-admin-permission.webp"
   },
   {
    "route": "/sase/staged-enables",
@@ -3358,7 +8261,14 @@
    ],
    "actions": [],
    "title": "Deployments",
-   "description": "5 DEPLOYMENTS · 1 LIVE"
+   "description": "5 DEPLOYMENTS · 1 LIVE",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-staged-enables.webp",
+   "rowActions": [
+    "Open this deployment",
+    "Edit this deployment"
+   ]
   },
   {
    "route": "/sase/staged-enable",
@@ -3383,7 +8293,14 @@
    ],
    "actions": [],
    "title": "Deployments",
-   "description": "5 DEPLOYMENTS · 1 LIVE"
+   "description": "5 DEPLOYMENTS · 1 LIVE",
+   "columnTips": {},
+   "actionTips": {},
+   "shot": "sase-staged-enable.webp",
+   "rowActions": [
+    "Open this deployment",
+    "Edit this deployment"
+   ]
   }
  ]
 }
