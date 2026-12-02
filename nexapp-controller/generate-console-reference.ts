@@ -63,6 +63,7 @@ import { adminGuide } from './guide-admin.ts';
 import { ipamGuide } from './guide-ipam.ts';
 import { topologyGuide } from './guide-topology.ts';
 import { settingsGuide } from './guide-settings.ts';
+import { configCompareGuide } from './guide-config-compare.ts';
 import { CURATED, COMMON_NOTES } from './console-descriptions.ts';
 import { APP_ROOT, CONTROLLER, KB, OUT, URL_BASE, requireController } from './config.ts';
 import { unescapedMdx } from './mdx.ts';
@@ -599,6 +600,7 @@ async function extrasFor(route: string | undefined): Promise<string> {
   if (route === '/firmware') return firmwareExtras();
   if (route === '/vpn') return vpnGuide();
   if (route === '/templates') return templatesGuide();
+  if (route === '/config-compare') return configCompareGuide();
   if (route === '/devices') return devicesGuide();
   // Administration: fields read from each form, guidance from admin-notes.ts.
   const admin = route

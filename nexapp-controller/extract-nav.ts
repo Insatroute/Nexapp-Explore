@@ -137,6 +137,11 @@ export async function navComments(): Promise<Map<string, string>> {
     const text = buf.join(' ').replace(/\s+/g, ' ').trim();
     buf = [];
     if (!label || text.length <= 55) return;
+    // A note that opens with an icon name in backticks ("`copy`, two
+    // overlapping documents…") explains the menu ICON to the next maintainer,
+    // not why the page sits where it does -- printed as "Why it sits here" it
+    // read as a garbled sentence on Config Compare and Path Labels.
+    if (/^`[\w-]+`[,:]/.test(text)) return;
     const prev = out.get(label);
     out.set(label, prev ? `${prev} ${text}` : text);
   };

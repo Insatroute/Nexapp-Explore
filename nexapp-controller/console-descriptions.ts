@@ -952,6 +952,18 @@ export const CURATED: Record<string, CuratedDescription> = {
         "Removes a check definition. The health metric it produced stops being collected, so anything on a device that depended on it goes quiet rather than turning red.",
     },
 },
+  "/config-compare": {
+    text:
+      "Checks what has changed on a router. Pull its running configuration over SSH, keep one pull as a reference (a baseline, or the state before a change), and compare a later pull against it line by line.\n\nNothing here changes the router: a pull only reads it, and saved configs and history are kept on the controller.",
+    from:
+      "pages/ConfigCompare.jsx \u2014 pull, save and compare handlers, the Baseline / Pre-change / Post-change presets, and the Saved configs and History lists",
+    notes: {
+      "Edit config snapshot":
+        "This is **Save config**: it stores the pulled text under a name for later comparison. It does not change the router.",
+      "Delete saved config":
+        "Removes the stored copy only. The router and anything already compared are unaffected; it cannot be undone.",
+    },
+},
   "/firmware": {
     text:
       "Firmware in three parts: the CATEGORIES that group images, the BUILDS themselves with their version and OS identifier, and the UPGRADE batches that push a build to devices and report how far each one got.\n\nA build belongs to a category and targets an OS identifier, which is what stops an image being offered to hardware it does not fit.",

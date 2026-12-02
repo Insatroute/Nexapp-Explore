@@ -22,6 +22,11 @@
  * ------------------------------------------------------------------------- */
 
 :root {
+  /* Monospace: the controller's stack rather than a webfont, so a command or
+     method name looks the same here as in the console beside it. */
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono',
+    'Cascadia Mono', Menlo, Consolas, monospace;
+
   /* The reading surface is white; the sidebar is not.
    *
    * Fumadocs' neutral preset puts the page on #f5f5f5 and the sidebar on
