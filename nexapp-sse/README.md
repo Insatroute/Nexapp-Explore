@@ -38,3 +38,21 @@ npm run sse:capture                              # -> nexapp-sse/console-manifes
 ```
 
 The manifest is committed, so a build needs the source tree but no console and no credentials.
+
+## Never out of date
+
+`scripts/refresh-sse.sh`, from cron on the knowledge-base host, keeps it current:
+
+```
+*/30 * * * * cd /path/to/Nexapp-Explore && KB_SSE_ENV=/etc/nexapp-kb/sse.env bash scripts/refresh-sse.sh >> refresh-sse.log 2>&1
+```
+
+Each run pulls this repo and the Nexapp SSE checkout, re-reads the console (when
+`KB_SSE_URL`, `KB_SSE_USER` and `KB_SSE_PASSWORD_FILE` are set; a failed read keeps the
+last good capture), and stops when neither changed. Otherwise it regenerates and hands over
+to `scripts/publish.sh`, which builds every handbook, checks every link, and refuses to
+publish one that came out nearly empty. A screen added to the console since the last
+capture is marked "Not read from the console yet" and named in the generator's output.
+
+Without the Nexapp SSE source the generator skips this handbook (and leaves its pages as
+they were) instead of failing the build for the other two.

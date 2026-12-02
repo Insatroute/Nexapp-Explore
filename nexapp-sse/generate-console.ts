@@ -17,7 +17,8 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { CONSOLE, GUIDES, MANIFEST, OUT, SSE, URL_BASE } from './config.ts';
+import { CONSOLE, GUIDES, MANIFEST, NAV_FILE, OUT, SSE, URL_BASE } from './config.ts';
+import { access } from 'node:fs/promises';
 import { readNav, whoSees, type NavEntry } from './nav.ts';
 import type { PageCapture } from './crawl-console.ts';
 
@@ -70,6 +71,8 @@ function screenBody(e: NavEntry, cap: PageCapture | undefined, byRoute: Map<stri
       '',
     );
   }
+  // A screen the menu has but the last capture did not read: a new screen since the capture.
+  if (!cap) L.push('<Callout type="info" title="Not read from the console yet">This screen is in the menu but was added after the last capture; the next refresh (scripts/refresh-sse.sh) fills it in.</Callout>', '');
   if (cap?.error) L.push(`<Callout type="info">The screen could not be read on ${esc(cap.error.split(':')[0])}; it is listed from the menu only.</Callout>`, '');
   if (cap && cap.landed !== e.route && !cap.error) L.push(`Opening it shows \`${cap.landed}\`.`, '');
 
@@ -164,6 +167,15 @@ async function guidePages(dir: string): Promise<{ slug: string; title: string }[
 }
 
 async function main() {
+  // A machine without the Nexapp SSE checkout skips this handbook rather than failing the
+  // whole build, and leaves the pages it has alone; scripts/publish.sh refuses to publish a
+  // handbook that came out nearly empty, so a missing source never replaces a live one.
+  try {
+    await access(NAV_FILE);
+  } catch {
+    console.warn(`sse handbook: SKIPPED — the Nexapp SSE source is not at ${SSE} (set NXS_SRC). content/sse left as it was.`);
+    return;
+  }
   const nav = await readNav();
   const man = await readManifest();
   const byRoute = new Map(man.pages.map((p) => [p.route, p]));
@@ -250,6 +262,8 @@ async function main() {
   await writeFile(path.join(OUT, 'index.mdx'), F.join('\n'));
   await writeFile(path.join(OUT, 'meta.json'), JSON.stringify({ title: 'Nexapp SSE', root: true, pages: ['index', 'guides', ...groupDirs] }, null, 2) + '\n');
 
+  const uncaptured = nav.flatMap((g) => g.entries).filter((e) => !byRoute.has(e.route)).map((e) => e.route);
+  if (uncaptured.length) console.log(`  ${uncaptured.length} screen(s) added since the last capture (run sse:capture): ${uncaptured.join(', ')}`);
   console.log(`sse handbook: ${total} screens (${grounded} described, ${gaps.length} gaps), ${guides.length} guides, messages page -> ${path.relative(process.cwd(), OUT)}`);
   if (gaps.length) {
     console.log(`  screens with no "?" text in the console yet:`);

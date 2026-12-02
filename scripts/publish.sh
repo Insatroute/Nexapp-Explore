@@ -47,6 +47,7 @@ npm run --silent build
 say "2/3 what is in the bundle"
 DOCS=$(find out/docs -name index.html 2>/dev/null | wc -l | tr -d ' ')
 CTRL=$(find out/controller -name index.html 2>/dev/null | wc -l | tr -d ' ')
+SSE=$(find out/sse -name index.html 2>/dev/null | wc -l | tr -d ' ')
 TOTAL=$(find out -name index.html | wc -l | tr -d ' ')
 printf '  SDWAN Lite  /docs        %4s pages\n' "$DOCS"
 printf '  Controller  /controller  %4s pages\n' "$CTRL"
@@ -57,6 +58,7 @@ printf '  total                    %4s pages (%s)\n' "$TOTAL" "$(du -sh out | cu
 THIN=""
 [[ "$DOCS" -lt 5 ]] && THIN="SDWAN Lite (/docs)"
 [[ "$CTRL" -lt 5 ]] && THIN="${THIN:+$THIN and }Nexapp Controller (/controller)"
+[[ "$SSE" -lt 5 ]] && THIN="${THIN:+$THIN and }Nexapp SSE (/sse)"
 if [[ -n "$THIN" && "$ALLOW_PARTIAL" != "1" ]]; then
   echo
   echo "  REFUSING TO PUBLISH: $THIN generated almost nothing." >&2

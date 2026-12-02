@@ -17,16 +17,19 @@
 export const CONTROLLER_TAG = 'controller';
 export const CONTROLLER_API_TAG = 'controller-api';
 export const DOCS_TAG = 'sdwan-lite';
+export const SSE_TAG = 'sse';
 
 export const SEARCH_TAGS = [
   { value: CONTROLLER_TAG, label: 'Handbook' },
   { value: CONTROLLER_API_TAG, label: 'API reference' },
   { value: DOCS_TAG, label: 'SDWAN Lite' },
+  { value: SSE_TAG, label: 'Nexapp SSE' },
 ] as const;
 
 /** Which part of the index a page belongs to, from its URL. */
 export function tagForPath(pathname: string): string {
   if (pathname.startsWith('/docs')) return DOCS_TAG;
+  if (pathname.startsWith('/sse')) return SSE_TAG;
   if (pathname.startsWith('/controller/api')) return CONTROLLER_API_TAG;
   return CONTROLLER_TAG;
 }

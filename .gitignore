@@ -34,3 +34,8 @@ content/sse/
 .serve/
 .crawl.log
 .serve-sse-dev.log
+.refresh-sse.lock
+.refresh-sse.state
+.refresh-sse-capture.log
+refresh-sse.log
+nexapp-sse/.console-manifest.last.json
