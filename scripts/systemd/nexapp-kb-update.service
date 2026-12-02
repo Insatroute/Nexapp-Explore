@@ -1,0 +1,18 @@
+# Rebuild and publish the knowledge base when Nexapp-Explore or the Nexapp TrustIQ console source has new commits.
+# Install (as the user that owns the checkouts):  see scripts/systemd/README.md
+[Unit]
+Description=Nexapp knowledge base: rebuild and publish on new code
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# the checkout of Nexapp-Explore; Nexapp-TrustIQ-NAC sits beside it (or set TRUSTIQ_REPO)
+WorkingDirectory=%h/Nexapp-Explore
+Environment=KB_HOST=
+Environment=KB_REMOTE_DIR=~/kb
+Environment=SHOTS=1
+# the address readers open the knowledge base at, e.g. https://kb.example.com/kb (makes the TrustIQ change feed's links absolute)
+Environment=KB_PUBLIC_URL=
+ExecStart=%h/Nexapp-Explore/scripts/auto-update.sh
+Nice=10

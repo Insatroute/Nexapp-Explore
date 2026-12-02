@@ -24,6 +24,12 @@ controller-openapi/
 content/docs/
 content/controller/
 content/sse/
+content/trustiq/
+# The Nexapp TrustIQ console's export (trustiq/sync.ts writes it from the console source on every build)
+trustiq-manifest.json
+# its API description and the per-group specs the API reference is built from (trustiq/generate-api.ts)
+trustiq-openapi.json
+trustiq-openapi/
 
 # Never commit console credentials — the crawler reads KB_USER / KB_PASSWORD
 # from the environment.
@@ -47,3 +53,4 @@ public/img/sse/
 public/md/
 .crawl-sse.log
 public/fonts/
+

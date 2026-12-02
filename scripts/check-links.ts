@@ -23,6 +23,7 @@ const ROOTS: { dir: string; base: string }[] = [
   { dir: './content/docs', base: '/docs' },
   { dir: './content/controller', base: '/controller' },
   { dir: './content/sse', base: '/sse' },
+  { dir: './content/trustiq', base: '/trustiq' },
 ];
 
 const exists = (p: string) => access(p).then(() => true, () => false);
@@ -62,7 +63,7 @@ for (const f of allFiles) {
   src.split('\n').forEach((line, i) => {
     // markdown links and JSX href attributes alike, in either handbook
     // (and href={"..."}, the form the generated SSE pages write)
-    for (const m of line.matchAll(/(?:\]\(|href=\{?")((?:\/docs|\/controller|\/sse)[^)"#?\s]*)/g)) {
+    for (const m of line.matchAll(/(?:\]\(|href=\{?")((?:\/docs|\/controller|\/sse|\/trustiq)[^)"#?\s]*)/g)) {
       const url = m[1].replace(/\/$/, '');
       if (!valid.has(url)) broken.push({ url, file: path.relative('.', f), line: i + 1 });
     }
