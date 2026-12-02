@@ -3,6 +3,87 @@
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
 
+/* ---------------------------------------------------------------------------
+ * Nexapp knowledge base — theme.
+ *
+ * Fumadocs' own palette is left exactly as it ships. What is here is structure
+ * rather than colour: the code panel, tables, headings, inline code and the
+ * active sidebar entry. Everything draws its colours from Fumadocs' tokens, so
+ * changing the preset changes this too.
+ *
+ * The one exception is the code panel, which is near-black in BOTH themes the
+ * way the React docs are — a command should look the same whichever theme the
+ * reader is in.
+ *
+ * Code blocks here carry no syntax colouring — every fence in the generated
+ * content is untagged, and the OpenAPI samples ship as plain text. That is what
+ * makes a dark panel safe in the light theme: there are no light-theme token
+ * colours underneath to go unreadable.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* Monospace: the controller's stack rather than a webfont, so a command or
+     method name looks the same here as in the console beside it. */
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono',
+    'Cascadia Mono', Menlo, Consolas, monospace;
+
+  /* The reading surface is white; the sidebar is not.
+   *
+   * Fumadocs' neutral preset puts the page on #f5f5f5 and the sidebar on
+   * #f1f1f1 — four points apart, so the two read as one grey field. Lifting
+   * only the page to white separates them, and gives the cards and tables a
+   * ground to sit on instead of merging into it. The sidebar is untouched
+   * because it draws from `--color-fd-card`, not from this.
+   *
+   * Scoped to :root:not(.dark) rather than :root. `.dark` and `:root` have the
+   * same specificity, and this block is imported after the preset, so a plain
+   * :root here beat the preset's dark value on source order and turned the
+   * dark theme white too. */
+
+  /* the code panel, identical in both themes so a command always reads the same */
+  --kb-code-bg: hsl(215, 26%, 12%);
+  --kb-code-head: hsl(215, 28%, 9.5%);
+  --kb-code-line: hsl(215, 16%, 24%);
+  --kb-code-fg: hsl(210, 30%, 92%);
+  --kb-code-dim: hsl(213, 14%, 63%);
+  --kb-code-accent: hsl(196, 78%, 62%);
+  --kb-radius: 12px;
+
+  /* The handbook's one deliberate colour. White on it measures 4.61:1 — above
+     the 4.5:1 AA needs for text this size, under the 7:1 of AAA. Worth knowing
+     if anything set in it is ever made smaller or lighter, because it has
+     little room to spare. */
+  --kb-blue: #2971e2;
+  --kb-table-head: var(--kb-blue);
+
+  /* The same blue as INK rather than as a fill. On white it measures 4.61:1,
+     which carries text; on the dark theme's ground it drops to 4.06:1 and no
+     longer does, so `.dark` lifts it. A single value cannot serve both. */
+  --kb-blue-ink: var(--kb-blue);
+  --kb-table-head-fg: hsl(0, 0%, 100%);
+}
+
+:root:not(.dark) {
+  --color-fd-background: #ffffff;
+  /* The accent Fumadocs paints step markers, the active TOC rule and focus
+     rings with. White on it is 4.61:1. */
+  --color-fd-primary: var(--kb-blue);
+  --color-fd-primary-foreground: #ffffff;
+}
+
+.dark {
+  /* #2971e2 as text on a near-black page is 4.06:1 — under AA. Lifted to a
+     value that reaches 6.82:1 while still reading as the same blue. */
+  --kb-blue-ink: #5b9cff;
+  --color-fd-primary: #5b9cff;
+  --color-fd-primary-foreground: #0d1117;
+
+  /* The code panel sits a little deeper in the dark theme so it still reads as
+     a panel rather than merging into the page. */
+  --kb-code-bg: hsl(215, 28%, 9%);
+  --kb-code-head: hsl(215, 30%, 7%);
+}
+
 html {
   scrollbar-gutter: stable;
 }
@@ -10,4 +91,774 @@ html {
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* --- type -------------------------------------------------------------- */
+
+/* Sizes follow the controller's scale (nexapp-controller-new-ui
+   frontend/src/styles.css, --fs-*), so a page opened in the console's Guide
+   drawer reads at the console's size instead of a size and a half larger.
+
+   The root carries most of it: Fumadocs and the rules below are set in rem, so
+   13px here puts running text, the sidebar, the table of contents and the
+   spacing between them on the console's density in one move. The headings are
+   then pinned to the console's own steps -- the page title (--fs-xl), a card
+   title (--fs-lg), emphasised text (--fs-md) -- because Fumadocs sizes them in
+   em, which would leave them a full step above anything the console shows. */
+html {
+  font-size: 13px;
+}
+#nd-page h1 {
+  font-size: 17px;
+}
+#nd-page h1 + p {
+  font-size: 13px;
+}
+#nd-page h2 {
+  font-size: 14px;
+}
+#nd-page h3 {
+  font-size: 13px;
+}
+#nd-page h4 {
+  font-size: 12.5px;
+}
+
+#nd-page h1,
+#nd-page h2,
+#nd-page h3,
+#nd-page h4 {
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+#nd-page h2 {
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-fd-border);
+}
+#nd-page h2:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Inline code is a reference to a name, not a block of it: a tinted chip keeps
+   `nexapp_users.user` legible inside a sentence without the backtick soup that
+   a full code background makes of a paragraph. */
+#nd-page :not(pre) > code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86em;
+  background: var(--color-fd-accent);
+  color: var(--color-fd-accent-foreground);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 0.12em 0.36em;
+  font-weight: 500;
+}
+
+/* --- code panels -------------------------------------------------------- */
+
+figure.shiki {
+  background: var(--kb-code-bg);
+  border: 1px solid var(--kb-code-line);
+  border-radius: var(--kb-radius);
+  box-shadow: 0 1px 2px hsl(215 28% 8% / 0.16), 0 6px 18px -12px hsl(215 28% 8% / 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+/* A standalone block (a JSON response) gets its own slim header, which carries
+   the copy control and nothing else — there is no honest label to put there,
+   since the panel cannot know what the block holds. */
+figure.shiki::before {
+  content: '';
+  display: block;
+  height: 40px;
+  background: var(--kb-code-head);
+  border-bottom: 1px solid var(--kb-code-line);
+}
+
+figure.shiki pre {
+  padding: 16px 18px 18px;
+  color: var(--kb-code-fg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  background: transparent;
+}
+figure.shiki code {
+  background: none;
+  color: inherit;
+}
+
+/* Syntax colours must follow the PANEL, not the page.
+ *
+ * Fumadocs ships two palettes per token — `--shiki-light` and `--shiki-dark` —
+ * and picks between them on whether the PAGE is dark:
+ *
+ *     .shiki:not(…) code span       { color: var(--shiki-light) }
+ *     .dark .shiki:not(…) code span { color: var(--shiki-dark) }
+ *
+ * This panel is dark in both themes, so in the light theme it was handed the
+ * light palette: dark tokens on a dark ground, and the JavaScript and Go samples
+ * were unreadable. The static curl and JSON blocks hid the problem because none
+ * of them is language-tagged, so they carry no coloured tokens at all — the
+ * highlighted samples are rendered in the browser and never appear in the built
+ * HTML.
+ *
+ * The selector mirrors the one it overrides, one element deeper, so it wins on
+ * specificity rather than on `!important`. */
+figure.shiki:not(.not-fumadocs-codeblock *) code span,
+figure.shiki:not(.not-fumadocs-codeblock *) .line span {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+}
+
+/* Everything inside the panel sits on the panel's ground.
+ *
+ * The response sample paints its own `bg-fd-card` surface, which is white in the
+ * light theme. Left alone it put the dark palette's pale tokens on white — the
+ * same unreadable pairing as before, the other way round. Rather than chase each
+ * component that themes itself, the rule is simply that nothing inside this
+ * panel brings its own background. The copy control is exempt: its hover tint is
+ * the only background in here that should show. */
+figure.shiki *:not(button) {
+  background-color: transparent;
+}
+
+/* the copy control, moved into the header and given the word it needs */
+figure.shiki > div:first-of-type {
+  top: 7px;
+  right: 9px;
+  backdrop-filter: none;
+  background: none;
+}
+figure.shiki button[aria-label='Copy Text'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--kb-code-dim);
+}
+figure.shiki button[aria-label='Copy Text']::after {
+  content: 'Copy';
+}
+figure.shiki button[aria-label='Copy Text'][data-checked] {
+  color: var(--kb-code-accent);
+}
+figure.shiki button[aria-label='Copy Text'][data-checked]::after {
+  content: 'Copied';
+}
+figure.shiki button[aria-label='Copy Text']:hover {
+  background: hsl(210 30% 92% / 0.09);
+  color: var(--kb-code-fg);
+}
+
+/* --- request samples ----------------------------------------------------
+ * These already have a header: the language tabs. So the panel keeps one piece
+ * of chrome, not two — the tab bar becomes the header, and the figure inside it
+ * drops its own.
+ * ---------------------------------------------------------------------- */
+
+div:has(> [role='tablist']):has(figure.shiki) {
+  background: var(--kb-code-bg);
+  border-color: var(--kb-code-line);
+  border-radius: var(--kb-radius);
+  box-shadow: 0 1px 2px hsl(215 28% 8% / 0.16), 0 6px 18px -12px hsl(215 28% 8% / 0.3);
+}
+div:has(figure.shiki) > [role='tablist'] {
+  background: var(--kb-code-head);
+  border-bottom: 1px solid var(--kb-code-line);
+  padding-inline: 10px;
+}
+div:has(figure.shiki) > [role='tablist'] [role='tab'] {
+  color: var(--kb-code-dim);
+  padding-block: 9px;
+  font-size: 12.5px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+div:has(figure.shiki) > [role='tablist'] [role='tab']:hover {
+  color: var(--kb-code-fg);
+}
+div:has(figure.shiki) > [role='tablist'] [role='tab'][data-active] {
+  color: var(--kb-code-fg);
+}
+div:has(figure.shiki) > [role='tablist'] [role='tab'][data-active] > div {
+  background: var(--kb-code-accent);
+}
+[role='tabpanel'] figure.shiki {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+[role='tabpanel'] figure.shiki::before {
+  display: none;
+}
+
+/* --- tables -------------------------------------------------------------
+ * The generated pages lean on tables — permission rows, readings per card — so
+ * they get the same care as the code panels. A wide one scrolls in its own
+ * container rather than pushing the page sideways.
+ * ---------------------------------------------------------------------- */
+
+#nd-page table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+#nd-page thead {
+  background: var(--color-fd-muted);
+}
+#nd-page th {
+  /* The console's header cell: body size, bold, not capitals. */
+  font-size: 12.5px;
+  color: var(--color-fd-muted-foreground);
+  font-weight: 600;
+  text-align: left;
+}
+#nd-page th,
+#nd-page td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--color-fd-border);
+  vertical-align: top;
+}
+#nd-page tbody tr:last-child td {
+  border-bottom: 0;
+}
+#nd-page tbody tr:hover {
+  background: var(--color-fd-muted);
+}
+
+/* --- sidebar ------------------------------------------------------------ */
+
+#nd-sidebar a[data-active='true'] {
+  background: var(--color-fd-accent);
+  color: var(--color-fd-accent-foreground);
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+/* --- task guides ---------------------------------------------------------
+ * The generated pages carry two kinds of content: reference, which is read by
+ * scanning, and a guide, which is read one step at a time with the console open
+ * beside it. Fumadocs already draws the stepper; these are the adjustments that
+ * make a long guide approachable rather than a wall.
+ * ---------------------------------------------------------------------- */
+
+/* The step marker reads as a position in a sequence, so it is filled rather
+   than tinted — a grey disc on a grey rail is hard to count down. */
+#nd-page .fd-step::before {
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#nd-page .fd-steps {
+  border-inline-start-color: var(--color-fd-border);
+}
+
+/* A step's own heading sits tight to its marker: the default heading rhythm
+   pushes it down far enough to break the link between the two. */
+#nd-page .fd-step > h3:first-child,
+#nd-page .fd-step > h4:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+#nd-page .fd-step {
+  padding-bottom: 6px;
+}
+
+/* Cards inside a step are choices, not navigation — they sit closer together
+   and do not need the full card rhythm between them. */
+#nd-page .fd-step .card,
+#nd-page .fd-step [class*='card'] {
+  margin-block: 0;
+}
+
+/* A field table folded into an accordion should fill it, with the same
+   hairline treatment the page's other tables have. */
+#nd-page [data-radix-collection-item] table,
+#nd-page details table {
+  width: 100%;
+  margin-block: 8px 4px;
+}
+
+/* --- document library ----------------------------------------------------
+ * The handbook's front page. 210 links as nested bullets is a sitemap: it says
+ * what exists and nothing about where to begin. This is the shape vendor doc
+ * portals converge on — a grid per section, each card carrying the console
+ * route it documents, so a reader stuck on a URL can match it by sight.
+ *
+ * Every colour below is a Fumadocs token. The accent is `--color-fd-primary`,
+ * whatever the preset makes it; this introduces no palette of its own.
+ * ---------------------------------------------------------------------- */
+
+/* The lookup field. A button dressed as a search box — see doclib-search. */
+.dl-lookup {
+  display: flex;
+  gap: 8px;
+  margin: 1.5rem 0 2.5rem;
+  max-width: 620px;
+}
+.dl-lookup__field {
+  flex: 1;
+  /* A flex item will not shrink below its content without this, so the field
+     overran the viewport on a phone however short the placeholder was. */
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  height: 42px;
+  text-align: left;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 9px;
+  background: var(--color-fd-card);
+  color: var(--color-fd-muted-foreground);
+  transition: border-color 0.15s, background 0.15s;
+}
+.dl-lookup__field:hover {
+  background: var(--color-fd-muted);
+  border-color: var(--color-fd-muted-foreground);
+}
+.dl-lookup__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.dl-lookup__ph {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  /* The placeholder names what is searchable, which is long. Let it clip
+     rather than wrap: wrapped, it pushed the shortcut out of the field. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dl-lookup__kbd {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 5px;
+  background: var(--color-fd-muted);
+}
+.dl-lookup__go {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+}
+.dl-lookup__go:hover {
+  opacity: 0.88;
+}
+
+/* The figures under the title: what the handbook holds, not what it is.
+   Laid out on the same grid as the cards below so the two rows share edges. */
+.dl-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 1.5rem 0 0;
+}
+.dl-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 15px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 10px;
+  background: var(--color-fd-card);
+}
+.dl-stat__v {
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.dl-stat__k {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--color-fd-muted-foreground);
+  text-wrap: balance;
+}
+
+/* A section heading on this page is a real `##` so the page's own "On this
+   page" rail can see it; the mark is attached by the grid that follows rather
+   than by a wrapper, which is what let the heading go back to being markdown. */
+#nd-page h2:has(+ .dl-grid)::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 11px;
+  vertical-align: 0.06em;
+  border-radius: 2px;
+  background: var(--color-fd-primary);
+  transform: rotate(45deg);
+}
+
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 1.1rem 0 0.5rem;
+}
+
+/* The accent rule sits on top, as the portals do: it marks the card's start
+   and gives the grid a rhythm that a plain bordered box does not. */
+.dl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 15px 13px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 10px;
+  background: var(--color-fd-card);
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.dl-card__rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--color-fd-primary);
+  opacity: 0.55;
+}
+.dl-card:hover {
+  background: var(--color-fd-muted);
+  border-color: var(--color-fd-muted-foreground);
+}
+.dl-card:hover .dl-card__rule {
+  opacity: 1;
+}
+.dl-card:focus-visible {
+  outline: 2px solid var(--color-fd-primary);
+  outline-offset: 2px;
+}
+.dl-card__title {
+  font-size: 0.95rem;
+  font-weight: 620;
+  line-height: 1.3;
+  color: var(--color-fd-foreground);
+  text-wrap: balance;
+}
+.dl-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dl-tag {
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 5px;
+  color: var(--color-fd-muted-foreground);
+  background: var(--color-fd-background);
+}
+#nd-page .dl-tag--path {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  background: var(--color-fd-background);
+  color: var(--color-fd-muted-foreground);
+  border: 1px solid var(--color-fd-border);
+}
+.dl-card__foot {
+  margin-top: auto;
+  font-size: 0.72rem;
+  color: var(--color-fd-muted-foreground);
+  border-top: 1px solid var(--color-fd-border);
+  padding-top: 8px;
+}
+
+/* On a phone the shortcut is not reachable, so it is not worth the width. */
+@media (max-width: 560px) {
+  .dl-lookup__kbd {
+    display: none;
+  }
+  /* The field is itself a button, so on a phone the second one is only taking
+     width from the words that say what can be searched. */
+  .dl-lookup__go {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-card,
+  .dl-lookup__field {
+    transition: none;
+  }
+}
+
+/* --- document-library page treatment (trial: one page) -------------------
+ * The Fortinet library's reading page, which the reader asked for as a
+ * reference: a breadcrumb above the title, and tables whose header is a solid
+ * bar rather than a tint, with every cell ruled.
+ *
+ * Scoped to `.dl-doc`, applied to one page by the controller route. Nothing
+ * here leaks onto the other 224 pages until that condition widens.
+ * ---------------------------------------------------------------------- */
+
+/* The header is a bar, so the columns read as columns from across the room.
+   `--color-fd-primary` again: the preset's own accent, not a new colour. */
+#nd-page .dl-doc table {
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+#nd-page .dl-doc thead {
+  background: var(--kb-table-head);
+}
+#nd-page .dl-doc th {
+  /* Set on the cell, not just the row: the prose styles give `th` its own
+     background, which covered a bar painted on `thead`. */
+  background: var(--kb-table-head);
+  color: var(--kb-table-head-fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding: 11px 14px;
+  border-bottom: 0;
+  /* A rule between headings, in the header's own ink lightened — a border
+     token here would be invisible against the bar. */
+  border-right: 1px solid color-mix(in srgb, var(--kb-table-head-fg) 24%, transparent);
+}
+#nd-page .dl-doc th:last-child {
+  border-right: 0;
+}
+
+/* Ruled cells, and a banded body: a wide row is read across, and the rule is
+   what stops the eye dropping a line halfway over. */
+#nd-page .dl-doc td {
+  border-right: 1px solid var(--color-fd-border);
+  padding: 10px 14px;
+}
+#nd-page .dl-doc td:last-child {
+  border-right: 0;
+}
+#nd-page .dl-doc tbody tr:nth-child(even) {
+  background: var(--color-fd-muted);
+}
+#nd-page .dl-doc tbody tr:hover {
+  background: var(--color-fd-accent);
+}
+
+/* The breadcrumb sits above the title as its own line, the way the library
+   puts it above the document name. */
+#nd-page .fd-breadcrumb,
+#nd-page nav[aria-label='breadcrumb'] {
+  margin-bottom: 0.65rem;
+  font-size: 0.82rem;
+}
+
+/* --- the front page has no sidebar ---------------------------------------
+ * It is the only page whose content IS the navigation: the cards lay out every
+ * section the sidebar lists, so beside it the sidebar is the page again in a
+ * column. Collapsing the grid column as well as hiding the element, or the
+ * space it occupied would simply be left empty.
+ *
+ * Desktop only. Below the breakpoint the sidebar is already a drawer behind
+ * the menu button, and hiding it there would take the menu with it.
+ * ---------------------------------------------------------------------- */
+#nd-page:has(.dl-home) h2::before,
+#nd-page .dl-home .dl-card__rule {
+  background: var(--kb-blue);
+}
+#nd-page .dl-home .dl-lookup__go {
+  background: var(--kb-blue);
+  color: #fff;
+}
+#nd-page .dl-home .dl-card:focus-visible {
+  outline-color: var(--kb-blue);
+}
+
+@media (min-width: 768px) {
+  #nd-docs-layout:has(.dl-home) {
+    --fd-sidebar-col: 0px !important;
+  }
+
+  /* Without a sidebar the article kept its 900px cap and sat centred, which
+     left a wide margin down the left of a page that has nothing on that side.
+     Widening it uses the room the sidebar gave back. */
+  #nd-page:has(.dl-home) {
+    max-width: 1120px;
+    padding-left: 2.25rem;
+  }
+  #nd-docs-layout:has(.dl-home) #nd-sidebar {
+    display: none;
+  }
+}
+
+/* --- the product band ----------------------------------------------------
+ * What a documentation portal opens with: who this is for, which version it
+ * describes, and a way across to the other handbook. It also gives the front
+ * page back the product name and the links the sidebar used to carry.
+ * ---------------------------------------------------------------------- */
+.dl-hero {
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-fd-card);
+}
+
+/* The strip: dark in both themes, like the library's own masthead. */
+.dl-hero__bar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 16px;
+  background: var(--kb-code-head);
+  color: var(--kb-code-fg);
+}
+.dl-hero__mark {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--kb-blue);
+  transform: rotate(45deg);
+}
+.dl-hero__kicker {
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.dl-hero__nav {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+}
+#nd-page .dl-hero__nav a {
+  color: var(--kb-code-dim);
+  text-decoration: none;
+  font-weight: 500;
+}
+#nd-page .dl-hero__nav a:hover {
+  color: var(--kb-code-fg);
+}
+
+.dl-hero__body {
+  padding: 18px 18px 20px;
+}
+#nd-page .dl-hero__title {
+  margin: 0;
+  font-size: 1.85rem;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+
+/* The version row. One pill today; a second publication fills the row without
+   this needing to change. */
+.dl-hero__versions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+.dl-hero__vlabel {
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+  margin-right: 2px;
+}
+.dl-hero__v {
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-fd-border);
+  color: var(--color-fd-muted-foreground);
+  background: var(--color-fd-background);
+}
+.dl-hero__v--on {
+  background: var(--kb-blue);
+  border-color: var(--kb-blue);
+  color: #fff;
+}
+#nd-page .dl-hero__desc {
+  margin: 12px 0 0;
+  max-width: 68ch;
+  color: var(--color-fd-muted-foreground);
+}
+
+@media (max-width: 560px) {
+  .dl-hero__nav {
+    display: none;
+  }
+}
+
+/* --- links ---------------------------------------------------------------
+ * The one place the accent does the most work on a reference site: a reader
+ * scanning for the next page needs to see where the exits are. Not inside the
+ * code panel, which has its own palette and its own ground.
+ * ---------------------------------------------------------------------- */
+#nd-page a:not([class]):not([data-card]) {
+  color: var(--kb-blue-ink);
+  text-decoration-color: color-mix(in srgb, var(--kb-blue-ink) 40%, transparent);
+  text-underline-offset: 2px;
+}
+#nd-page a:not([class]):not([data-card]):hover {
+  text-decoration-color: currentColor;
+}
+figure.shiki a {
+  color: var(--kb-code-accent);
+}
+
+/* The manual. A download is a commitment — it says what it costs first. */
+.dl-hero__pdf {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--color-fd-border);
+  background: var(--color-fd-background);
+  text-decoration: none;
+  color: inherit;
+}
+.dl-hero__pdf:hover {
+  background: var(--color-fd-muted);
+}
+.dl-hero__pdf svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--kb-blue-ink);
+}
+.dl-hero__pdfText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+.dl-hero__pdfText strong {
+  font-size: 0.9rem;
+  font-weight: 620;
+}
+.dl-hero__pdfText small {
+  font-size: 0.76rem;
+  color: var(--color-fd-muted-foreground);
 }

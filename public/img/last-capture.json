@@ -1,0 +1,275 @@
+{
+  "at": "2026-10-05T09:27:53.296Z",
+  "device": "C-Dev",
+  "masked": true,
+  "results": [
+    {
+      "dir": "cpe/network/dns-and-dhcp",
+      "file": "form-save.png",
+      "ok": false,
+      "why": "needs a real save — not taken"
+    },
+    {
+      "dir": "cpe/network/dns-and-dhcp",
+      "file": "delete.png",
+      "ok": false,
+      "why": "a Delete on this screen acts without confirmation — not clicked"
+    },
+    {
+      "dir": "cpe/network/dynamic-dns",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/network/interfaces-and-devices",
+      "file": "delete.png",
+      "ok": false,
+      "why": "row menu has no delete"
+    },
+    {
+      "dir": "cpe/network/reverse-proxy",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/network/static-routes",
+      "file": "delete.png",
+      "ok": false,
+      "why": "row menu has no delete"
+    },
+    {
+      "dir": "cpe/performance-sla/path-monitors",
+      "file": "applied.png",
+      "ok": false,
+      "why": "needs a real save — not taken"
+    },
+    {
+      "dir": "cpe/performance-sla/sla-thresholds",
+      "file": "applied.png",
+      "ok": false,
+      "why": "needs a real save — not taken"
+    },
+    {
+      "dir": "cpe/policy-engine/application-aware-routing",
+      "file": "applied.png",
+      "ok": false,
+      "why": "needs a real save — not taken"
+    },
+    {
+      "dir": "cpe/policy-engine/bgp",
+      "file": "settings.png",
+      "ok": true
+    },
+    {
+      "dir": "cpe/policy-engine/bgp",
+      "file": "form-neighbor.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/bgp",
+      "file": "form-network.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/bgp",
+      "file": "form-prefix.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/bgp",
+      "file": "form-routemap.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/bgp",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/policy-engine/bgp",
+      "file": "applied.png",
+      "ok": false,
+      "why": "needs a real save — not taken"
+    },
+    {
+      "dir": "cpe/policy-engine/ospf",
+      "file": "settings.png",
+      "ok": true
+    },
+    {
+      "dir": "cpe/policy-engine/ospf",
+      "file": "form-add-ospf-area.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/ospf",
+      "file": "form-add-ospf-interface.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/ospf",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/policy-engine/ospf",
+      "file": "applied.png",
+      "ok": false,
+      "why": "needs a real save — not taken"
+    },
+    {
+      "dir": "cpe/policy-engine/pim",
+      "file": "form-add-interface.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/pim",
+      "file": "form-add-rp.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/pim",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/policy-engine/rip",
+      "file": "form-add-neighbour.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/rip",
+      "file": "form-add-network.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/rip",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/policy-engine/vrf",
+      "file": "form.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/policy-engine/vrf",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/security/antispam",
+      "file": "delete.png",
+      "ok": false,
+      "why": "a Delete on this screen acts without confirmation — not clicked"
+    },
+    {
+      "dir": "cpe/security/ddos-protection",
+      "file": "delete.png",
+      "ok": false,
+      "why": "a Delete on this screen acts without confirmation — not clicked"
+    },
+    {
+      "dir": "cpe/security/dpi-engine",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/security/ips-engine",
+      "file": "delete.png",
+      "ok": false,
+      "why": "a Delete on this screen acts without confirmation — not clicked"
+    },
+    {
+      "dir": "cpe/security/ssl-inspection",
+      "file": "delete.png",
+      "ok": false,
+      "why": "a Delete on this screen acts without confirmation — not clicked"
+    },
+    {
+      "dir": "cpe/vpn/gre",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/vpn/ipsec-road-warrior",
+      "file": "form-grant-remote-access.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/vpn/ipsec-road-warrior",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/vpn/ipsec",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/vpn/l2tp",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/vpn/openvpn-road-warrior",
+      "file": "form-add-vpn-account.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/vpn/openvpn-road-warrior",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/vpn/vxlan-tunnels",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/vpn/wireguard-road-warrior",
+      "file": "form-grant-remote-access.png",
+      "ok": false,
+      "why": "could not find the button for this drawer"
+    },
+    {
+      "dir": "cpe/vpn/wireguard-road-warrior",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    },
+    {
+      "dir": "cpe/vpn/wireguard-tunnel",
+      "file": "delete.png",
+      "ok": false,
+      "why": "no rows to open a delete dialog on"
+    }
+  ]
+}
