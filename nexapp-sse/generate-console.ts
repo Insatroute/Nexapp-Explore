@@ -17,7 +17,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import * as path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { CONSOLE, GUIDES, MANIFEST, NAV_FILE, OUT, SSE, URL_BASE } from './config.ts';
+import { APP_ROOT as APP_ROOT_DIR, CONSOLE, GUIDES, MANIFEST, NAV_FILE, OUT, SSE, URL_BASE } from './config.ts';
 import { access } from 'node:fs/promises';
 import { readNav, whoSees, type NavEntry } from './nav.ts';
 import type { PageCapture } from './crawl-console.ts';
@@ -261,6 +261,19 @@ async function main() {
   }
   await writeFile(path.join(OUT, 'index.mdx'), F.join('\n'));
   await writeFile(path.join(OUT, 'meta.json'), JSON.stringify({ title: 'Nexapp SSE', root: true, pages: ['index', 'guides', ...groupDirs] }, null, 2) + '\n');
+
+  // The console links each screen to its page here: /kb/sse/open/?r=<console route> reads this
+  // map (app/sse/open/page.tsx). A screen's views map to the screen's page.
+  const routeMap: Record<string, string> = {};
+  for (const g of nav) {
+    for (const e of g.entries) {
+      const url = `${URL_BASE}/${slug(g.label)}/${slug((e.subHeading ? e.subHeading + '-' : '') + e.label)}/`;
+      for (const r of [e.route, ...e.selectedRoutes]) routeMap[r] ??= url;
+    }
+  }
+  routeMap['/sase/help/codes'] = `${URL_BASE}/guides/messages-and-error-codes/`;
+  await mkdir(path.join(APP_ROOT_DIR, 'public'), { recursive: true });
+  await writeFile(path.join(APP_ROOT_DIR, 'public', 'sse-route-map.json'), JSON.stringify(routeMap) + '\n');
 
   const uncaptured = nav.flatMap((g) => g.entries).filter((e) => !byRoute.has(e.route)).map((e) => e.route);
   if (uncaptured.length) console.log(`  ${uncaptured.length} screen(s) added since the last capture (run sse:capture): ${uncaptured.join(', ')}`);

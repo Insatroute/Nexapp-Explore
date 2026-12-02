@@ -31,6 +31,9 @@ const withMDX = createMDX();
  * @type {import('next').NextConfig}
  */
 const config = {
+  // Dev only: the dev server serves its scripts to these hosts too, so a browser on
+  // http://127.0.0.1:<port> (the console's /kb proxy locally) runs the pages, not just reads them.
+  allowedDevOrigins: ['127.0.0.1', 'localhost'],
   reactStrictMode: true,
   output: 'export',
   basePath: '/kb',

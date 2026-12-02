@@ -39,3 +39,4 @@ content/sse/
 .refresh-sse-capture.log
 refresh-sse.log
 nexapp-sse/.console-manifest.last.json
+public/sse-route-map.json
