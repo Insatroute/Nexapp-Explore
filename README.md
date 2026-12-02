@@ -56,6 +56,40 @@ The build fails rather than publishing something wrong:
   reported by name. A stale page is worse than a missing one, because it still
   reads as current.
 
+## Nexapp TrustIQ handbook
+
+The third handbook, at `/trustiq`, documents Nexapp TrustIQ (network access control). It is generated the same way: from the console itself, never by hand.
+
+| What | Where it comes from |
+|---|---|
+| Sections and pages, in menu order | The console's own menu |
+| Page descriptions, tabs, lists and their columns, buttons | Each page as the console draws it (demo data) |
+| Settings and what each one does | The console's setting cards: label, help text, choices |
+| Forms behind Add and New | Opened, read and closed; nothing is ever saved |
+| Screenshots | `public/img/trustiq/<page>.png`, taken from a console serving demo data |
+
+The console source sits beside this folder, like the controller's: `../Nexapp-TrustIQ-NAC` (or set `TRUSTIQ_REPO`).
+
+```bash
+npm run trustiq            # build the console, export what every page shows, generate content/trustiq/
+npm run build              # runs it too, as part of generate
+```
+
+Screenshots, after a console change that alters how pages look (needs a console serving demo data and Edge or Chrome started with `--remote-debugging-port=9333`):
+
+```bash
+node ../Nexapp-TrustIQ-NAC/tools/manual-shots.js --out public/img/trustiq --url http://127.0.0.1:8092/
+```
+
+**How it stays current, without anyone remembering to update it:**
+
+1. Every build of this site pulls the console source first (`git pull --ff-only`; `TRUSTIQ_NO_PULL=1` to build from a local checkout as it is), then regenerates every TrustIQ page from it.
+2. Every push to the console's `main` runs the console's *User manual* workflow (`.github/workflows/manual.yml` in Nexapp-TrustIQ-NAC). It rebuilds the export, retakes every screenshot from demo data, proves this handbook still generates, and pushes the new screenshots here.
+3. The task guides are written beside the console code (`docs/manual/guides/` in that repository), so a feature and its guide change in the same commit. The export fails when a guide links a page the console no longer has, or names a button, tab or field the console no longer shows. A console change that would leave a guide out of date fails the console's own check.
+4. The published copy is only as fresh as its last build. Rebuild it on a schedule on the publishing host, for example nightly: `npm run publish`.
+
+The same guarantees hold: a page with no description in the console shows a gap marker, a broken link fails the build, and the build stops if the console source is missing (set `TRUSTIQ_SKIP=1` to build the other handbooks without it). The handbook names only Nexapp TrustIQ; an engine vendor name in the export fails the build.
+
 ## Layout
 
 ```

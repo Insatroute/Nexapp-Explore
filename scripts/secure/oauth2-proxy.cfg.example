@@ -1,0 +1,33 @@
+# oauth2-proxy for the knowledge base: readers sign in with Nexapp IAM (OpenID Connect) before any /kb page, file or search
+# index is served (scripts/secure/nginx-kb.conf). Copy to /etc/oauth2-proxy/kb.cfg, fill in the <…> values, keep it readable
+# by the service user only (chmod 600): it holds the client secret and the cookie secret.
+
+http_address          = "127.0.0.1:4180"
+reverse_proxy         = true
+provider              = "oidc"
+provider_display_name = "Nexapp IAM"
+# the Nexapp IAM issuer for the platform's sign-in (the same accounts as the platform)
+oidc_issuer_url       = "https://<nexapp-iam-host>/<issuer-path>"
+client_id             = "nexapp-kb"
+client_secret         = "<from Nexapp IAM: the nexapp-kb client>"
+redirect_url          = "https://<kb-host>/oauth2/callback"
+scope                 = "openid email profile"
+code_challenge_method = "S256"
+
+# who may read: every platform user (any email), or narrow it with allowed_groups / email_domains
+email_domains         = ["*"]
+# allowed_groups      = ["kb-readers"]
+
+# the session cookie: this host only, HTTPS only, not readable by scripts, 8 hours
+cookie_name           = "__Host-nx_kb"
+cookie_secret         = "<32 random bytes, base64: openssl rand -base64 32 | tr -- '+/' '-_'>"
+cookie_secure         = true
+cookie_httponly       = true
+cookie_samesite       = "lax"
+cookie_domains        = []
+cookie_expire         = "8h"
+cookie_refresh        = "1h"
+
+skip_provider_button  = true
+set_xauthrequest      = true
+silence_ping_logging  = true

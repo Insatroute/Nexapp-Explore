@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "spec": "cd '../../../IOT RMS_2026/nexapp-rms2/backend' && go run ./cmd/openapi-dump -o '../../../fumadocs/apps/sdwan-lite/openapi.json'",
-    "generate": "node --experimental-strip-types ./scripts/generate-docs.ts && npm run generate:console && npm run controller && npm run sse:generate",
+    "generate": "node --experimental-strip-types ./scripts/generate-docs.ts && npm run generate:console && npm run controller && npm run sse:generate && npm run trustiq",
     "refresh": "npm run capture && npm run spec && npm run generate",
-    "build": "npm run generate && npm run check:links && next build",
+    "build": "npm run generate && npm run check:links && next build && npm run trustiq:secure",
     "dev": "next dev -p 3001",
     "start": "next start -p 3001",
     "types:check": "next typegen && tsc --noEmit",
@@ -28,17 +28,26 @@
     "pdf": "node --experimental-strip-types ./scripts/build-pdf.ts",
     "sse:capture": "node --experimental-strip-types ./nexapp-sse/crawl-console.ts",
     "sse:generate": "node --experimental-strip-types ./nexapp-sse/generate-console.ts",
-    "sse:nav": "node --experimental-strip-types ./nexapp-sse/nav.ts"
+    "sse:nav": "node --experimental-strip-types ./nexapp-sse/nav.ts",
+    "trustiq:secure": "node --experimental-strip-types ./trustiq/secure-pages.ts",
+    "trustiq": "node --experimental-strip-types ./trustiq/sync.ts",
+    "trustiq:generate": "node --experimental-strip-types ./trustiq/generate-docs.ts"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@floating-ui/react-dom": "^2.1.9",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
     "fumadocs-core": "^16.15.7",
     "fumadocs-mdx": "^15.4.0",
     "fumadocs-openapi": "^11.4.1",
     "fumadocs-ui": "npm:@fumadocs/base-ui@^16.15.7",
+    "lucide-react": "^1.86.0",
     "next": "16.3.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "shiki": "^4.4.3"
+    "shiki": "^4.4.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

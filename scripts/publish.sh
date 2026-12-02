@@ -47,6 +47,8 @@ say "1/3 build"
 # A handbook whose inputs are missing is skipped rather than failing the build,
 # which is exactly why step 2 exists.
 npm run --silent build
+# compressed copies for nginx gzip_static / brotli_static (scripts/secure/nginx-kb.conf); PRECOMPRESS=0 to skip
+[[ "${PRECOMPRESS:-1}" == "1" ]] && bash scripts/secure/precompress.sh out
 
 say "2/3 what is in the bundle"
 # A handbook that was not built has no directory at all; with pipefail, find's failure
@@ -55,10 +57,12 @@ pages() { if [[ -d "$1" ]]; then find "$1" -name index.html | wc -l | tr -d ' ';
 DOCS=$(pages out/docs)
 CTRL=$(pages out/controller)
 SSE=$(pages out/sse)
+TQ=$(pages out/trustiq)
 TOTAL=$(find out -name index.html | wc -l | tr -d ' ')
 printf '  SDWAN Lite  /docs        %4s pages\n' "$DOCS"
 printf '  Controller  /controller  %4s pages\n' "$CTRL"
 printf '  Nexapp SSE  /sse         %4s pages\n' "$SSE"
+printf '  TrustIQ     /trustiq     %4s pages\n' "$TQ"
 printf '  total                    %4s pages (%s)\n' "$TOTAL" "$(du -sh out | cut -f1)"
 
 # A handbook that generated almost nothing means its source was not available,
@@ -67,6 +71,7 @@ THIN=""
 [[ "$DOCS" -lt 5 ]] && THIN="SDWAN Lite (/docs)"
 [[ "$CTRL" -lt 5 ]] && THIN="${THIN:+$THIN and }Nexapp Controller (/controller)"
 [[ "$SSE" -lt 5 ]] && THIN="${THIN:+$THIN and }Nexapp SSE (/sse)"
+[[ "${TRUSTIQ_SKIP:-}" != "1" && "$TQ" -lt 5 ]] && THIN="${THIN:+$THIN and }Nexapp TrustIQ (/trustiq)"
 if [[ -n "$THIN" && "$ALLOW_PARTIAL" != "1" && "$ONLY_BUILT" != "1" ]]; then
   echo
   echo "  REFUSING TO PUBLISH: $THIN generated almost nothing." >&2
@@ -104,6 +109,7 @@ if [[ "$ONLY_BUILT" == "1" ]]; then
   [[ "$DOCS" -ge 5 ]] && BUILT+=" docs"
   [[ "$CTRL" -ge 5 ]] && BUILT+=" controller"
   [[ "$SSE" -ge 5 ]] && BUILT+=" sse"
+  [[ "$TQ" -ge 5 ]] && BUILT+=" trustiq"
   [[ -n "$BUILT" ]] || { echo "  nothing came out whole; nothing published" >&2; exit 1; }
   for hb in $BUILT; do
     rsync -az --delete ${DRY:+$DRY} "out/$hb/" "${DEST}/$hb/"
@@ -116,8 +122,8 @@ if [[ "$ONLY_BUILT" == "1" ]]; then
   # The shared assets are merged. The search index covers every handbook, so one built
   # without the others would drop them from search: it is copied only when all were built.
   SKIP_SEARCH=""
-  [[ "$BUILT" == " docs controller sse" ]] || { SKIP_SEARCH="--exclude=/api/search"; echo "  search index kept as it is (not every handbook was built)"; }
-  rsync -az ${DRY:+$DRY} --exclude=/docs/ --exclude=/controller/ --exclude=/sse/ $SKIP_SEARCH out/ "${DEST}/"
+  [[ "$BUILT" == " docs controller sse trustiq" ]] || { SKIP_SEARCH="--exclude=/api/search"; echo "  search index kept as it is (not every handbook was built)"; }
+  rsync -az ${DRY:+$DRY} --exclude=/docs/ --exclude=/controller/ --exclude=/sse/ --exclude=/trustiq/ $SKIP_SEARCH out/ "${DEST}/"
   echo "  merged the shared assets"
 else
   say "3/3 publish to ${DEST}"

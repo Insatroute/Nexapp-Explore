@@ -1,8 +1,9 @@
 import { source, controllerSource, sseSource } from '@/lib/source';
+import { trustiqSource } from '@/lib/trustiq-source';
 import { createSearchAPI } from 'fumadocs-core/search/server';
 import type { AdvancedIndex } from 'fumadocs-core/search/server';
 import type * as PageTree from 'fumadocs-core/page-tree';
-import { DOCS_TAG, tagForPath } from '@/lib/search-tags';
+import { DOCS_TAG, TRUSTIQ_TAG, tagForPath } from '@/lib/search-tags';
 
 /**
  * ONE index, TWO handbooks, kept apart by a tag.
@@ -58,7 +59,7 @@ function breadcrumbsFor(
   return root ? [root, ...trail] : trail;
 }
 
-type Loader = typeof source | typeof controllerSource | typeof sseSource;
+type Loader = typeof source | typeof controllerSource | typeof sseSource | typeof trustiqSource;
 
 async function indexesFor(
   loader: Loader,
@@ -117,5 +118,14 @@ export const { staticGET: GET } = createSearchAPI('advanced', {
     ...(await indexesFor(source, () => DOCS_TAG)),
     // Nexapp SSE: the manual, and its API reference under a tag of its own.
     ...(await indexesFor(sseSource, tagForPath)),
+    // Nexapp TrustIQ: one tag for the whole handbook (trustiq/generate-docs.ts).
+    // Its 800 API pages are found by name and description, and the forms reference (whose content each form article repeats)
+    // by its headings: their full text made the index the readers download several megabytes larger (owner, 3 Dec: "high
+    // performance").
+    ...(await indexesFor(trustiqSource, () => TRUSTIQ_TAG)).map((ix): AdvancedIndex => {
+      if (ix.url.startsWith('/trustiq/api/')) return { ...ix, structuredData: { headings: [], contents: [] } } as AdvancedIndex;
+      if (ix.url.startsWith('/trustiq/reference/')) { const sd = ix.structuredData as { headings: unknown[] }; return { ...ix, structuredData: { headings: sd.headings, contents: [] } } as AdvancedIndex; }
+      return ix;
+    }),
   ],
 });
