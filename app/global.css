@@ -95,6 +95,35 @@ html > body[data-scroll-locked] {
 
 /* --- type -------------------------------------------------------------- */
 
+/* Sizes follow the controller's scale (nexapp-controller-new-ui
+   frontend/src/styles.css, --fs-*), so a page opened in the console's Guide
+   drawer reads at the console's size instead of a size and a half larger.
+
+   The root carries most of it: Fumadocs and the rules below are set in rem, so
+   13px here puts running text, the sidebar, the table of contents and the
+   spacing between them on the console's density in one move. The headings are
+   then pinned to the console's own steps -- the page title (--fs-xl), a card
+   title (--fs-lg), emphasised text (--fs-md) -- because Fumadocs sizes them in
+   em, which would leave them a full step above anything the console shows. */
+html {
+  font-size: 13px;
+}
+#nd-page h1 {
+  font-size: 17px;
+}
+#nd-page h1 + p {
+  font-size: 13px;
+}
+#nd-page h2 {
+  font-size: 14px;
+}
+#nd-page h3 {
+  font-size: 13px;
+}
+#nd-page h4 {
+  font-size: 12.5px;
+}
+
 #nd-page h1,
 #nd-page h2,
 #nd-page h3,
@@ -152,7 +181,7 @@ figure.shiki pre {
   padding: 16px 18px 18px;
   color: var(--kb-code-fg);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.75;
   background: transparent;
 }
@@ -281,16 +310,15 @@ div:has(figure.shiki) > [role='tablist'] [role='tab'][data-active] > div {
   border: 1px solid var(--color-fd-border);
   border-radius: 10px;
   overflow: hidden;
-  font-size: 0.9rem;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
 #nd-page thead {
   background: var(--color-fd-muted);
 }
 #nd-page th {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  /* The console's header cell: body size, bold, not capitals. */
+  font-size: 12.5px;
   color: var(--color-fd-muted-foreground);
   font-weight: 600;
   text-align: left;
@@ -593,7 +621,7 @@ div:has(figure.shiki) > [role='tablist'] [role='tab'][data-active] > div {
    `--color-fd-primary` again: the preset's own accent, not a new colour. */
 #nd-page .dl-doc table {
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 12.5px;
 }
 #nd-page .dl-doc thead {
   background: var(--kb-table-head);
@@ -603,7 +631,7 @@ div:has(figure.shiki) > [role='tablist'] [role='tab'][data-active] > div {
      background, which covered a bar painted on `thead`. */
   background: var(--kb-table-head);
   color: var(--kb-table-head-fg);
-  font-size: 0.78rem;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: none;
