@@ -22,7 +22,7 @@ import { PageBreadcrumb, PageFooter } from 'fumadocs-ui/layouts/docs/page';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import { Feedback } from '@/components/feedback/client';
 import type { ActionResponse, PageFeedback } from '@/components/feedback/schema';
-import { applyFocus } from '@/components/sse-page-tools';
+import { applyFocus, PageTools } from '@/components/sse-page-tools';
 
 const BASE = '/kb'; // next.config.mjs basePath
 type Edition = 'ztna' | 'sse' | 'api';
@@ -346,7 +346,7 @@ export function SsePageFooter(props: ComponentProps<typeof PageFooter>) {
 }
 
 /* ---------------------------------------------------------------- Sticky bar ---- */
-export function SseSticky({ title, chapter, chapterUrl, path }: { title: string; chapter?: string | null; chapterUrl?: string | null; path: string }) {
+export function SseSticky({ title, chapter, chapterUrl, path, markdown, edition, updated }: { title: string; chapter?: string | null; chapterUrl?: string | null; path: string; markdown?: string; edition?: string; updated?: string }) {
   const [show, setShow] = useState(false);
   const [focus, setFocus] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -448,6 +448,8 @@ export function SseSticky({ title, chapter, chapterUrl, path }: { title: string;
             >
               <Focus aria-hidden="true" />
             </button>
+            {/* Follow, Share, Export and "…", as icons (TrustIQ's sticky bar has them too) */}
+            <PageTools compact title={title} path={path} markdown={markdown} edition={edition} updated={updated} />
           </span>
         </div>
       </div>

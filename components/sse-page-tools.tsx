@@ -44,7 +44,10 @@ export function PageTools({
   updated,
   minutes,
   children,
+  compact,
 }: {
+  /** Icons alone, for the sticky bar (components/sse-kb.tsx). */
+  compact?: boolean;
   /** Shown at the start of the tools row: the text size (components/sse-kb.tsx), as the TrustIQ manual has it. */
   children?: ReactNode;
   title: string;
@@ -80,9 +83,19 @@ export function PageTools({
     const on2 = () => setFocus(true);
     window.addEventListener('mn-focus-off', off);
     window.addEventListener('mn-focus-on', on2);
+    // The page has two of these (the tools row and the sticky bar's compact one): Follow in one shows in the other.
+    const follow = (e: Event) => {
+      const d = (e as CustomEvent<{ path: string; on: boolean }>).detail;
+      if (d?.path === path) {
+        setFollowing(d.on);
+        setChanged(false);
+      }
+    };
+    window.addEventListener('mn-follow', follow);
     return () => {
       window.removeEventListener('mn-focus-off', off);
       window.removeEventListener('mn-focus-on', on2);
+      window.removeEventListener('mn-follow', follow);
     };
   }, [path, updated]);
 
@@ -123,6 +136,7 @@ export function PageTools({
     writeFollowed(f);
     setFollowing(!following);
     setChanged(false);
+    window.dispatchEvent(new CustomEvent('mn-follow', { detail: { path, on: !following } }));
     say(following ? 'No longer following this page' : 'Following: this browser will tell you when this page changes');
   };
   const share = async () => {
@@ -157,6 +171,85 @@ export function PageTools({
   const when = updated ? new Date(updated + (updated.length === 10 ? 'T00:00:00Z' : '')) : undefined;
   const day = when && !Number.isNaN(when.getTime()) ? when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
 
+  /* the actions: in the tools row, and as icons alone in the sticky bar (as the TrustIQ manual's sticky bar has them) */
+  const actions = (
+    <>
+      <button
+        type="button"
+        className={`mn-tool${compact ? ' mn-tool--icon' : ''}${following ? ' on' : ''}`}
+        aria-pressed={following}
+        aria-label={compact ? (following ? 'Following' : 'Follow') : undefined}
+        onClick={toggleFollow}
+        title="Follow: this browser tells you when this page changes"
+      >
+        {following ? <BellRing aria-hidden="true" /> : <Bell aria-hidden="true" />}
+        {compact ? null : following ? 'Following' : 'Follow'}
+      </button>
+      <button type="button" className="mn-tool mn-tool--icon" onClick={share} aria-label="Share this page" title="Share this page">
+        <Share2 aria-hidden="true" />
+      </button>
+      <button type="button" className="mn-tool mn-tool--icon" onClick={() => window.print()} aria-label="Export this page as PDF" title="Export this page as PDF">
+        <FileDown aria-hidden="true" />
+      </button>
+      <div className="mn-menu" ref={menuRef}>
+        <button type="button" className="mn-tool mn-tool--icon" aria-haspopup="menu" aria-expanded={menu} aria-label="More" title="More" onClick={() => setMenu(!menu)}>
+          <Ellipsis aria-hidden="true" />
+        </button>
+        {menu ? (
+          <div className="mn-menu__list" role="menu">
+            {markdown ? (
+              <>
+                <button type="button" role="menuitem" onClick={copyMarkdown}>
+                  <Copy aria-hidden="true" />
+                  Copy as Markdown
+                </button>
+                <a role="menuitem" href={`${BASE}${markdown}`} target="_blank" rel="noopener">
+                  <FileText aria-hidden="true" />
+                  View as Markdown
+                  <ExternalLink className="mn-menu__ext" aria-hidden="true" />
+                </a>
+                <button type="button" role="menuitem" onClick={() => ask('chatgpt')}>
+                  <Bot aria-hidden="true" />
+                  Open in ChatGPT
+                  <ExternalLink className="mn-menu__ext" aria-hidden="true" />
+                </button>
+                <button type="button" role="menuitem" onClick={() => ask('claude')}>
+                  <Bot aria-hidden="true" />
+                  Open in Claude
+                  <ExternalLink className="mn-menu__ext" aria-hidden="true" />
+                </button>
+              </>
+            ) : null}
+            {edition ? (
+              <a role="menuitem" href={`${BASE}/sse/print/${edition}/?print=1`}>
+                <Printer aria-hidden="true" />
+                Print the whole {edition === 'sse' ? 'SSE' : 'ZTNA'} edition
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
+  const status = (
+    <p className={compact ? 'mn-tools__note mn-tools__note--float' : 'mn-tools__note'} role="status" aria-live="polite">
+      {note ? (
+        <>
+          <Check aria-hidden="true" />
+          {note}
+        </>
+      ) : null}
+    </p>
+  );
+
+  if (compact)
+    return (
+      <span className="mn-tools--compact">
+        {actions}
+        {status}
+      </span>
+    );
+
   return (
     <div className="mn-tools">
       <div className="mn-tools__meta">
@@ -165,7 +258,7 @@ export function PageTools({
           {minutes ? (
             <span className="mn-tools__read">
               <Clock aria-hidden="true" />
-              {minutes} minute{minutes === 1 ? '' : 's'} read
+              {minutes} min read
             </span>
           ) : null}
           <button type="button" className={focus ? 'mn-tool mn-tool--focus on' : 'mn-tool mn-tool--focus'} aria-pressed={focus} onClick={toggleFocus}>
@@ -177,63 +270,9 @@ export function PageTools({
       <div className="mn-tools__bar">
         {children ? <span className="mn-tools__start">{children}</span> : null}
         {changed ? <span className="mn-tools__changed">Updated since you followed it</span> : null}
-        <button type="button" className={following ? 'mn-tool on' : 'mn-tool'} aria-pressed={following} onClick={toggleFollow} title="Follow: this browser tells you when this page changes">
-          {following ? <BellRing aria-hidden="true" /> : <Bell aria-hidden="true" />}
-          {following ? 'Following' : 'Follow'}
-        </button>
-        <button type="button" className="mn-tool mn-tool--icon" onClick={share} aria-label="Share this page" title="Share this page">
-          <Share2 aria-hidden="true" />
-        </button>
-        <button type="button" className="mn-tool mn-tool--icon" onClick={() => window.print()} aria-label="Export this page as PDF" title="Export this page as PDF">
-          <FileDown aria-hidden="true" />
-        </button>
-        <div className="mn-menu" ref={menuRef}>
-          <button type="button" className="mn-tool mn-tool--icon" aria-haspopup="menu" aria-expanded={menu} aria-label="More" title="More" onClick={() => setMenu(!menu)}>
-            <Ellipsis aria-hidden="true" />
-          </button>
-          {menu ? (
-            <div className="mn-menu__list" role="menu">
-              {markdown ? (
-                <>
-                  <button type="button" role="menuitem" onClick={copyMarkdown}>
-                    <Copy aria-hidden="true" />
-                    Copy as Markdown
-                  </button>
-                  <a role="menuitem" href={`${BASE}${markdown}`} target="_blank" rel="noopener">
-                    <FileText aria-hidden="true" />
-                    View as Markdown
-                    <ExternalLink className="mn-menu__ext" aria-hidden="true" />
-                  </a>
-                  <button type="button" role="menuitem" onClick={() => ask('chatgpt')}>
-                    <Bot aria-hidden="true" />
-                    Open in ChatGPT
-                    <ExternalLink className="mn-menu__ext" aria-hidden="true" />
-                  </button>
-                  <button type="button" role="menuitem" onClick={() => ask('claude')}>
-                    <Bot aria-hidden="true" />
-                    Open in Claude
-                    <ExternalLink className="mn-menu__ext" aria-hidden="true" />
-                  </button>
-                </>
-              ) : null}
-              {edition ? (
-                <a role="menuitem" href={`${BASE}/sse/print/${edition}/?print=1`}>
-                  <Printer aria-hidden="true" />
-                  Print the whole {edition === 'sse' ? 'SSE' : 'ZTNA'} edition
-                </a>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
+        {actions}
       </div>
-      <p className="mn-tools__note" role="status" aria-live="polite">
-        {note ? (
-          <>
-            <Check aria-hidden="true" />
-            {note}
-          </>
-        ) : null}
-      </p>
+      {status}
     </div>
   );
 }

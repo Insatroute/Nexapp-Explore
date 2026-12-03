@@ -5,7 +5,6 @@ import { SseBreadcrumb, SseFeedback, SsePageFooter, SseSticky, SseTextSize, SseT
 import { DocsBody, DocsPage, DocsTitle, PageLastUpdate } from 'fumadocs-ui/layouts/docs/page';
 import { TOCPopover, TOCProvider } from 'fumadocs-ui/layouts/docs/page/slots/toc';
 import { notFound } from 'next/navigation';
-import { Sparkles } from 'lucide-react';
 import { NotBuilt } from '@/components/not-built';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
@@ -36,7 +35,7 @@ function textOf(v: unknown): string {
   if (v && typeof v === 'object' && 'props' in v) return textOf((v as { props: { children?: unknown } }).props.children);
   return '';
 }
-const nameOf = (n: { name?: unknown }) => textOf(n.name).replace(/\s+/g, ' ').trim().replace(/^\d+(?:\.\d+)*\s+/, '');
+const nameOf = (n: { name?: unknown }) => textOf(n.name).replace(/\s+/g, ' ').trim(); // with its number, as TrustIQ's sticky bar shows it: "3 Task guides"
 /** The chapter a page sits in (the folder just under its edition) and that chapter's address, for the sticky bar. */
 function chapterOf(url: string): { name: string | null; url: string | null } {
   const has = (n: PageTree.Node): boolean => (n.type === 'page' ? n.url === url : n.type === 'folder' ? n.index?.url === url || n.children.some(has) : false);
@@ -63,7 +62,8 @@ export async function SseArticle({ slug, openapi }: { slug?: string[]; openapi?:
   if (!page) notFound();
 
   const path = page.url.replace(/\/$/, '');
-  const crumb = { includeRoot: { url: '/sse' }, includeSeparator: true, includePage: true };
+  // Fumadocs' default breadcrumb, as the TrustIQ manual has it: home first (SseBreadcrumb), then the chapter, not the page itself.
+  const crumb = {};
   const slots = { breadcrumb: SseBreadcrumb, footer: SsePageFooter, toc: { provider: TOCProvider, main: SseToc, popover: TOCPopover } };
 
   // The API reference: one OpenAPI document per page, rendered by the route that passed `openapi`.
@@ -94,9 +94,9 @@ export async function SseArticle({ slug, openapi }: { slug?: string[]; openapi?:
   return (
     <DocsPage
       toc={page.data.toc}
-      full={page.data.full}
-      breadcrumb={{ ...crumb, enabled: !isHome }}
-      footer={{ enabled: !isHome }}
+      // The cover uses the full width, with no "In this article" (as the TrustIQ manual's does).
+      full={isHome || page.data.full}
+      breadcrumb={crumb}
       // The contents list follows heading depth, so a form's steps sit visibly under their section.
       tableOfContent={{ style: 'clerk' }}
       slots={slots}
@@ -104,7 +104,7 @@ export async function SseArticle({ slug, openapi }: { slug?: string[]; openapi?:
       {isHome ? null : (
         <>
           <FocusStrip />
-          <SseSticky title={name} chapter={chapter.name} chapterUrl={chapter.url} path={path} />
+          <SseSticky title={name} chapter={chapter.name} chapterUrl={chapter.url} path={path} markdown={markdown} edition={edition} updated={page.data.updated} />
           {/* The title with a link to itself; its number is in the breadcrumb and the contents. */}
           <DocsTitle className="mn-title">
             {name}
@@ -115,10 +115,7 @@ export async function SseArticle({ slug, openapi }: { slug?: string[]; openapi?:
           </PageTools>
           {page.data.description ? (
             <aside className="mn-summary" aria-label="Article summary">
-              <p className="mn-summary__h">
-                <Sparkles aria-hidden="true" />
-                Article summary
-              </p>
+              <p className="mn-summary__h">Article summary</p>
               <p>{page.data.description}</p>
             </aside>
           ) : null}

@@ -111,10 +111,13 @@ export function ManualCover({
       <p className="mn-cover__lede">{lede}</p>
       <div className="mn-cover__acts">
         <Link className="mn-btn mn-btn--primary" href={start}>
-          Start reading
+          Start reading <span aria-hidden="true">→</span>
         </Link>
         <Link className="mn-btn" href={print} prefetch={false}>
-          Print / PDF
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M4.5 6V2.5h7V6M4.5 11.5h-2v-4a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5v4h-2M4.5 9.5h7v4h-7z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+          </svg>
+          Print or save as PDF
         </Link>
       </div>
       {/* The value follows its label in the markup too, so copied or read aloud it pairs up. */}

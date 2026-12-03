@@ -334,3 +334,12 @@ html.mn-toc-collapsed #nd-docs-layout { --fd-toc-width: 3.5rem !important; }
 @media print { .mn-sticky { display: none !important; } }
 .mn-tools__note:empty { display: none; }
 .mn-filter input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+/* the sticky bar's compact actions (PageTools compact) */
+.mn-tools--compact { position: relative; display: inline-flex; align-items: center; gap: 0.1rem; }
+.mn-tools__note--float { position: absolute; right: 0; top: calc(100% + 4px); margin: 0; min-height: 0; white-space: nowrap; pointer-events: none; }
+/* Focus as the TrustIQ manual draws it (.tq-focusbtn): tinted, no border; solid while on. The tools row sits as close to the summary. */
+.mn-tool--focus { padding: 0.3rem 0.7rem; border: 1px solid transparent; border-radius: 6px; background: var(--mn-soft); color: var(--mn-strong); font-weight: 600; }
+.mn-tool--focus:hover { border-color: var(--color-fd-primary); background: var(--mn-soft); }
+.mn-tool--focus.on { background: var(--color-fd-primary); color: var(--color-fd-primary-foreground); }
+.mn-tools { margin: 0 0 0.25rem; }
+.mn-tools__note:empty { display: none; }
