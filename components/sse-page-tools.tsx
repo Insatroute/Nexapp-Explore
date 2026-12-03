@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Bell, BellRing, Bot, Check, Clock, Copy, Ellipsis, ExternalLink, FileDown, FileText, Focus, Link2, Printer, Share2, X } from 'lucide-react';
 
 /**
@@ -43,7 +43,10 @@ export function PageTools({
   edition,
   updated,
   minutes,
+  children,
 }: {
+  /** Shown at the start of the tools row: the text size (components/sse-kb.tsx), as the TrustIQ manual has it. */
+  children?: ReactNode;
   title: string;
   /** The page's path without the base path, e.g. /sse/ztna/private-apps/applications */
   path: string;
@@ -72,10 +75,15 @@ export function PageTools({
     const f = readFollowed()[path];
     setFollowing(Boolean(f));
     setChanged(Boolean(f && updated && f.updated && f.updated !== updated));
-    // The folded contents' strip leaves focus too.
+    // The folded contents' strip and the sticky bar (components/sse-kb.tsx) switch focus too.
     const off = () => setFocus(false);
+    const on2 = () => setFocus(true);
     window.addEventListener('mn-focus-off', off);
-    return () => window.removeEventListener('mn-focus-off', off);
+    window.addEventListener('mn-focus-on', on2);
+    return () => {
+      window.removeEventListener('mn-focus-off', off);
+      window.removeEventListener('mn-focus-on', on2);
+    };
   }, [path, updated]);
 
   useEffect(() => {
@@ -167,6 +175,7 @@ export function PageTools({
         </span>
       </div>
       <div className="mn-tools__bar">
+        {children ? <span className="mn-tools__start">{children}</span> : null}
         {changed ? <span className="mn-tools__changed">Updated since you followed it</span> : null}
         <button type="button" className={following ? 'mn-tool on' : 'mn-tool'} aria-pressed={following} onClick={toggleFollow} title="Follow: this browser tells you when this page changes">
           {following ? <BellRing aria-hidden="true" /> : <Bell aria-hidden="true" />}
