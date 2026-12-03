@@ -16,8 +16,9 @@ import {
 import { useDocsSearch } from 'fumadocs-core/search/client';
 import { staticClient } from 'fumadocs-core/search/client/orama-static';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { SEARCH_TAGS, tagForPath } from '@/lib/search-tags';
+import { useEffect, useMemo, useState } from 'react';
+import { SEARCH_TAGS, TRUSTIQ_TAG, tagForPath } from '@/lib/search-tags';
+import { trustiqClient } from '@/components/trustiq-search';
 
 // The static counterpart to app/api/search/route.ts: this client fetches the
 // prebuilt index and searches in the browser, rather than calling an endpoint.
@@ -37,9 +38,13 @@ export default function StaticSearchDialog(props: SharedProps) {
     if (!props.open) setTag(tagForPath(pathname));
   }, [pathname, props.open]);
 
-  const { search, setSearch, query } = useDocsSearch({
-    client: staticClient({ tag }),
-  });
+  // Nexapp TrustIQ has an index file of its own (app/trustiq/search.json/route.ts) and its own ranking.
+  const client = useMemo(() => (tag === TRUSTIQ_TAG ? trustiqClient() : staticClient({ tag })), [tag]);
+  useEffect(() => {
+    if (props.open && tag === TRUSTIQ_TAG) trustiqClient().warm();
+  }, [props.open, tag]);
+
+  const { search, setSearch, query } = useDocsSearch({ client });
 
   return (
     <SearchDialog
