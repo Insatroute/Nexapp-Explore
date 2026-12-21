@@ -16,6 +16,9 @@ import * as path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..', 'out', 'trustiq');
 if (!existsSync(ROOT)) { console.log('trustiq: not built here, no pages to secure'); process.exit(0); }
+/* A site served over plain http (an internal host on a bare port) must not ask the browser to upgrade every request to https:
+   nothing answers there, so no style, script or font would load. Set TRUSTIQ_CSP_HTTP=1 when building for such a host. */
+const UPGRADE = process.env.TRUSTIQ_CSP_HTTP !== '1';
 const FEEDBACK = process.env.NEXT_PUBLIC_TRUSTIQ_FEEDBACK_URL ? new URL(process.env.NEXT_PUBLIC_TRUSTIQ_FEEDBACK_URL).origin : '';
 
 const files: string[] = [];
@@ -44,7 +47,7 @@ for (const f of files) {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    'upgrade-insecure-requests',
+    ...(UPGRADE ? ['upgrade-insecure-requests'] : []),
   ].join('; ');
   const meta = `<meta http-equiv="Content-Security-Policy" content="${policy.replace(/"/g, '&quot;')}">`;
   if (!/<head[^>]*>/.test(html)) throw new Error(`no <head> in ${f}`);
