@@ -64,6 +64,9 @@ import { ipamGuide } from './guide-ipam.ts';
 import { topologyGuide } from './guide-topology.ts';
 import { settingsGuide } from './guide-settings.ts';
 import { configCompareGuide } from './guide-config-compare.ts';
+import {
+  integrationGuide, integrationsOverview, terraformGuide, INTEGRATION_SUMMARY,
+} from './guide-integrations.ts';
 import { CURATED, COMMON_NOTES } from './console-descriptions.ts';
 import { APP_ROOT, CONTROLLER, KB, OUT, URL_BASE, requireController } from './config.ts';
 import { unescapedMdx } from './mdx.ts';
@@ -464,6 +467,22 @@ async function main() {
         continue;
       }
 
+      // Integrations are read by customers' integrators: their pages are the
+      // customer guide alone, without the extracted facts (endpoints, files,
+      // permission codenames) every other page carries.
+      const customer = integrationGuide(item.to);
+      if (customer) {
+        await writeFile(
+          path.join(dir, `${slug(item.label)}.mdx`),
+          `${frontmatter(item.label, INTEGRATION_SUMMARY[item.to!] ?? '')}${customer}\n`,
+        );
+        pageOrder.push(slug(item.label));
+        links.push({ label: item.label, href: `${URL_BASE}/${sslug}/${slug(item.label)}`, path: item.to, guide: true });
+        total++;
+        grounded++;
+        continue;
+      }
+
       const r = item.to ? table.match(item.to) : undefined;
       const facts = r?.file ? await factsForFile(r.file) : undefined;
       const body = entryBody(
@@ -479,6 +498,27 @@ async function main() {
       links.push({ label: item.label, href: `${URL_BASE}/${sslug}/${slug(item.label)}`, path: item.to, guide: body.grounded });
       total++;
       if (body.grounded) grounded++; else gaps.push(item.to ?? item.label);
+    }
+
+    // Terraform is not a screen, so the sidebar cannot place it; it belongs with
+    // the other integrations. The section also gets a landing page (index.mdx,
+    // unlisted: it opens when the section itself is clicked).
+    if (label === 'Integrations') {
+      await writeFile(
+        path.join(dir, 'terraform.mdx'),
+        `${frontmatter('Terraform', INTEGRATION_SUMMARY.terraform)}${terraformGuide()}\n`,
+      );
+      pageOrder.push('terraform');
+      links.push({ label: 'Terraform', href: `${URL_BASE}/${sslug}/terraform`, guide: true });
+      const overview = links.map((l) => ({
+        label: l.label,
+        href: l.href,
+        key: l.path ?? slug(l.label),
+      }));
+      await writeFile(
+        path.join(dir, 'index.mdx'),
+        `${frontmatter('Integrations', 'Connect the controller to your own systems.')}${integrationsOverview(overview)}`,
+      );
     }
 
     // Drop pages this section no longer has an entry for. A renamed entry writes
