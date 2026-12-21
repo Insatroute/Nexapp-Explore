@@ -1,0 +1,345 @@
+/**
+ * The Nexapp SSE User Manual's styles, in their own file (owner, 2 Dec: "file separate for SSE,
+ * so no conflict with TrustIQ or other manuals"), imported by app/sse/layout.tsx only.
+ *
+ * Every Nexapp manual looks the same (owner, 2 Dec: "same font, same theme, same layout ...
+ * universally all will look same"): these rules mirror the Nexapp TrustIQ manual's, value for
+ * value, under nc- names: the SDWAN Lite manual's palette, Inter, a slate contents column beside
+ * a white page, the Nexapp logo, the version at the foot, Theme with the three-way switch, and
+ * the page header of title, lead and actions. Explore's own base type is left as it is, as the
+ * TrustIQ manual leaves it. What only this manual has (its edition tabs, the "Sidebar ›" line
+ * on a screen, screenshots, section numbers) uses the same tokens.
+ */
+
+/* ---- palette: identical to the TrustIQ manual's ---------------------------------------- */
+:root:has(.nc-layout) {
+  --color-fd-primary: #1584c6; --color-fd-primary-foreground: #ffffff; --color-fd-ring: #1584c6;
+  --color-fd-background: #ffffff; --color-fd-foreground: #2b313b; --color-fd-card: #ffffff; --color-fd-card-foreground: #2b313b;
+  --color-fd-muted: #f1f5f9; --color-fd-muted-foreground: #64748b; --color-fd-secondary: #f1f5f9; --color-fd-secondary-foreground: #2b313b;
+  --color-fd-accent: #e0f0fa; --color-fd-accent-foreground: #0f6aa0; --color-fd-border: #e2e8f0; --color-fd-popover: #ffffff; --color-fd-popover-foreground: #2b313b;
+  --nc-side: #f1f5f9; --nc-soft: #e0f0fa; --nc-strong: #0f6aa0; --nc-hair: #e2e8f0;
+  /* full page: the contents column at the left edge and the page across the window */
+  --fd-layout-width: 100%;
+}
+:root.dark:has(.nc-layout) {
+  --color-fd-primary: #3ba7e3; --color-fd-primary-foreground: #06121c; --color-fd-ring: #3ba7e3;
+  --color-fd-background: #0f172a; --color-fd-foreground: #e2e8f0; --color-fd-card: #131c31; --color-fd-card-foreground: #e2e8f0;
+  --color-fd-muted: #1e293b; --color-fd-muted-foreground: #94a3b8; --color-fd-secondary: #1e293b; --color-fd-secondary-foreground: #e2e8f0;
+  --color-fd-accent: #12324a; --color-fd-accent-foreground: #8fd0f5; --color-fd-border: #26324a; --color-fd-popover: #131c31; --color-fd-popover-foreground: #e2e8f0;
+  --nc-side: #0b1222; --nc-soft: #12324a; --nc-strong: #8fd0f5; --nc-hair: #26324a;
+}
+#nd-docs-layout.nc-layout { --fd-layout-width: 100%; }
+.nc-sidebar { background: var(--nc-side); }
+.nc-layout { font-family: var(--font-nc), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.nc-layout #nd-page h1, .nc-layout #nd-page h2, .nc-layout #nd-page h3 { letter-spacing: -0.01em; }
+
+/* ---- the Nexapp logo at the top of the contents, light or white by theme ----------------- */
+.nc-brand { display: inline-flex; align-items: center; } .nc-brand img { height: 28px; width: auto; }
+.nc-brand__dark { display: none; } :root.dark .nc-brand__light { display: none; } :root.dark .nc-brand__dark { display: inline; }
+
+/* ---- the foot of the contents: product and version --------------------------------------- */
+.nc-brandfoot { display: grid; gap: 2px; padding: 12px 4px 4px; border-top: 1px solid var(--nc-hair); }
+.nc-brandfoot b { font-size: 0.9rem; } .nc-brandfoot b span { color: var(--color-fd-primary); }
+.nc-brandfoot small { color: var(--color-fd-muted-foreground); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
+
+/* ---- "Theme" with the three-way switch (system, light, dark) ---------------------------- */
+.nc-theme { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px 6px 10px; border: 1px solid var(--color-fd-border); border-radius: 12px; background: var(--color-fd-background); color: var(--color-fd-muted-foreground); }
+.nc-theme__icon { width: 16px; height: 16px; }
+.nc-theme__label { flex: 1 1 auto; font-size: 0.875rem; color: var(--color-fd-foreground); }
+
+/* ---- the page header: title, lead, actions, then a rule ---------------------------------- */
+.nc-title { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem) !important; line-height: 1.2 !important; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+.nc-lead { font-size: 1.0625rem; line-height: 1.6; color: var(--color-fd-muted-foreground); }
+.nc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1px solid var(--nc-hair); }
+.nc-printbtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--color-fd-border); border-radius: 8px; background: var(--color-fd-background); color: var(--color-fd-foreground) !important; font-size: 0.875rem; cursor: pointer; text-decoration: none !important; }
+.nc-printbtn svg { width: 16px; height: 16px; }
+.nc-printbtn:hover { border-color: var(--color-fd-primary); color: var(--color-fd-primary) !important; }
+/* the end of a page: the date it was last read */
+.nc-date { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--nc-hair); font-size: 0.85rem; color: var(--color-fd-muted-foreground); }
+
+/* ---- the page body ----------------------------------------------------------------------- */
+.nc-doc table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nc-doc table th, .nc-doc table td { min-width: 9rem; }
+.nc-doc pre { max-width: 100%; overflow-x: auto; }
+.nc-doc img { max-width: 100%; height: auto; border-radius: 0.5rem; border: 1px solid var(--color-fd-border); }
+.nc-doc p, .nc-doc li { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .nc-doc table th, .nc-doc table td { min-width: 7.5rem; } }
+
+/* ---- the front page (cover) -------------------------------------------------------------- */
+.nc-cover { padding: 8px 0 24px; }
+.nc-cover__org { margin: 0 0 10px; color: var(--color-fd-primary); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.nc-cover__title { margin: 0; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.6rem) !important; line-height: 1.15 !important; font-weight: 700; color: var(--color-fd-foreground); text-wrap: balance; }
+.nc-cover__title span { color: var(--color-fd-primary); }
+.nc-cover__lede { margin: 14px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.6; color: var(--color-fd-muted-foreground); }
+.nc-cover__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.nc-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--color-fd-border); background: var(--color-fd-background); color: var(--color-fd-foreground); font-weight: 600; font-size: 0.9rem; text-decoration: none !important; cursor: pointer; }
+.nc-btn--primary { background: var(--color-fd-primary); border-color: var(--color-fd-primary); color: var(--color-fd-primary-foreground) !important; }
+.nc-btn:hover { filter: brightness(0.96); }
+.nc-btn:focus-visible, .nc-chapter:focus-visible, .nc-edtab:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; }
+.nc-facts { display: flex; flex-wrap: wrap; margin: 4px 0 32px; padding-top: 18px; border-top: 1px solid var(--nc-hair); }
+.nc-fact { padding: 0 28px 0 0; margin: 0 28px 12px 0; border-right: 1px solid var(--nc-hair); } .nc-fact:last-child { border-right: 0; }
+.nc-fact dt { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-fd-muted-foreground); }
+.nc-fact dd { margin: 6px 0 0; font-weight: 600; color: var(--color-fd-foreground); }
+.nc-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 8px 0 28px; }
+.nc-chapter { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--nc-hair); border-radius: 10px; background: var(--color-fd-card); text-decoration: none !important; color: inherit; transition: border-color .15s, background-color .15s; }
+.nc-chapter:hover { border-color: var(--color-fd-primary); background: var(--nc-soft); }
+.nc-chapter__n { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: var(--nc-soft); color: var(--nc-strong); font-weight: 700; font-variant-numeric: tabular-nums; }
+.nc-chapter__t { display: grid; gap: 2px; min-width: 0; } .nc-chapter__title { font-weight: 600; color: var(--color-fd-foreground); }
+.nc-chapter__meta { font-size: 0.82rem; color: var(--color-fd-muted-foreground); }
+@media (max-width: 640px) { .nc-fact { border-right: 0; margin-right: 0; padding-right: 0; flex: 1 1 45%; } }
+
+/* ---- only in this manual ----------------------------------------------------------------- */
+/* "2.1 Users": the number inline in a contents entry or a breadcrumb, never wrapped */
+.nc-num { flex: none; margin-right: 0.45em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* ZTNA | SSE | API: the editions and the API reference as tabs at the top of the contents */
+.nc-edtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 4px 0 8px; border: 1px solid var(--color-fd-border); border-radius: 10px; background: var(--color-fd-background); }
+.nc-edtab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 8px; border-radius: 7px; color: var(--color-fd-muted-foreground) !important; font-size: 0.875rem; font-weight: 600; text-decoration: none !important; }
+.nc-edtab svg { width: 15px; height: 15px; }
+.nc-edtab:hover { color: var(--color-fd-foreground) !important; background: var(--color-fd-muted); }
+.nc-edtab--on, .nc-edtab--on:hover { color: var(--color-fd-primary-foreground) !important; background: var(--color-fd-primary); }
+/* a screen's place: "Sidebar › Users & devices › Users · Who sees it · route" */
+.nc-meta { display: inline-flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: center; margin: 0 0 1.25rem !important; padding: 3px 10px; border: 1px solid var(--nc-hair); border-radius: 999px; background: var(--color-fd-muted); color: var(--color-fd-muted-foreground); font-size: 0.82rem; }
+.nc-meta strong { color: var(--color-fd-foreground); font-weight: 600; }
+.nc-meta__sep { opacity: 0.6; }
+/* a screen's picture, zoomable, with its caption */
+.nc-shot { margin: 0 0 1.5rem; }
+.nc-shot img { width: 100%; height: auto; }
+.nc-shot figcaption { margin-top: 0.5rem; color: var(--color-fd-muted-foreground); font-size: 0.82rem; }
+/* the whole edition on one page, for the print dialog */
+.nc-print { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+.nc-print__head { margin-bottom: 2rem; }
+.nc-print__page > h1 { margin: 2.5rem 0 0.5rem; font-size: 1.6rem; font-weight: 700; }
+.nc-print__desc { color: var(--color-fd-muted-foreground); }
+
+/* ---- Print / PDF: the document only ------------------------------------------------------ */
+@media print {
+  .nc-sidebar, #nd-sidebar, #nd-nav, #nd-subnav, #nd-toc, #nd-tocnav, header, footer,
+  .nc-actions, .nc-printbtn, .nc-cover__acts, .nc-edtabs, .nc-noprint, [data-search] { display: none !important; }
+  #nd-docs-layout { --fd-sidebar-col: 0px !important; padding: 0 !important; }
+  .nc-print__page { break-before: page; }
+  .nc-chapter, .nc-shot, .nc-doc pre, .nc-doc table, tr { break-inside: avoid; }
+}
+
+/* the page's list styling indents a <dd>; a fact's value sits under its label */
+.nc-layout .nc-fact dd { margin: 6px 0 0 !important; padding: 0 !important; }
+
+/* ---- a page's tools, as documentation portals lay them out (owner, 2 Dec: Cato's KB) ------ */
+.nc-title { display: flex; align-items: center; gap: 10px; }
+.nc-titlelink { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: var(--color-fd-muted-foreground); cursor: pointer; }
+.nc-titlelink:hover { color: var(--color-fd-primary); background: var(--color-fd-muted); }
+.nc-titlelink svg { width: 18px; height: 18px; }
+.nc-tools { margin: 0 0 8px; }
+.nc-tools__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--nc-hair); font-size: 0.8rem; color: var(--color-fd-muted-foreground); }
+.nc-tools__right { display: inline-flex; align-items: center; gap: 12px; }
+.nc-tools__read { display: inline-flex; align-items: center; gap: 5px; }
+.nc-tools__read svg { width: 14px; height: 14px; }
+.nc-tools__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--nc-hair); }
+.nc-tools__changed { margin-right: auto; padding: 2px 8px; border-radius: 999px; background: var(--nc-soft); color: var(--nc-strong); font-size: 0.78rem; font-weight: 600; }
+.nc-tool { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid transparent; border-radius: 7px; background: none; color: var(--color-fd-foreground); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; cursor: pointer; }
+.nc-tool svg { width: 16px; height: 16px; }
+.nc-tool:hover { background: var(--color-fd-muted); color: var(--color-fd-primary); }
+.nc-tool.on { color: var(--nc-strong); background: var(--nc-soft); }
+.nc-tool--icon { padding: 5px 7px; }
+.nc-tool--focus { border-color: var(--nc-hair); font-weight: 500; }
+.nc-tool--focus.on { border-color: var(--color-fd-primary); }
+.nc-tool:focus-visible, .nc-titlelink:focus-visible, .nc-menu__list > *:focus-visible, .nc-focusstrip:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; }
+.nc-tools__note { display: flex; align-items: center; gap: 6px; min-height: 1.2em; margin: 6px 0 0; font-size: 0.8rem; color: var(--nc-strong); }
+.nc-tools__note svg { width: 14px; height: 14px; }
+.nc-menu { position: relative; }
+.nc-menu__list { position: absolute; z-index: 40; top: calc(100% + 6px); right: 0; min-width: 250px; padding: 6px; border: 1px solid var(--color-fd-border); border-radius: 10px; background: var(--color-fd-popover); box-shadow: 0 12px 32px rgb(15 23 42 / 0.14); display: grid; gap: 2px; }
+.nc-menu__list > * { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--color-fd-foreground) !important; font-size: 0.875rem; text-align: left; text-decoration: none !important; cursor: pointer; }
+.nc-menu__list > *:hover { background: var(--color-fd-muted); }
+.nc-menu__list svg { width: 16px; height: 16px; flex: none; }
+.nc-menu__ext { margin-left: auto; color: var(--color-fd-muted-foreground); }
+/* the page's summary, at the top of its body */
+.nc-summary { margin: 14px 0 6px; padding: 12px 16px; border: 1px solid var(--nc-hair); border-left: 3px solid var(--color-fd-primary); border-radius: 8px; background: var(--color-fd-muted); }
+.nc-summary p { margin: 0; line-height: 1.6; }
+.nc-summary__h { display: flex; align-items: center; gap: 6px; margin-bottom: 4px !important; font-size: 0.8rem; font-weight: 600; color: var(--color-fd-foreground); }
+.nc-summary__h svg { width: 15px; height: 15px; color: var(--color-fd-primary); }
+
+/* ---- Focus: the contents and "On this page" fold away, the article stays centred ---------- */
+.nc-focusstrip { display: none; }
+:root.nc-focus #nd-sidebar, :root.nc-focus #nd-toc, :root.nc-focus [data-toc-popover] { display: none !important; }
+:root.nc-focus #nd-docs-layout { --fd-sidebar-col: 0px !important; --fd-toc-width: 0px !important; }
+:root.nc-focus .nc-focusstrip { display: block; position: fixed; z-index: 30; left: 0; top: 50%; transform: translateY(-50%); padding: 14px 8px; border: 1px solid var(--nc-hair); border-left: 0; border-radius: 0 8px 8px 0; background: var(--nc-side); color: var(--color-fd-muted-foreground); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; writing-mode: vertical-rl; transform-origin: center; rotate: 180deg; translate: 0 50%; cursor: pointer; }
+:root.nc-focus .nc-focusstrip:hover { color: var(--color-fd-primary); }
+@media print { .nc-tools, .nc-titlelink, .nc-focusstrip { display: none !important; } }
+
+/* ---- The introduction: hero, the "who connects → one policy → what they reach" figure and the six
+   services (components/sse-intro.tsx; owner 3 Dec 2026, from www.nexapp.co.in/products/sse-ztna/) */
+.nc-layout { --nc-in: #1584c6; --nc-out: #1f9d6b; --nc-ring: #e8833a; }
+:root.dark .nc-layout { --nc-in: #3ba7e3; --nc-out: #35c08a; --nc-ring: #f0a060; }
+.nc-hero { margin: 4px 0 28px; }
+.nc-hero__eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--color-fd-primary); }
+.nc-hero__bar { width: 34px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--nc-in) 0 70%, var(--nc-ring) 70%); }
+.nc-hero__title { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: var(--color-fd-foreground); }
+.nc-hero__title span { color: var(--color-fd-primary); }
+.nc-hero__lede { margin: 0 0 16px; max-width: 68ch; font-size: 15.5px; line-height: 1.6; color: var(--color-fd-muted-foreground); }
+.nc-hero__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nc-hero__chips li { padding: 4px 12px; border: 1px solid var(--color-fd-border); border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--color-fd-foreground); background: var(--color-fd-card); }
+.nc-hero__chips li.is-accent { border-color: var(--nc-ring); color: var(--nc-ring); }
+
+.nc-smap { margin: 8px 0 24px; padding: 18px; border: 1px solid var(--color-fd-border); border-radius: 14px; background: var(--color-fd-muted); }
+.nc-smap__svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.nc-smap__in, .nc-smap__out { fill: none; stroke-width: 2; }
+.nc-smap__in { stroke: var(--nc-in); } .nc-smap__out { stroke: var(--nc-out); }
+.nc-smap__ring { fill: none; stroke: var(--nc-ring); stroke-width: 2; stroke-dasharray: 5 6; }
+.nc-smap__disc { fill: var(--nc-soft); stroke: var(--color-fd-border); }
+.nc-smap__pill > rect { fill: var(--color-fd-card); stroke: var(--color-fd-primary); stroke-width: 1.2; }
+.nc-smap__pill > text { font-size: 14px; font-weight: 700; fill: var(--nc-strong); }
+.nc-smap__pill.is-off > rect { stroke: var(--color-fd-border); stroke-dasharray: 3 3; }
+.nc-smap__pill.is-off > text { fill: var(--color-fd-muted-foreground); font-weight: 500; }
+.nc-smap__core { fill: var(--color-fd-foreground); }
+.nc-smap__coret { font-size: 14px; font-weight: 700; fill: var(--color-fd-background); }
+.nc-smap__coret.is-accent { fill: var(--nc-in); }
+.nc-smap__box > rect { fill: var(--color-fd-card); stroke: var(--color-fd-border); }
+.nc-smap__box > text { font-size: 15px; font-weight: 600; fill: var(--color-fd-foreground); }
+.nc-smap__ico { color: var(--color-fd-muted-foreground); }
+.nc-smap__cap { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; fill: var(--color-fd-muted-foreground); color: var(--color-fd-muted-foreground); }
+.nc-smap figcaption { margin-top: 10px; font-size: 13px; color: var(--color-fd-muted-foreground); }
+.nc-smap__narrow { display: none; }
+@media (max-width: 720px) {
+  .nc-smap__svg { display: none; }
+  .nc-smap__narrow { display: block; }
+  .nc-smap__narrow ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; padding: 0; list-style: none; }
+  .nc-smap__narrow li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--color-fd-border); border-radius: 8px; background: var(--color-fd-card); font-size: 13.5px; }
+  .nc-smap__nsvc li { border-color: var(--color-fd-primary); color: var(--nc-strong); font-weight: 600; }
+  .nc-smap__nsvc li.is-off { border-color: var(--color-fd-border); color: var(--color-fd-muted-foreground); font-weight: 400; }
+}
+
+.nc-svcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 8px 0 24px; border-top: 1px solid var(--color-fd-foreground); }
+.nc-svc { padding: 14px 18px 16px 0; border-bottom: 1px solid var(--color-fd-border); }
+.nc-svc + .nc-svc { padding-left: 18px; border-left: 1px solid var(--color-fd-border); }
+.nc-svc:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
+.nc-svc__name { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 17px; font-weight: 700; color: var(--color-fd-primary); }
+.nc-svc__text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--color-fd-foreground); }
+.nc-svc.is-off .nc-svc__name { color: var(--color-fd-muted-foreground); }
+.nc-svc.is-off .nc-svc__text { color: var(--color-fd-muted-foreground); }
+.nc-svc__tag { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--nc-soft); color: var(--nc-strong); }
+@media (max-width: 860px) {
+  .nc-svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nc-svc:nth-child(3n + 1) { padding-left: 18px; border-left: 1px solid var(--color-fd-border); }
+  .nc-svc:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .nc-svcs { grid-template-columns: 1fr; }
+  .nc-svc, .nc-svc + .nc-svc { padding-left: 0; border-left: 0; }
+}
+
+/* ===== Copied from the Nexapp TrustIQ manual (owner, 3 Dec: "copy the optimisation and layout"), app/trustiq/trustiq.css,
+   value for value under nc- names; the components are components/sse-kb.tsx ===== */
+@media print { .nc-noprint { display: none !important; } }
+/* the summary: tinted, labelled "Article summary" */
+.nc-summary { margin: 0.9rem 0 0.25rem; padding: 0.8rem 1rem; border: 0; border-left: 3px solid var(--color-fd-primary); border-radius: 0 8px 8px 0; background: var(--nc-soft); }
+.nc-summary__h { color: var(--nc-strong); }
+/* text size, at the start of the tools row */
+.nc-tools__start { margin-right: auto; display: inline-flex; align-items: center; }
+.nc-size { display: inline-flex; align-items: center; gap: 2px; }
+.nc-size__b { padding: 5px 10px; border-color: var(--color-fd-border); }
+.nc-size__b:disabled { opacity: .45; cursor: default; color: var(--color-fd-muted-foreground); background: none; }
+.nc-size__v { min-width: 3.4em; text-align: center; font-size: 0.8rem; color: var(--color-fd-muted-foreground); font-variant-numeric: tabular-nums; }
+@media print { .nc-size { display: none !important; } }
+/* Filter by name: while it has text, its matches replace the contents tree */
+.nc-filter { position: relative; margin: 2px 0 6px; }
+.nc-filter input { width: 100%; padding: 0.45rem 2rem 0.45rem 0.65rem; border: 1px solid var(--color-fd-border); border-radius: 8px; background: var(--color-fd-background); color: var(--color-fd-foreground); font: inherit; font-size: 0.85rem; }
+.nc-filter input:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 1px; }
+.nc-filter__x { position: absolute; right: 0.3rem; top: calc(2px + 1.05rem); transform: translateY(-50%); display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 0; border-radius: 6px; background: transparent; color: var(--color-fd-muted-foreground); cursor: pointer; }
+.nc-filter__x:hover { color: var(--color-fd-primary); }
+.nc-filter__res { list-style: none; margin: 4px 0 0; padding: 0; max-height: 60vh; overflow: auto; }
+.nc-filter__res a { display: grid; gap: 1px; padding: 6px 8px; border-radius: 6px; color: var(--color-fd-foreground); text-decoration: none; font-size: 0.85rem; }
+.nc-filter__res a small { color: var(--color-fd-muted-foreground); font-size: 0.75rem; }
+.nc-filter__res a:hover, .nc-filter__res a:focus-visible { background: var(--color-fd-accent); color: var(--color-fd-primary); outline: none; }
+.nc-filter__none { padding: 6px 8px; font-size: 0.85rem; color: var(--color-fd-muted-foreground); }
+.nc-filter mark { background: var(--nc-soft); color: var(--nc-strong); border-radius: 2px; }
+html.nc-filtering #nd-sidebar > div.flex-1 { display: none; }
+html.nc-filtering .nc-quick { display: none; }
+/* Quick help at the top of the contents */
+.nc-quick { margin: 4px 0 2px; padding: 8px 10px; border: 1px solid var(--color-fd-border); border-radius: 10px; background: var(--nc-soft); }
+.nc-quick__h { margin: 0 0 4px; font-size: 0.8rem; font-weight: 600; color: var(--nc-strong); }
+.nc-quick ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin: 0; padding: 0; list-style: none; }
+.nc-quick a { display: block; padding: 3px 0; font-size: 0.85rem; color: var(--color-fd-foreground); text-decoration: none; }
+.nc-quick a:hover { color: var(--color-fd-primary); text-decoration: underline; }
+.nc-quick a:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; border-radius: 4px; }
+@media print { .nc-quick, .nc-filter { display: none !important; } }
+/* "Powered by Nexapp Explore" at the foot of the contents */
+.nc-powered { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.5rem; font-size: 0.72rem; color: var(--color-fd-muted-foreground); text-decoration: none; }
+.nc-powered img { height: 14px; width: auto; }
+.nc-powered b { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; color: var(--color-fd-foreground); }
+.nc-powered:hover b { color: var(--color-fd-primary); }
+.nc-powered:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; border-radius: 4px; }
+/* breadcrumb: home first */
+.nc-crumbs { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.nc-crumbs__home { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 6px; color: var(--color-fd-muted-foreground); }
+.nc-crumbs__home:hover { color: var(--color-fd-primary); background: var(--color-fd-accent); }
+.nc-crumbs__home:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; }
+.nc-crumbs__sep { color: var(--color-fd-muted-foreground); font-size: 0.85rem; }
+/* In this article: folding sections; collapses to a rail with a round button that opens them over the page */
+.nc-toc { position: sticky; }
+.nc-toc__title { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-fd-primary); }
+.nc-toc__scroll { min-height: 0; }
+.nc-toc__list, .nc-toc__kids { list-style: none; margin: 0; padding: 0; }
+.nc-toc__list { border-inline-start: 1px solid var(--color-fd-border); padding-inline-start: 0.35rem; }
+.nc-toc__row { display: flex; align-items: flex-start; gap: 0.15rem; }
+.nc-toc__tw, .nc-toc__sp { flex: none; width: 1.1rem; height: 1.6rem; }
+.nc-toc__tw { display: inline-grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--color-fd-muted-foreground); }
+.nc-toc__tw span { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; transform: rotate(-90deg); transition: transform .15s; }
+.nc-toc__tw.open span { transform: none; }
+.nc-toc__tw:focus-visible, .nc-toc__a:focus-visible, .nc-toc__edge:focus-visible, .nc-toc__railbtn:focus-visible, .nc-toc__icon:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; border-radius: 4px; }
+.nc-toc__a { display: block; padding: 0.25rem 0.25rem; font-size: 0.84rem; line-height: 1.35; color: var(--color-fd-muted-foreground); text-decoration: none; border-radius: 4px; }
+.nc-toc__a:hover { color: var(--color-fd-foreground); }
+.nc-toc__a.on { color: var(--color-fd-primary); font-weight: 600; }
+.nc-toc__kids { margin: 0 0 0.25rem 1.25rem; }
+.nc-toc__a--sub { font-size: 0.8rem; }
+.nc-toc__edge { position: absolute; left: -0.6rem; top: 2.85rem; display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--color-fd-border); border-radius: 999px; background: var(--color-fd-background); color: var(--color-fd-muted-foreground); cursor: pointer; z-index: 2; }
+.nc-toc__edge:hover { color: var(--color-fd-primary); border-color: var(--color-fd-primary); }
+.nc-toc:not(.nc-toc--rail) > .nc-toc__title { padding-inline-start: 1.15rem; }
+html.nc-toc-collapsed #nd-docs-layout { --fd-toc-width: 3.5rem !important; }
+.nc-toc--rail { padding-inline-end: 0 !important; align-items: center; border-inline-start: 1px solid var(--color-fd-border); }
+.nc-toc__railbtn-wrap { position: relative; display: inline-flex; }
+.nc-toc__railbtn { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 999px; background: var(--color-fd-accent); color: var(--color-fd-muted-foreground); cursor: pointer; }
+.nc-toc__railbtn:hover, .nc-toc__railbtn[aria-expanded="true"] { color: var(--color-fd-primary); }
+.nc-toc__tip { position: absolute; right: calc(100% + 0.5rem); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 0.4rem 0.7rem; border-radius: 6px; background: var(--color-fd-foreground); color: var(--color-fd-background); font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .12s; }
+.nc-toc__railbtn-wrap:hover .nc-toc__tip, .nc-toc__railbtn:focus-visible + .nc-toc__tip { opacity: 1; }
+.nc-toc__dim { position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / 0.25); }
+.nc-toc__drawer { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(20rem, 90vw); display: flex; flex-direction: column; padding: 1.25rem 1rem 1rem; border-inline-start: 1px solid var(--color-fd-border); background: var(--color-fd-background); box-shadow: -16px 0 40px rgb(0 0 0 / 0.18); }
+.nc-toc__head { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.4rem; }
+.nc-toc__head .nc-toc__title { margin: 0 auto 0 0; }
+.nc-toc__icon { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 0; border-radius: 6px; background: transparent; color: var(--color-fd-muted-foreground); cursor: pointer; }
+.nc-toc__icon:hover { background: var(--color-fd-accent); color: var(--color-fd-primary); }
+@media (prefers-reduced-motion: reduce) { .nc-toc__tw span, .nc-toc__tip { transition: none; } }
+@media print { .nc-toc__dim, .nc-toc__drawer { display: none !important; } }
+/* the sticky bar: appears once the title scrolls away; breadcrumb, title with Copy link, Search, Focus; reading progress at its foot */
+.nc-sticky { position: sticky; top: var(--fd-docs-row-3, 0px); z-index: 25; display: block; margin: 0 -1rem; padding: 0; border-bottom: 1px solid var(--color-fd-border); background: color-mix(in srgb, var(--color-fd-background) 92%, transparent); backdrop-filter: blur(8px); box-shadow: 0 6px 18px -12px rgb(0 0 0 / 0.35); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .15s, transform .15s; height: 0; overflow: hidden; }
+.nc-sticky.on { opacity: 1; transform: none; pointer-events: auto; height: auto; overflow: visible; }
+.nc-sticky__in { display: grid; gap: 0.15rem; padding: 0.45rem 1rem 0.5rem; }
+.nc-sticky__crumbs { display: flex; align-items: center; gap: 0.4rem; min-width: 0; font-size: 0.78rem; color: var(--color-fd-muted-foreground); }
+.nc-sticky__crumbs a { display: inline-flex; align-items: center; color: var(--color-fd-primary); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nc-sticky__crumbs a:hover { text-decoration: underline; }
+.nc-sticky__crumbs a:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; border-radius: 3px; }
+.nc-sticky__row { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.nc-sticky__t { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-fd-foreground); }
+.nc-sticky__link { flex: none; display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 0; border-radius: 6px; background: transparent; color: var(--color-fd-muted-foreground); cursor: pointer; }
+.nc-sticky__link:hover { color: var(--color-fd-primary); background: var(--color-fd-accent); }
+.nc-sticky__a { flex: none; display: inline-flex; align-items: center; gap: 0.1rem; }
+.nc-sticky__search { display: inline-flex; align-items: center; gap: 0.45rem; height: 2.1rem; min-width: 12rem; padding: 0 0.4rem 0 0.65rem; border: 1px solid var(--color-fd-border); border-radius: 8px; background: var(--color-fd-secondary, var(--color-fd-background)); color: var(--color-fd-muted-foreground); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.nc-sticky__search span { flex: 1 1 auto; text-align: left; }
+.nc-sticky__search kbd { padding: 0.05rem 0.35rem; border: 1px solid var(--color-fd-border); border-radius: 4px; font: inherit; font-size: 0.72rem; background: var(--color-fd-background); }
+.nc-sticky__search:hover { border-color: var(--color-fd-primary); color: var(--color-fd-foreground); }
+.nc-sticky__search:focus-visible, .nc-sticky__link:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; }
+.nc-sticky__sep { width: 1px; height: 1.4rem; margin: 0 0.25rem; background: var(--color-fd-border); }
+.nc-sticky__bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-fd-primary); transform-origin: left center; transition: transform .08s linear; }
+@media (max-width: 1023px) { .nc-sticky__search { min-width: 0; } .nc-sticky__search span, .nc-sticky__search kbd { display: none; } }
+@media (max-width: 640px) { .nc-sticky__crumbs, .nc-sticky__sep { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nc-sticky, .nc-sticky__bar { transition: none; } }
+@media print { .nc-sticky { display: none !important; } }
+.nc-tools__note:empty { display: none; }
+.nc-filter input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+/* the sticky bar's compact actions (PageTools compact) */
+.nc-tools--compact { position: relative; display: inline-flex; align-items: center; gap: 0.1rem; }
+.nc-tools__note--float { position: absolute; right: 0; top: calc(100% + 4px); margin: 0; min-height: 0; white-space: nowrap; pointer-events: none; }
+/* Focus as the TrustIQ manual draws it (.tq-focusbtn): tinted, no border; solid while on. The tools row sits as close to the summary. */
+.nc-tool--focus { padding: 0.3rem 0.7rem; border: 1px solid transparent; border-radius: 6px; background: var(--nc-soft); color: var(--nc-strong); font-weight: 600; }
+.nc-tool--focus:hover { border-color: var(--color-fd-primary); background: var(--nc-soft); }
+.nc-tool--focus.on { background: var(--color-fd-primary); color: var(--color-fd-primary-foreground); }
+.nc-tools { margin: 0 0 0.25rem; }
+.nc-tools__note:empty { display: none; }
