@@ -18,8 +18,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
 }
 
 export function generateStaticParams() {
-  return trustiqSource
+  const params = trustiqSource
     .getPages()
     .filter((p) => p.slugs.length > 0 && p.slugs[0] !== 'api') /* API pages are reference cards, not prose: no Markdown copy */
     .map((p) => ({ slug: [...p.slugs.slice(0, -1), `${p.slugs[p.slugs.length - 1]}.md`] }));
+  // Built without the TrustIQ source (TRUSTIQ_SKIP=1) there are no pages; static export needs at least one route,
+  // as app/sse/[[...slug]]/page.tsx does for SSE.
+  return params.length ? params : [{ slug: ['index.md'] }];
 }

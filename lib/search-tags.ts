@@ -22,14 +22,34 @@ export const TRUSTIQ_TAG = 'trustiq';
 // The SSE API reference apart from the manual, so a screen's own page is what a search for its name finds.
 export const SSE_API_TAG = 'sse-api';
 
-export const SEARCH_TAGS = [
-  { value: CONTROLLER_TAG, label: 'Handbook' },
-  { value: CONTROLLER_API_TAG, label: 'API reference' },
-  { value: DOCS_TAG, label: 'SDWAN Lite' },
-  { value: SSE_TAG, label: 'Nexapp SSE' },
-  { value: TRUSTIQ_TAG, label: 'Nexapp TrustIQ' },
-  { value: SSE_API_TAG, label: 'Nexapp SSE API' },
-] as const;
+export interface SearchTag {
+  readonly value: string;
+  readonly label: string;
+}
+
+/**
+ * The sections a reader may switch between: only those of the product they are in.
+ * Each platform's KB holds one product, so no reader is ever offered, or shown the
+ * name of, another product's documentation. SDWAN Lite and TrustIQ have one
+ * section each, so their dialog shows no switcher at all.
+ */
+const PRODUCT_TAGS: readonly (readonly SearchTag[])[] = [
+  [
+    { value: CONTROLLER_TAG, label: 'Handbook' },
+    { value: CONTROLLER_API_TAG, label: 'API reference' },
+  ],
+  [{ value: DOCS_TAG, label: 'Handbook' }],
+  [
+    { value: SSE_TAG, label: 'Manual' },
+    { value: SSE_API_TAG, label: 'API reference' },
+  ],
+  [{ value: TRUSTIQ_TAG, label: 'Manual' }],
+];
+
+export function searchTagsFor(pathname: string): readonly SearchTag[] {
+  const tag = tagForPath(pathname);
+  return PRODUCT_TAGS.find((tags) => tags.some((t) => t.value === tag)) ?? [];
+}
 
 /** Which part of the index a page belongs to, from its URL. */
 export function tagForPath(pathname: string): string {

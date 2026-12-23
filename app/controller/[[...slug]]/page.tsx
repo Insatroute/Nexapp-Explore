@@ -21,7 +21,7 @@ import { chapterOf, chapterTiles, coverFacts, sectionCount } from '@/lib/control
 const slots = { breadcrumb: NcBreadcrumb, footer: NcPageFooter, toc: { provider: TOCProvider, main: NcToc, popover: TOCPopover } };
 
 /** The day this copy was built, as the cover's "Issued". */
-const issued = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const issued = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 function Cover() {
   const f = coverFacts();
@@ -41,7 +41,6 @@ function Cover() {
         pdf={f.pdf ? { href: `/kb${f.pdf.href}`, label: `Download the manual (PDF, ${f.pdf.size})` } : undefined}
         facts={facts}
       />
-      <h2 className="nc-chapters__h">Chapters</h2>
       <ControllerChapters items={tiles} />
     </>
   );

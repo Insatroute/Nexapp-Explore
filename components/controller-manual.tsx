@@ -4,14 +4,19 @@
  * figures a reader checks first, then one tile per chapter. Styles are app/controller/manual.css (nc- names).
  */
 import Link from 'next/link';
+import { ChapterUpdated } from '@/components/chapter-updated';
 import {
   Activity,
   Binary,
   BookOpen,
+  CalendarDays,
+  ChevronRight,
   Gauge,
   HardDrive,
   KeyRound,
+  Layers,
   LayoutDashboard,
+  MonitorSmartphone,
   Network,
   Plug,
   Rocket,
@@ -20,6 +25,7 @@ import {
   Settings,
   Share2,
   SlidersHorizontal,
+  Tag,
   Users,
   Waypoints,
   type LucideIcon,
@@ -49,22 +55,59 @@ export const CHAPTER_ICONS: Record<string, LucideIcon> = {
   'reports-logs': ScrollText,
 };
 
-export type ChapterTile = { n: number; title: string; href: string; meta: string };
+/** The cover's figures, as the KB dashboard's stat tiles: an icon and a plain description for each label. */
+const FACT_META: Record<string, { icon: LucideIcon; caption: string }> = {
+  Version: { icon: Tag, caption: 'Controller release documented' },
+  Issued: { icon: CalendarDays, caption: 'When this copy was built' },
+  Chapters: { icon: BookOpen, caption: 'Top-level chapters' },
+  Sections: { icon: Layers, caption: 'Pages you can open' },
+  'Console screens': { icon: MonitorSmartphone, caption: 'Screens documented' },
+};
 
-/** The chapters on the cover, one tile each: its number, its title, how many sections. */
+export type ChapterTile = {
+  n: number;
+  title: string;
+  href: string;
+  /** "3 sections" */
+  meta: string;
+  /** The chapter's key in CHAPTER_ICONS. */
+  icon: string;
+  /** How many pages the chapter has. */
+  count: number;
+  /** When its newest page last changed (ISO), if known. */
+  updated?: string;
+};
+
+/**
+ * The chapters on the cover, in the KB dashboard's "Documentation categories" card (components/home/sections.tsx):
+ * a coloured icon, the title, when it last changed, how many pages, and an arrow on hover.
+ */
 export function ControllerChapters({ items }: { items: ChapterTile[] }) {
   return (
-    <div className="nc-chapters">
-      {items.map((c) => (
-        <Link key={c.href} href={c.href} prefetch={false} className="nc-chapter">
-          <span className="nc-chapter__n">{c.n}</span>
-          <span className="nc-chapter__t">
-            <span className="nc-chapter__title">{c.title}</span>
-            <span className="nc-chapter__meta">{c.meta}</span>
-          </span>
-        </Link>
-      ))}
-    </div>
+    <section aria-labelledby="nc-chapters-title" className="nc-cats">
+      <div className="nc-cats__head">
+        <h2 id="nc-chapters-title" className="nc-cats__title">Chapters</h2>
+        <p className="nc-cats__sub">Everything this handbook documents, by chapter.</p>
+      </div>
+      <ul className="nc-cats__tiles">
+        {items.map((c, i) => {
+          const Icon = CHAPTER_ICONS[c.icon] ?? BookOpen;
+          return (
+            <li key={c.href}>
+              <Link href={c.href} prefetch={false} className={`nc-cat nc-cat--${(i % 6) + 1}`}>
+                <span className="nc-cat__icon"><Icon aria-hidden /></span>
+                <span className="nc-cat__text">
+                  <span className="nc-cat__title">{c.title}</span>
+                  <ChapterUpdated iso={c.updated} fallback={c.meta} />
+                </span>
+                <span className="nc-cat__count" title={c.meta}>{c.count}</span>
+                <ChevronRight className="nc-cat__go" aria-hidden />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -102,13 +145,20 @@ export function ControllerCover({
         ) : null}
       </div>
       {/* The value follows its label in the markup too, so copied or read aloud it pairs up. */}
-      <dl className="nc-facts">
-        {facts.map(([k, v]) => (
-          <div key={k} className="nc-fact">
-            <dt>{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))}
+      <dl className="nc-stats">
+        {facts.map(([k, v], i) => {
+          const { icon: Icon, caption } = FACT_META[k] ?? { icon: BookOpen, caption: '' };
+          return (
+            <div key={k} className={`nc-stat nc-stat--${(i % 6) + 1}`}>
+              <div className="nc-stat__top">
+                <dt className="nc-stat__label">{k}</dt>
+                <span className="nc-stat__icon" aria-hidden="true"><Icon /></span>
+              </div>
+              <dd className="nc-stat__value" title={v}>{v}</dd>
+              {caption ? <dd className="nc-stat__caption">{caption}</dd> : null}
+            </div>
+          );
+        })}
       </dl>
     </header>
   );

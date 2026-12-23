@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "basePath": "/kb",
+  "shared": [
+    "_next",
+    "404",
+    "404.html",
+    "_not-found"
+  ],
+  "bundles": [
+    {
+      "id": "controller",
+      "title": "Nexapp Controller handbook",
+      "names": [
+        "Nexapp Controller"
+      ],
+      "routes": [
+        "controller"
+      ],
+      "files": [
+        "img",
+        "nexapp-controller-handbook.pdf"
+      ]
+    },
+    {
+      "id": "rms",
+      "title": "SDWAN Lite handbook",
+      "names": [
+        "SDWAN Lite",
+        "SD-WAN Lite"
+      ],
+      "routes": [
+        "docs"
+      ]
+    },
+    {
+      "id": "sse",
+      "title": "Nexapp SSE handbook",
+      "names": [],
+      "routes": [
+        "sse"
+      ]
+    },
+    {
+      "id": "trustiq",
+      "title": "Nexapp TrustIQ handbook",
+      "names": [],
+      "routes": [
+        "trustiq"
+      ],
+      "files": [
+        "trustiq-md"
+      ]
+    }
+  ]
+}

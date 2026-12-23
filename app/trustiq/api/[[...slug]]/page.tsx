@@ -23,7 +23,9 @@ export default async function Page(props: PageProps<'/trustiq/api/[[...slug]]'>)
 }
 
 export async function generateStaticParams() {
-  return trustiqSource.generateParams().filter((p) => p.slug?.[0] === 'api').map((p) => ({ slug: p.slug.slice(1) }));
+  const params = trustiqSource.generateParams().filter((p) => p.slug?.[0] === 'api').map((p) => ({ slug: p.slug.slice(1) }));
+  // Built without the TrustIQ source (TRUSTIQ_SKIP=1) there are none; as app/sse/api/[[...slug]]/page.tsx does.
+  return params.length ? params : [{ slug: [] }];
 }
 
 export async function generateMetadata(props: PageProps<'/trustiq/api/[[...slug]]'>): Promise<Metadata> {

@@ -1,7 +1,7 @@
 import './manual.css';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { Inter } from 'next/font/google';
-import { NcThemeRow } from '@/components/controller-theme-row';
+import { NcThemeMenu } from '@/components/controller-theme-menu';
 import { NcFilter, NcQuickHelp } from '@/components/controller-kb';
 import { controllerTree, coverFacts, filterPages, quickLinks } from '@/lib/controller-tree';
 
@@ -12,7 +12,7 @@ const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-nc'
 export const metadata = { robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } } };
 
 // The Nexapp Controller handbook in the layout every Nexapp manual shares (app/sse/layout.tsx, app/trustiq/layout.tsx):
-// the Nexapp logo, Search, "Filter by name", Quick help, the numbered chapters, Theme, and the product and version at the foot.
+// the Nexapp logo, Search, "Filter by name", Quick help, the numbered chapters, and the product and version at the foot; the theme picker sits beside the logo.
 export default function Layout({ children }: LayoutProps<'/controller'>) {
   const v = coverFacts().version;
   return (
@@ -27,6 +27,8 @@ export default function Layout({ children }: LayoutProps<'/controller'>) {
           </span>
         ),
         url: '/controller',
+        /* the theme picker, beside the logo (and in the phone's top bar) */
+        children: <NcThemeMenu key="theme" />,
       }}
       tabs={false}
       sidebar={{
@@ -41,22 +43,18 @@ export default function Layout({ children }: LayoutProps<'/controller'>) {
         ),
         footer: (
           <div key="brand" className="nc-brandfoot">
-            <b>
-              Nexapp <span>Controller</span>
-            </b>
-            <small>User Manual{v ? ` v${v}` : ''}</small>
-            <a className="nc-powered" href="/kb/" title="Nexapp Explore, an integrated AI knowledge-base platform">
-              <span>Powered by</span>
-              <img className="nc-brand__light" src="/kb/img/controller-brand/nexapp-logo.webp" alt="Nexapp" height={14} />
-              <img className="nc-brand__dark" src="/kb/img/controller-brand/nexapp-logo-white.webp" alt="Nexapp" height={14} />
-              <b>Explore</b>
-            </a>
+            {/* The Controller's own sidebar lockup (frontend Sidebar.jsx .sb__product / .sb__version): the qualifier in the accent. */}
+            <span className="nc-brandfoot__product">
+              Nexapp <em>Controller</em>
+            </span>
+            <small className="nc-brandfoot__version">User Manual{v ? ` v${v}` : ''}</small>
           </div>
         ),
       }}
       // Full width at any size; app/controller/manual.css .nc-layout.
       containerProps={{ className: `nc-layout ${inter.variable}` }}
-      slots={{ themeSwitch: NcThemeRow }}
+      /* the picker lives in the header (nav.children), so no Theme row at the foot */
+      themeSwitch={{ enabled: false }}
     >
       {children}
     </DocsLayout>

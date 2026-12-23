@@ -6,7 +6,7 @@
  * The generator (nexapp-controller/) writes plain titles; numbering by position here keeps it out of every page's
  * frontmatter, so a chapter the console gains renumbers the rest on the next build with nothing else to change.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import * as path from 'node:path';
 import { createElement, Fragment, type ReactNode } from 'react';
 import type * as PageTree from 'fumadocs-core/page-tree';
@@ -124,14 +124,43 @@ export function quickLinks(): QuickLink[] {
   });
 }
 
-/** The chapter tiles on the cover. */
+/** Every page address under a node. */
+function pageUrls(n: PageTree.Node): string[] {
+  if (n.type === 'page') return [n.url];
+  if (n.type !== 'folder') return [];
+  return [...(n.index ? [n.index.url] : []), ...n.children.flatMap(pageUrls)];
+}
+
+/** When a chapter last changed: the newest source file among its pages (ISO), or undefined when none can be read. */
+function chapterUpdated(node: PageTree.Node): string | undefined {
+  const files = new Map(controllerSource.getPages().map((p) => [p.url, p.absolutePath]));
+  let newest = 0;
+  for (const url of pageUrls(node)) {
+    const file = files.get(url);
+    if (!file) continue;
+    try {
+      newest = Math.max(newest, statSync(file).mtimeMs);
+    } catch {
+      /* a page without a readable file just does not count */
+    }
+  }
+  return newest ? new Date(newest).toISOString() : undefined;
+}
+
+/** The chapter tiles on the cover: number, title, icon, section count and when it last changed. */
 export function chapterTiles(): ChapterTile[] {
-  return build().chapters.map((c) => ({
-    n: c.n,
-    title: c.name,
-    href: c.url,
-    meta: `${c.pages} ${c.pages === 1 ? 'section' : 'sections'}`,
-  }));
+  return build().chapters.map((c) => {
+    const updated = chapterUpdated(c.node);
+    return {
+      n: c.n,
+      title: c.name,
+      href: c.url,
+      meta: `${c.pages} ${c.pages === 1 ? 'section' : 'sections'}`,
+      icon: chapterKey(c.url),
+      count: c.pages,
+      ...(updated ? { updated } : {}),
+    };
+  });
 }
 
 /**

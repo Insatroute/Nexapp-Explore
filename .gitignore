@@ -2,6 +2,8 @@
 node_modules/
 .next/
 out/
+# Per-platform bundles split from out/ (npm run bundles)
+dist/
 *.tsbuildinfo
 
 # Captured from the RUNNING console / platform, not authored here. Regenerate with
@@ -37,3 +39,9 @@ trustiq-openapi/
 
 # Local static preview of out/ (npm run serve)
 .serve/
+
+# KB platform integrations (npm run kb:platform). The registry holds key hashes and
+# the audit log records who changed what: both stay on the server, never in git.
+kb-integrations.json
+kb-integrations.json.*
+logs/
