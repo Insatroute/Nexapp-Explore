@@ -29,9 +29,9 @@ export interface KbSession {
   /**
    * 'platform': the platform signs every request in (the KB served inside it), so its
    * login is the only check: no KB session times, no KB sign-out. 'kb': a session the
-   * KB keeps itself, from a launch link.
+   * KB keeps itself, from a launch link. 'account': the KB's own sign-in form.
    */
-  readonly signedInBy: 'platform' | 'kb';
+  readonly signedInBy: 'platform' | 'kb' | 'account';
 }
 
 export type SignedOutReason = 'no-session';
@@ -55,7 +55,7 @@ export function parseSession(raw: unknown): KbSession {
     && optionalText(user.name) && optionalText(user.email) && optionalText(user.role)
     && isText(bundle.id) && isText(bundle.title) && isText(access.status) && isText(access.expires_at);
   if (!valid) throw new Error('The knowledge base sent an unexpected answer');
-  const signedInBy = raw.signed_in_by === 'platform' ? 'platform' : 'kb';
+  const signedInBy = raw.signed_in_by === 'platform' || raw.signed_in_by === 'account' ? raw.signed_in_by : 'kb';
   return { platform, user, bundle, access, signedInBy } as unknown as KbSession;
 }
 
@@ -81,4 +81,22 @@ export async function loadKb(signal?: AbortSignal): Promise<KbState> {
   const catalogRes = await fetch(`${BASE_PATH}/api/catalog`, init);
   if (!catalogRes.ok) return { kind: 'error', message: 'Your documentation could not be loaded. Try again in a moment.' };
   return { kind: 'ready', session, catalog: parseCatalogResponse(await catalogRes.json()) };
+}
+
+/** How the reader is signed in, in words: a KB account is the KB's own login, not the platform's. */
+export function signedInLabel(s: KbSession): string {
+  return s.signedInBy === 'account' ? 'Signed in with a Knowledge Base account' : `Signed in through ${s.platform.name}`;
+}
+
+/**
+ * Ends a session the KB keeps itself (its sign-in form or a launch link) and shows the
+ * sign-in page. Inside a platform the platform's login is the session: not offered there.
+ */
+export async function signOutOfKb(): Promise<void> {
+  try {
+    await fetch(`${BASE_PATH}/api/v1/auth/logout/`, { method: 'POST', credentials: 'same-origin', cache: 'no-store' });
+  } catch {
+    // KB unreachable: the sign-in page asks for the session again and shows what it finds.
+  }
+  window.location.replace(`${BASE_PATH}/?signed-out`);
 }

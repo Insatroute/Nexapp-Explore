@@ -25,6 +25,8 @@ export interface AccessClaims {
   /** User's email and role, as the platform sent them; shown on the KB dashboard. */
   readonly email?: string;
   readonly role?: string;
+  /** Set when the session came from a KB account (the sign-in form); `sub` is its username. */
+  readonly acct?: true;
   readonly iat: number;
   readonly exp: number;
 }

@@ -11,6 +11,7 @@
  * - NcFeedback: "How is this page?".
  * The controller handbook has one edition, so nothing here filters by edition. Every link is prefetch={false}.
  */
+import { NcUserMenu } from '@/components/controller-user-menu';
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Check, ChevronRight, Focus, House, Link2, List, Pin, Search, X } from 'lucide-react';
@@ -315,14 +316,18 @@ export function NcToc() {
 /* ---------------------------------------------------------------- Breadcrumb and footer ---- */
 export function NcBreadcrumb(props: ComponentProps<typeof PageBreadcrumb>) {
   return (
-    <div className="nc-noprint nc-crumbs">
-      <Link href={HOME} prefetch={false} className="nc-crumbs__home" aria-label="Handbook home" title="Handbook home">
-        <House size={14} />
-      </Link>
-      <span className="nc-crumbs__sep" aria-hidden="true">
-        ›
-      </span>
-      <PageBreadcrumb {...props} />
+    <div className="nc-noprint nc-topbar">
+      <div className="nc-crumbs">
+        <Link href={HOME} prefetch={false} className="nc-crumbs__home" aria-label="Handbook home" title="Handbook home">
+          <House size={14} />
+        </Link>
+        <span className="nc-crumbs__sep" aria-hidden="true">
+          ›
+        </span>
+        <PageBreadcrumb {...props} />
+      </div>
+      {/* who is reading, as the Controller's top bar shows it */}
+      <NcUserMenu />
     </div>
   );
 }

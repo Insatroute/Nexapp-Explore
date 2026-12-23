@@ -13,6 +13,7 @@
  */
 import { randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { findUser } from '../accounts/users.ts';
 import { findBundle } from '../bundles/config.ts';
 import { parseKey } from '../integration/keys.ts';
 import { authenticateKey, IntegrationError, keyStatus, type Platform } from '../integration/registry.ts';
@@ -67,6 +68,11 @@ export async function authenticateSession(g: Gateway, req: IncomingMessage): Pro
   if (status === 'revoked') throw new GatewayError(401, 'key_revoked', 'The Integration Key this session came from has been revoked');
   if (status === 'expired') throw new GatewayError(401, 'key_expired', 'The Integration Key this session came from has expired');
   if (!platform.enabled) throw new GatewayError(403, 'platform_disabled', `Platform "${platform.id}" is disabled`);
+  if (claims.acct) {
+    // A KB account's session lasts only while the account does, for its own platform.
+    const user = g.users ? findUser(await g.users.get(), claims.sub) : undefined;
+    if (!user || !user.enabled || user.platform !== platform.id) invalidToken();
+  }
   return { claims, platform };
 }
 
@@ -186,7 +192,8 @@ export async function handleSession(g: Gateway, req: IncomingMessage, res: Serve
     // 'platform': the platform signs each request in (proxy mode, a Bearer token), so the
     // platform's own login is the only check and the KB keeps no session of its own.
     // 'kb': a browser session the KB keeps from a launch link, which the KB can end.
-    signed_in_by: req.headers.authorization?.startsWith('Bearer ') ? 'platform' : 'kb',
+    // 'account': a session from the KB's own sign-in form (a KB account), which it can end.
+    signed_in_by: req.headers.authorization?.startsWith('Bearer ') ? 'platform' : claims.acct ? 'account' : 'kb',
     home_url: `${g.bundles.basePath}/`,
   });
 }

@@ -1,6 +1,6 @@
 /** Small HTTP helpers for the gateway: responses, request bodies, cookies, client IP. */
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { errorPage } from './error-page.ts';
+import { errorPage, type LoginView } from './error-page.ts';
 import { GatewayError } from './errors.ts';
 
 export const SESSION_COOKIE = 'kb_session';
@@ -35,7 +35,7 @@ export function sendError(
   err: GatewayError,
   html: boolean,
   headers: Record<string, string> = {},
-  page: { basePath: string; onKbServer: boolean; signedOut?: boolean } = { basePath: '', onKbServer: false },
+  page: { basePath: string; onKbServer: boolean; signedOut?: boolean; login?: LoginView } = { basePath: '', onKbServer: false },
 ): void {
   if (!html) {
     sendJson(res, err.status, { error: err.code, message: err.message }, { ...headers, ...err.headers });

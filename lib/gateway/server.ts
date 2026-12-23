@@ -23,6 +23,8 @@ import type { RegistryReader } from '../integration/store.ts';
 import { authenticateSession, handleLaunch, handleLogout, handleSession, handleStatus, handleToken } from './auth.ts';
 import type { GatewayConfig } from './config.ts';
 import { GatewayError } from './errors.ts';
+import { createUserReader, type UserReader } from '../accounts/store.ts';
+import { handleLogin, loginView, wantsLoginForm } from './login.ts';
 import { ExpiringMap } from './expiring.ts';
 import { baseHeaders, sendError, sendJson, wantsHtml } from './http.ts';
 import { RateLimiter, type Limit } from './ratelimit.ts';
@@ -51,6 +53,8 @@ export interface GatewayOptions {
   readonly now?: () => Date;
   readonly limits?: Partial<Limits>;
   readonly log?: (line: string) => void;
+  /** The KB's own accounts, for the sign-in form; by default read from config.usersFile. */
+  readonly users?: UserReader;
 }
 
 /** Shared state the request handlers work with. */
@@ -63,6 +67,10 @@ export interface Gateway {
   readonly limiters: { readonly [K in keyof Limits]: RateLimiter };
   readonly loggedOut: ExpiringMap<true>;
   readonly launchCodes: ExpiringMap<{ token: string; exp: number }>;
+  /** The KB's own accounts; set when the sign-in form is on (KB_LOGIN=on). */
+  readonly users?: UserReader;
+  /** Recent wrong passwords per username, for the lockout. */
+  readonly loginFailures: ExpiringMap<number>;
   readonly log: (line: string) => void;
   audit(event: Omit<AuditEvent, 'at' | 'actor'>): Promise<void>;
   /** True when the bundle is defined, built, and passes checkBundle. */
@@ -77,6 +85,7 @@ const API: Record<string, Route> = {
   'auth/token': { method: 'POST', handle: handleToken },
   'auth/launch': { method: 'GET', handle: handleLaunch },
   'auth/logout': { method: 'POST', handle: handleLogout },
+  'auth/login': { method: 'POST', handle: handleLogin },
   session: { method: 'GET', handle: handleSession },
 };
 
@@ -174,6 +183,8 @@ export function createGateway(opts: GatewayOptions) {
     limiters: { auth: new RateLimiter(limits.auth), key: new RateLimiter(limits.key), content: new RateLimiter(limits.content) },
     loggedOut: new ExpiringMap(),
     launchCodes: new ExpiringMap(10_000),
+    ...(config.usersFile ? { users: opts.users ?? createUserReader(config.usersFile, { onError: (err) => log(`users file not reloaded, still using the previous version: ${err.message}`) }) } : {}),
+    loginFailures: new ExpiringMap(10_000),
     log,
     async audit(event) {
       try {
@@ -198,7 +209,10 @@ export function createGateway(opts: GatewayOptions) {
         && !['x-forwarded-for', 'forwarded', 'x-real-ip'].some((h) => req.headers[h] !== undefined);
       // `?signed-out` is where the KB home sends a reader who just signed out: same page, own title.
       const signedOut = new URL(req.url ?? '/', 'http://x').searchParams.has('signed-out');
-      sendError(res, known, !isApi && wantsHtml(req), baseHeaders(config.secureCookies), { basePath: bundles.basePath, onKbServer, signedOut });
+      const html = !isApi && wantsHtml(req);
+      const withForm = html && known.status === 401 && wantsLoginForm(gateway, req);
+      const login = withForm ? loginView(gateway, signedOut ? { signedOut } : {}) : undefined;
+      sendError(res, known, html, baseHeaders(config.secureCookies), { basePath: bundles.basePath, onKbServer, signedOut, ...(login ? { login } : {}) });
     });
   };
   return { handler, gateway };

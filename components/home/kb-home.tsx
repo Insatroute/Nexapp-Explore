@@ -1,13 +1,31 @@
 'use client';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight, LogOut, ShieldCheck } from 'lucide-react';
 import './kb-home.css';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import type { Catalog } from '@/lib/catalog-types';
-import { loadKb, type KbSession, type KbState } from './data';
+import { loadKb, signedInLabel, signOutOfKb, type KbSession, type KbState } from './data';
 import { stillSignedIn } from './session-check';
 import { HeroArt } from './hero-art';
 import { ErrorState, HomeSkeleton, SignedOut } from './states';
+
+/**
+ * Ends a session the KB keeps itself (its sign-in form or a launch link), then shows
+ * the sign-in page. Inside a platform there is nothing to end here: the platform's
+ * own login is the session, so the button is not shown.
+ */
+function SignOut() {
+  const [busy, setBusy] = useState(false);
+  const signOut = () => {
+    setBusy(true);
+    void signOutOfKb();
+  };
+  return (
+    <button type="button" className="kc-btn" onClick={signOut} disabled={busy}>
+      <LogOut aria-hidden /> {busy ? 'Signing out…' : 'Sign out'}
+    </button>
+  );
+}
 
 function Welcome({ session, catalog }: { session: KbSession; catalog: Catalog }) {
   const first = session.user.name?.trim().split(/\s+/)[0];
@@ -16,11 +34,12 @@ function Welcome({ session, catalog }: { session: KbSession; catalog: Catalog })
     <section className="kc-hero kc-hero--split">
       <div className="kc-hero__art"><HeroArt /></div>
       <div className="kc-hero__main">
-        <span className="kc-via"><ShieldCheck aria-hidden /> Signed in through {session.platform.name}</span>
+        <span className="kc-via"><ShieldCheck aria-hidden /> {signedInLabel(session)}</span>
         <h1 className="kc-hero__title">Welcome back{first ? `, ${first}` : ''}</h1>
         <p className="kc-hero__sub">Find documentation, guides and technical resources for {session.platform.name}.</p>
         <div className="kc-hero__actions">
           {home ? <Link href={home.url} className="kc-btn kc-btn--primary">Open {session.bundle.title} <ArrowRight aria-hidden /></Link> : null}
+          {session.signedInBy !== 'platform' ? <SignOut /> : null}
         </div>
       </div>
     </section>

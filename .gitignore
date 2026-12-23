@@ -44,4 +44,7 @@ trustiq-openapi/
 # the audit log records who changed what: both stay on the server, never in git.
 kb-integrations.json
 kb-integrations.json.*
+# KB sign-in accounts (npm run kb:user): password hashes, server only.
+kb-users.json
+kb-users.json.*
 logs/

@@ -81,6 +81,12 @@ export type AuditEventName =
   | 'key_auth_failed'
   | 'token_issued'
   | 'session_started'
+  | 'login_failed'
+  | 'user_added'
+  | 'user_removed'
+  | 'user_password_changed'
+  | 'user_enabled'
+  | 'user_disabled'
   | 'session_ended';
 
 /** An audit record. Carries key prefixes only, never a key or a hash. */

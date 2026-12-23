@@ -8,6 +8,7 @@ import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { loadGatewayConfig } from '../../lib/gateway/config.ts';
 import { createGateway, type Limits } from '../../lib/gateway/server.ts';
+import type { UserReader } from '../../lib/accounts/store.ts';
 import { splitExport } from '../../lib/bundles/split.ts';
 import { EMPTY_REGISTRY, registerPlatform, type Change, type Ctx, type Registry } from '../../lib/integration/registry.ts';
 import { createRegistryReader, saveRegistry, updateRegistry } from '../../lib/integration/store.ts';
@@ -16,7 +17,7 @@ import { CONFIG, makeExport } from '../bundles/fixture.ts';
 export const PEPPER = 'gateway-test-pepper-0123456789abcdef01';
 type PlatformId = 'controller' | 'rms';
 
-export async function startGateway(opts: { limits?: Partial<Limits>; env?: Record<string, string> } = {}) {
+export async function startGateway(opts: { limits?: Partial<Limits>; env?: Record<string, string>; users?: UserReader } = {}) {
   const { root, out, dist } = await makeExport();
   await splitExport({ outDir: out, distDir: dist, config: CONFIG });
 
@@ -48,6 +49,7 @@ export async function startGateway(opts: { limits?: Partial<Limits>; env?: Recor
     registry: createRegistryReader(registryFile, { checkEveryMs: 0 }),
     now,
     limits: opts.limits,
+    users: opts.users,
     log: (line) => logs.push(line),
   });
   const server = createServer(gateway.handler);

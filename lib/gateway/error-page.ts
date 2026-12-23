@@ -7,8 +7,9 @@
  * the white pane with the Nexapp logo on the right. The logo and the panel's fonts (Sora,
  * Inter: SIL OFL) are copied into ./assets and inlined, so the page needs no other request.
  *
- * It names no platform (whoever is reading has not proven which one they came from) and
- * runs no script. Its styles carry a per-response nonce under a strict CSP. On the KB
+ * It names no platform (whoever is reading has not proven which one they came from).
+ * With KB_LOGIN=on, a browser that opened the KB directly gets an email and password
+ * form for the KB's own accounts instead of the steps (see login.ts). It runs no script. Its styles carry a per-response nonce under a strict CSP. On the KB
  * server itself it also points to the admin page.
  */
 import { randomBytes } from 'node:crypto';
@@ -25,6 +26,18 @@ export interface ErrorPageOptions {
   readonly basePath: string;
   readonly onKbServer: boolean;
   /** The reader has just signed out of the KB home. */
+  readonly signedOut?: boolean;
+  /** Show the username and password form (or its code step) instead of the steps. */
+  readonly login?: LoginView;
+}
+
+export interface LoginView {
+  /** Where the form posts: the KB's own login endpoint. */
+  readonly action: string;
+  readonly error?: string;
+  /** The email typed last time, kept after a failed attempt. Never the password. */
+  readonly username?: string;
+  /** The reader has just signed out. */
   readonly signedOut?: boolean;
 }
 
@@ -55,6 +68,14 @@ const FONTS = (
 
 // The Controller's `.login2` rules, with the sign-in form's parts swapped for the
 // steps list and notes this page shows.
+// Like the Controller login (AuthShell.jsx): a smaller screen shows the same picture,
+// scaled down, instead of filling edge to edge. The scale is min(width/1600,
+// height/860), floored to the step below and never under 0.7, picked by media queries
+// because this page runs no script. Two-panel layout only; phones keep full size.
+const SCALE = [0.95, 0.9, 0.85, 0.8, 0.75, 0.7]
+  .map((z) => `@media (min-width:901px) and ((max-width:${Math.round(1600 * (z + 0.05)) - 1}px) or (max-height:${Math.round(860 * (z + 0.05)) - 1}px)){.login2__promoin,.login2__card,.login2__copy{zoom:${z}}}`)
+  .join('\n');
+
 const CSS = `${FONTS}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 .login2{min-height:100%;display:grid;grid-template-columns:1.35fr 1fr;background:#fff;font-family:'NxInter','Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#0f172a}
@@ -93,6 +114,13 @@ const CSS = `${FONTS}
 .login2__admin{font-size:12.5px;line-height:1.55;color:#64748b}.login2__admin p{margin:0 0 8px}.login2__admin strong{color:#475569}
 code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;color:#475569}
 .login2__copy{margin:28px 0 0;padding-top:8px;font-size:12px;color:#94a3b8;text-align:center}.login2__copy p{margin:0}
+.login2__lab{display:block;font-size:12.5px;font-weight:600;color:#475569;margin:0 0 7px}
+.login2__in{box-sizing:border-box;width:100%;height:46px;padding:12px 14px;margin:0 0 16px;font-family:inherit;font-size:14px;color:#0f172a;background:#fff;border:1px solid #e2e8f0;outline:none;border-radius:6px;transition:border-color .15s,box-shadow .15s}
+.login2__in:focus{border-color:#24415d;box-shadow:inset 0 0 0 1px #24415d}
+.login2__in::placeholder{color:#b0bac9}
+.login2__in:-webkit-autofill{-webkit-text-fill-color:#0f172a;-webkit-box-shadow:inset 0 0 0 100px #fff;box-shadow:inset 0 0 0 100px #fff}
+.login2__form .login2__btn{cursor:pointer;font-family:inherit}
+${SCALE}
 @media (max-width:900px){.login2{grid-template-columns:1fr}.login2__promo{display:none}.login2__pane{padding:40px 24px}}
 `;
 
@@ -127,10 +155,26 @@ function adminNote(basePath: string): string {
   return `<div class="login2__or">KB server</div><a class="login2__btn" href="${esc(basePath)}/admin/">Open the integration admin page</a>`;
 }
 
+function loginForm(v: LoginView): string {
+  const err = v.error ? `<div class="login2__err" role="alert">${esc(v.error)}</div>` : '';
+  const user = v.username ? ` value="${esc(v.username)}"` : '';
+  const [title, lede] = v.signedOut ? ['You have signed out', 'Sign in again to read your documentation'] : ['Welcome back', 'Sign in to the Knowledge Base'];
+  return `<h2>${title}</h2><p class="login2__lede">${lede}</p>${err}
+<form class="login2__form" method="post" action="${esc(v.action)}">
+<label class="login2__lab" for="kb-user">Email</label>
+<input id="kb-user" class="login2__in" name="username" required maxlength="254" placeholder="name@company.com" autocapitalize="none" spellcheck="false" autocomplete="username"${user}${v.username ? '' : ' autofocus'}>
+<label class="login2__lab" for="kb-pw">Password</label>
+<input id="kb-pw" class="login2__in" name="password" type="password" required maxlength="1024" autocomplete="current-password"${v.username ? ' autofocus' : ''}>
+<button type="submit" class="login2__btn">Sign in</button>
+</form>`;
+}
+
 function pane(opts: ErrorPageOptions): string {
-  const signIn = opts.status === 401;
+  const signIn = opts.status === 401 || opts.login !== undefined;
   let body: string;
-  if (signIn && opts.signedOut) {
+  if (opts.login) {
+    body = loginForm(opts.login);
+  } else if (signIn && opts.signedOut) {
     body = `<h2>You have signed out</h2><p class="login2__lede">To read your documentation again, open the Knowledge Base from your platform.</p>${STEPS}`;
   } else if (signIn) {
     body = `<h2>Open the Knowledge Base from your platform</h2><p class="login2__lede"></p>${STEPS}`;
@@ -148,5 +192,6 @@ export function errorPage(opts: ErrorPageOptions): ErrorPage {
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Knowledge Base</title><style nonce="${nonce}">${CSS}</style></head>
 <body><main class="login2">${promo()}${pane(opts)}</main></body></html>`;
-  return { html, csp: `default-src 'none'; style-src 'nonce-${nonce}'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'` };
+  const forms = opts.login ? "'self'" : "'none'";
+  return { html, csp: `default-src 'none'; style-src 'nonce-${nonce}'; img-src data:; font-src data:; base-uri 'none'; form-action ${forms}` };
 }
