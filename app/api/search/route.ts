@@ -1,4 +1,4 @@
-import { source, controllerSource, sseSource } from '@/lib/source';
+import { source, controllerSource, sseSource, routerSource } from '@/lib/source';
 import { createSearchAPI } from 'fumadocs-core/search/server';
 import { DOCS_TAG, tagForPath } from '@/lib/search-tags';
 import { indexesFor } from '@/lib/search-index';
@@ -37,6 +37,8 @@ export const { staticGET: GET } = createSearchAPI('advanced', {
     ...(await indexesFor(source, () => DOCS_TAG)),
     // Nexapp SSE: the manual, and its API reference under a tag of its own.
     ...(await indexesFor(sseSource, tagForPath)),
+    // The Nexapp 5G Router manual, under its own tag.
+    ...(await indexesFor(routerSource, tagForPath)),
     // Nexapp TrustIQ has an index of its own (app/trustiq/search.json/route.ts): two thirds of this file was TrustIQ,
     // downloaded by every reader of every handbook.
   ],

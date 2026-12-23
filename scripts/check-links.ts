@@ -23,6 +23,7 @@ const ROOTS: { dir: string; base: string }[] = [
   { dir: './content/docs', base: '/docs' },
   { dir: './content/controller', base: '/controller' },
   { dir: './content/trustiq', base: '/trustiq' },
+  { dir: './content/5g-router', base: '/5g-router' },
 ];
 
 const exists = (p: string) => access(p).then(() => true, () => false);
@@ -61,7 +62,7 @@ for (const f of allFiles) {
   const src = await readFile(f, 'utf8');
   src.split('\n').forEach((line, i) => {
     // markdown links and JSX href attributes alike, in either handbook
-    for (const m of line.matchAll(/(?:\]\(|href=")((?:\/docs|\/controller|\/trustiq)[^)"#?\s]*)/g)) {
+    for (const m of line.matchAll(/(?:\]\(|href=")((?:\/docs|\/controller|\/trustiq|\/5g-router)[^)"#?\s]*)/g)) {
       const url = m[1].replace(/\/$/, '');
       if (!valid.has(url)) broken.push({ url, file: path.relative('.', f), line: i + 1 });
     }

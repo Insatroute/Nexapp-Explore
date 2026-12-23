@@ -4,7 +4,7 @@ import Link from 'next/link';
 // is exported to plain HTML — so without a real page here, "/" is a 404 for anyone
 // who trims the URL, and Next's own route-tree prefetch 404s alongside it.
 //
-// Four handbooks ship from this one app: SDWAN Lite at /docs, the Nexapp
+// Five handbooks ship from this one app (the fifth, the Nexapp 5G Router manual, at /5g-router): SDWAN Lite at /docs, the Nexapp
 // Controller at /controller, Nexapp SSE at /sse and Nexapp TrustIQ at /trustiq. All links are internal,
 // so none depends on a second server being up.
 export default function Home() {
@@ -13,7 +13,7 @@ export default function Home() {
       <div className="flex flex-col gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">Nexapp knowledge base</h1>
         <p className="text-fd-muted-foreground max-w-md">
-          Four platforms, documented from the platforms themselves — how each one
+          Five products, documented from the products themselves — how each one
           works, and how to do the everyday jobs.
         </p>
       </div>
@@ -44,6 +44,12 @@ export default function Home() {
           className="border border-fd-border bg-fd-card text-fd-card-foreground rounded-lg px-5 py-2.5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
         >
           Nexapp TrustIQ handbook
+        </Link>
+        <Link
+          href="/5g-router"
+          className="border border-fd-border bg-fd-card text-fd-card-foreground rounded-lg px-5 py-2.5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+        >
+          Nexapp 5G Router manual
         </Link>
       </div>
     </main>

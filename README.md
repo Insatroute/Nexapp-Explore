@@ -90,6 +90,20 @@ node ../Nexapp-TrustIQ-NAC/tools/manual-shots.js --out public/img/trustiq --url 
 
 The same guarantees hold: a page with no description in the console shows a gap marker, a broken link fails the build, and the build stops if the console source is missing (set `TRUSTIQ_SKIP=1` to build the other handbooks without it). The handbook names only Nexapp TrustIQ; an engine vendor name in the export fails the build.
 
+## Nexapp 5G Router manual
+
+The fifth handbook, at `/5g-router`, is the customer manual for the Nexapp 5G Router (IRX100-5G). Its
+menu is read from the router's firmware (`nexapp-5g/menu-manifest.json`, from the web interface's own
+menu table and labels); the text of each page is in `nexapp-5g/manual/`, one Markdown file per section.
+The build fails when a section names a page the router does not have, links to a page that does not
+exist, or contains anything internal (the software the firmware is built from, file paths, internal
+interface names). See [nexapp-5g/README.md](nexapp-5g/README.md).
+
+```bash
+npm run 5g:check       # the checks alone
+npm run 5g:generate    # content/5g-router
+```
+
 ## Layout
 
 ```

@@ -32,3 +32,5 @@ export const controllerSource = loader({
 
 // The Nexapp SSE manual keeps its source in its own file (lib/sse-source.ts).
 export { sseSource } from './sse-source';
+// The Nexapp 5G Router manual, likewise (lib/router-source.ts).
+export { routerSource } from './router-source';

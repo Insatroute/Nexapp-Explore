@@ -1,6 +1,6 @@
 import type { AdvancedIndex } from 'fumadocs-core/search/server';
 import type * as PageTree from 'fumadocs-core/page-tree';
-import type { source, controllerSource, sseSource } from '@/lib/source';
+import type { source, controllerSource, sseSource, routerSource } from '@/lib/source';
 import type { trustiqSource } from '@/lib/trustiq-source';
 
 // The index records of a handbook, shared by the site-wide index (app/api/search/route.ts) and TrustIQ's own
@@ -44,7 +44,7 @@ export function breadcrumbsFor(
   return root ? [root, ...trail] : trail;
 }
 
-export type Loader = typeof source | typeof controllerSource | typeof sseSource | typeof trustiqSource;
+export type Loader = typeof source | typeof controllerSource | typeof sseSource | typeof trustiqSource | typeof routerSource;
 
 export async function indexesFor(
   loader: Loader,
