@@ -21,6 +21,7 @@ export const SSE_TAG = 'sse';
 export const TRUSTIQ_TAG = 'trustiq';
 // The SSE API reference apart from the manual, so a screen's own page is what a search for its name finds.
 export const SSE_API_TAG = 'sse-api';
+export const ROUTER_TAG = '5g-router';
 
 export interface SearchTag {
   readonly value: string;
@@ -44,6 +45,7 @@ const PRODUCT_TAGS: readonly (readonly SearchTag[])[] = [
     { value: SSE_API_TAG, label: 'API reference' },
   ],
   [{ value: TRUSTIQ_TAG, label: 'Manual' }],
+  [{ value: ROUTER_TAG, label: 'Manual' }],
 ];
 
 export function searchTagsFor(pathname: string): readonly SearchTag[] {
@@ -57,6 +59,7 @@ export function tagForPath(pathname: string): string {
   if (pathname.startsWith('/sse/api')) return SSE_API_TAG;
   if (pathname.startsWith('/sse')) return SSE_TAG;
   if (pathname.startsWith('/trustiq')) return TRUSTIQ_TAG;
+  if (pathname.startsWith('/5g-router')) return ROUTER_TAG;
   if (pathname.startsWith('/controller/api')) return CONTROLLER_API_TAG;
   return CONTROLLER_TAG;
 }

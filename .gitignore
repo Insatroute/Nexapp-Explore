@@ -48,3 +48,7 @@ kb-integrations.json.*
 kb-users.json
 kb-users.json.*
 logs/
+# Nexapp 5G Router manual: generated pages, and files that stay inside Nexapp
+content/5g-router/
+public/md/5g-router/
+nexapp-5g/*.private.ts

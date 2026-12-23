@@ -52,6 +52,7 @@
       "files": [
         "trustiq-md"
       ]
-    }
+    },
+    { "id": "nexapp-5g", "title": "Nexapp 5G Router manual", "names": [], "routes": ["5g-router"] }
   ]
 }
