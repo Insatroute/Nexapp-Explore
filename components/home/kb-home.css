@@ -115,9 +115,25 @@
 .kc-notice__icon { width: 44px; height: 44px; margin: 0 auto; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--accent-sq); color: var(--accent-sq-ink); }
 .kc-notice__title { margin: 12px 0 4px; font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--fg); }
 .kc-notice p { margin: 4px 0; }
-.kc-skel { background: var(--line-soft); border-radius: var(--r-sm); animation: kc-pulse 1.4s ease-in-out infinite; }
-@keyframes kc-pulse { 50% { opacity: 0.5; } }
-@media (prefers-reduced-motion: reduce) { .kc-skel { animation: none; } }
+/* Loading: the welcome's background, a spinner and one line, in the middle of the window. */
+.kc-loading {
+  display: grid; place-items: center; min-height: 100vh; padding: 32px 20px;
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 60%),
+    radial-gradient(50% 120% at 0% 100%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 60%),
+    var(--surface);
+}
+.kc-loading__box { display: grid; justify-items: center; text-align: center; }
+.kc-loading__spinner {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 3px solid var(--accent-sq); border-top-color: var(--accent);
+  animation: kc-spin .8s linear infinite;
+}
+@keyframes kc-spin { to { transform: rotate(360deg); } }
+.kc-loading__title { margin: 18px 0 0; font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--fg); }
+.kc-loading__sub { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .kc-loading__spinner { animation-duration: 2.4s; } }
 
 /* ── Small screens ─────────────────────────────────────────────────────── */
 @media (max-width: 760px) {
@@ -196,7 +212,7 @@
 /* The site keeps a scrollbar's width free on every page (global.css) so the handbook does not
    shift sideways. The dashboard fills the window and does not scroll, so that strip would show as
    an empty white band on the right: give it back while the dashboard is on screen. */
-html:has(.kc-page) { scrollbar-gutter: auto; }
+html:has(.kc-page), html:has(.kc-loading), html:has(.kc-center) { scrollbar-gutter: auto; }
 
 /* The welcome is the whole page: it fills the window on screens big enough for it. */
 @media (min-width: 861px) and (min-height: 560px) {

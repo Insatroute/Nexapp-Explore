@@ -2,13 +2,16 @@
 import { CircleAlert, LockKeyhole, RefreshCw } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+/** While the reader's session is checked: the dashboard's own background with a spinner, nothing else. */
 export function HomeSkeleton() {
   return (
-    <div aria-busy="true" aria-label="Loading your knowledge base">
-      <div className="kc-page">
-        <div className="kc-skel" style={{ height: 300 }} />
+    <main className="kc-loading" aria-busy="true">
+      <div className="kc-loading__box" role="status">
+        <span className="kc-loading__spinner" aria-hidden="true" />
+        <p className="kc-loading__title">Opening the Knowledge Base</p>
+        <p className="kc-loading__sub">Checking your sign-in&hellip;</p>
       </div>
-    </div>
+    </main>
   );
 }
 
