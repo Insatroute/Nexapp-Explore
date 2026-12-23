@@ -5,7 +5,8 @@
     "_next",
     "404",
     "404.html",
-    "_not-found"
+    "_not-found",
+    "icon.svg"
   ],
   "bundles": [
     {

@@ -53,6 +53,14 @@ function asset(name: string, type: string): string | undefined {
 }
 
 const LOGO = asset('nexapp-logo.png', 'image/png');
+/** The KB's tab icon (app/icon.svg, the site's own favicon), inlined like the logo. */
+const ICON = (() => {
+  try {
+    return `data:image/svg+xml;base64,${readFileSync(new URL('../../app/icon.svg', import.meta.url)).toString('base64')}`;
+  } catch {
+    return undefined;
+  }
+})();
 const FONTS = (
   [
     ['NxSora', 'Sora-Bold.woff2', 700],
@@ -190,7 +198,7 @@ function pane(opts: ErrorPageOptions): string {
 export function errorPage(opts: ErrorPageOptions): ErrorPage {
   const nonce = randomBytes(16).toString('base64');
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Knowledge Base</title><style nonce="${nonce}">${CSS}</style></head>
+<meta name="robots" content="noindex"><title>Knowledge Base</title>${ICON ? `<link rel="icon" type="image/svg+xml" href="${ICON}">` : ''}<style nonce="${nonce}">${CSS}</style></head>
 <body><main class="login2">${promo()}${pane(opts)}</main></body></html>`;
   const forms = opts.login ? "'self'" : "'none'";
   return { html, csp: `default-src 'none'; style-src 'nonce-${nonce}'; img-src data:; font-src data:; base-uri 'none'; form-action ${forms}` };

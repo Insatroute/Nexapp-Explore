@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The KB's tab icon: an open book in the Nexapp logo's two colours, blue left and orange right,
+       filling the whole icon as the Nexapp logo's own favicon does (no backdrop, a small gap at the spine). -->
+  <g transform="translate(-5.2 -8.8) scale(3.1 3.4)">
+    <path fill="#1aaee6" transform="translate(-0.3 0)" d="M12 7a4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3z"/>
+    <path fill="#f39419" transform="translate(0.3 0)" d="M12 7a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3z"/>
+  </g>
+</svg>
