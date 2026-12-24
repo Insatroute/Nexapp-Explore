@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { printWhenReady, usePrintInLight } from './router-auto-print';
 import { Bell, BellRing, Bot, Check, Clock, Copy, Ellipsis, ExternalLink, FileDown, FileText, Focus, Link2, Printer, Share2, X } from 'lucide-react';
 
 /**
@@ -59,6 +60,7 @@ export function PageTools({
   updated?: string;
   minutes?: number;
 }) {
+  usePrintInLight();
   const [focus, setFocus] = useState(false);
   const [following, setFollowing] = useState(false);
   const [changed, setChanged] = useState(false);
@@ -188,7 +190,7 @@ export function PageTools({
       <button type="button" className="mn-tool mn-tool--icon" onClick={share} aria-label="Share this page" title="Share this page">
         <Share2 aria-hidden="true" />
       </button>
-      <button type="button" className="mn-tool mn-tool--icon" onClick={() => window.print()} aria-label="Export this page as PDF" title="Export this page as PDF">
+      <button type="button" className="mn-tool mn-tool--icon" onClick={() => void printWhenReady()} aria-label="Export this page as PDF" title="Export this page as PDF">
         <FileDown aria-hidden="true" />
       </button>
       <div className="mn-menu" ref={menuRef}>

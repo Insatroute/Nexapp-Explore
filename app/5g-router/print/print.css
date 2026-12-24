@@ -1,0 +1,135 @@
+/**
+ * The whole Nexapp 5G Router manual on paper (the print page's "Save as PDF"): a cover with the router, contents
+ * with page numbers, an opener page for each chapter, and sections that follow on from each other (owner, 24 Dec 2026).
+ *
+ * The named pages (margins, running header and footer) are written by page.tsx, one for each chapter. Every one has
+ * the same margins, the cover's too: a page with other margins makes Chrome scale the print.
+ * After a change here, run `npm run 5g:pages`: the contents' page numbers are measured (nexapp-5g/print-pages.mjs).
+ */
+@font-face { font-family: "MN Plex"; src: url("../../fonts/plex-sans-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "MN Plex"; src: url("../../fonts/plex-sans-600.woff2") format("woff2"); font-weight: 500 700; }
+@font-face { font-family: "MN Sora"; src: url("../../fonts/sora-variable.woff2") format("woff2"); font-weight: 100 800; }
+
+/* on screen the print page keeps the manual's own look */
+.mn-pcover, .mn-toc__dots, .mn-toc__pg { display: none; }
+.mn-pcards { list-style: none; margin: 1rem 0; padding: 0; }
+.mn-pcards > li { margin: 0.5rem 0; padding: 0; }
+.mn-pcards > li > a { display: block; font-weight: 600; }
+
+@media print {
+  /* the manual is the only thing on paper. Whatever follows it would start one more page */
+  body:has(.mn-print) { display: block !important; }
+  body:has(.mn-print) > :not(:has(.mn-print)) { display: none !important; }
+
+  .mn-print.mn-doc {
+    --ink: #151d25; --mut: #56626d; --line: #d9e0e6; --soft: #f3f6f9; --blue: #0a6fae; --sky: #38b2f0; --orange: #f38a1f;
+    font-family: "MN Plex", sans-serif; font-size: 9.4pt; line-height: 1.5; color: var(--ink); letter-spacing: 0;
+  }
+
+  /* ---- cover: the page's navy is its own colour (@page cover), so it reaches the paper's edges ---- */
+  .mn-print .mn-pcover { display: block; page: cover; break-after: page; position: relative; height: 250mm; overflow: hidden; color: #eaf0f4;
+    background:
+      radial-gradient(ellipse closest-side at 38% 26%, rgba(56, 178, 240, .17), transparent),
+      radial-gradient(ellipse closest-side at 72% 84%, rgba(243, 138, 31, .10), transparent); }
+  .mn-print .mn-pcover p, .mn-print .mn-pcover dl, .mn-print .mn-pcover dd { margin: 0; padding: 0; }
+  .mn-print .mn-pcover img { border: 0; border-radius: 0; margin: 0; }
+  .mn-pcover__top { display: flex; justify-content: space-between; align-items: center; padding: 0 2mm; }
+  .mn-print .mn-pcover__top img { height: 11mm; width: auto; }
+  .mn-pcover__top span { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #9fb0bf; }
+  .mn-pcover__main { padding: 0 2mm; }
+  .mn-pcover__lede span { white-space: nowrap; }
+  .mn-print p.mn-pcover__pill { display: inline-block; margin-top: 42mm; padding: 1.6mm 4mm; border: .6pt solid rgba(255, 255, 255, .35); border-radius: 99px;
+    font-size: 9pt; line-height: 1.5; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #cfe3f1; }
+  .mn-print p.mn-pcover__name { margin-top: 7mm; font-family: "MN Sora", sans-serif; font-weight: 800; font-size: 42pt; line-height: 1.02; letter-spacing: -.02em; color: #fff; }
+  .mn-print p.mn-pcover__kind { margin-top: 3mm; font-family: "MN Sora", sans-serif; font-weight: 700; font-size: 22pt; line-height: 1.5; color: var(--orange); }
+  .mn-print p.mn-pcover__lede { margin-top: 7mm; max-width: 130mm; font-size: 11.5pt; line-height: 1.55; color: #c6d2dc; }
+  .mn-print .mn-pcover__photo { position: absolute; left: 2mm; top: 154mm; width: 170mm; height: auto; }
+  .mn-print dl.mn-pcover__facts { position: absolute; left: 2mm; right: 2mm; bottom: 5mm; display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: .6pt solid rgba(255, 255, 255, .25); padding-top: 5mm; }
+  .mn-pcover__facts dt { margin: 0; font-size: 7.5pt; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: #8fa1b1; }
+  .mn-print .mn-pcover__facts dd { margin-top: 1.5mm; font-family: "MN Sora", sans-serif; font-weight: 700; font-size: 13pt; color: #fff; }
+
+  /* ---- contents ---- */
+  .mn-print .mn-print__toc { page: contents; margin: 0; break-after: page; }
+  .mn-print .mn-print__toc > h1 { margin: 0 0 6mm; font-family: "MN Sora", sans-serif; font-weight: 800; font-size: 24pt; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
+  .mn-print .mn-print__toc li { margin: .6mm 0; padding: 0; break-inside: avoid; }
+  .mn-print .mn-print__toc li a { display: flex; align-items: baseline; gap: 2mm; line-height: 1.5; color: var(--ink); }
+  .mn-print .mn-print__toc .mn-toc__ch { margin-top: 3.2mm !important; break-after: avoid; }
+  .mn-print .mn-print__toc .mn-toc__ch a { padding: 0 0 1mm; border-bottom: .6pt solid var(--ink); font-family: "MN Sora", sans-serif; font-weight: 700; font-size: 10.5pt; }
+  .mn-print .mn-print__toc .mn-toc__sec a { padding: .75mm 0 .75mm 9mm; font-size: 8.8pt; font-weight: 400; }
+  .mn-print .mn-toc__ch .mn-toc__n { min-width: 9mm; color: var(--blue); }
+  .mn-print .mn-toc__sec .mn-toc__n { min-width: 11mm; color: var(--mut); }
+  .mn-print .mn-toc__dots { display: block; flex: 1; border-bottom: .8pt dotted #b7c1ca; transform: translateY(-1mm); }
+  .mn-print .mn-toc__ch .mn-toc__dots { border: 0; }
+  .mn-print .mn-toc__pg { display: block; min-width: 8mm; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ---- a chapter's opener page ---- */
+  .mn-print .mn-print__page { break-before: auto; margin: 0; }
+  .mn-print .mn-print__chapter { break-before: page; break-after: page; }
+  .mn-print .mn-print__chapter > h1 { margin: 0; padding-top: 18mm; font-family: "MN Sora", sans-serif; font-weight: 800; font-size: 30pt; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+  .mn-print .mn-print__chapter > h1 .mn-print__n { display: block; font-size: 64pt; line-height: 1; letter-spacing: 0; color: var(--blue); }
+  .mn-print .mn-print__chapter > h1 .mn-print__n::after { content: ""; display: block; width: 22mm; height: 1.6mm; margin: 5mm 0 6mm; border-radius: 1mm; background: linear-gradient(90deg, var(--sky), var(--orange)); }
+  .mn-print .mn-print__chapter > .mn-print__desc { margin: 4mm 0 8mm; max-width: 140mm; font-size: 12pt; color: var(--mut); }
+  .mn-print .mn-print__chapter > p:not(.mn-print__desc) { max-width: 150mm; font-size: 10pt; }
+  .mn-print .mn-pcards { margin: 6mm 0 0; border-top: .8pt solid var(--ink); }
+  .mn-print .mn-pcards > li { display: grid; grid-template-columns: 62mm 1fr; gap: 5mm; margin: 0; padding: 2.4mm 0; border-bottom: .5pt solid var(--line); break-inside: avoid; }
+  .mn-print .mn-print__page .mn-pcards > li > a { color: var(--ink); font-weight: 600; }
+  .mn-print .mn-pcards > li > div, .mn-print .mn-pcards > li > div p { margin: 0; font-size: 8.8pt; color: var(--mut); }
+
+  /* ---- a section ---- */
+  .mn-print .mn-print__section { padding-top: 10mm; }
+  .mn-print .mn-print__section > h1 { margin: 0; padding-top: 3mm; border-top: 1.4pt solid var(--ink); font-family: "MN Sora", sans-serif; font-weight: 700; font-size: 15pt; line-height: 1.2; color: var(--ink); }
+  .mn-print .mn-print__section > h1 .mn-print__n { margin-right: 1mm; color: var(--blue); }
+  .mn-print .mn-print__section > .mn-print__desc { margin: 1.5mm 0 3mm; font-size: 9.8pt; color: var(--mut); break-inside: avoid; break-after: avoid; }
+  .mn-print .mn-print__page :is(h2, h3, h4) { display: block; color: var(--ink); letter-spacing: 0; line-height: 1.5; }
+  .mn-print .mn-print__page h2 { margin: 5mm 0 1.5mm; font-family: "MN Sora", sans-serif; font-weight: 700; font-size: 11pt; }
+  .mn-print .mn-print__page h3 { margin: 4mm 0 1mm; font-weight: 600; font-size: 9.8pt; }
+  .mn-print .mn-print__page h4 { margin: 3mm 0 1mm; font-weight: 600; font-size: 9.4pt; }
+  .mn-print .mn-print__page :is(h2, h3, h4) > a { color: inherit; font-weight: inherit; }
+  .mn-print .mn-print__page button { display: none; }
+
+  .mn-print .mn-print__page p { margin: 0 0 2.2mm; }
+  .mn-print .mn-print__page :is(ul, ol):not(.mn-pcards) { margin: 0 0 2.5mm; padding-left: 5.5mm; }
+  .mn-print .mn-print__page ul:not(.mn-pcards) { list-style: disc; }
+  .mn-print .mn-print__page :is(ul, ol) ul:not(.mn-pcards) { list-style: circle; }
+  .mn-print .mn-print__page :is(ul, ol):not(.mn-pcards) > li { margin: .6mm 0; padding: 0; }
+  .mn-print .mn-print__page li::marker { color: var(--ink); }
+  .mn-print .mn-print__page li > p { margin: 0; }
+  .mn-print .mn-print__page a { color: var(--blue); font-weight: inherit; text-decoration: none; border: 0; box-shadow: none; background: none; }
+  .mn-print .mn-print__page strong { font-weight: 600; color: inherit; }
+  .mn-print .mn-print__page :not(pre) > code { padding: 0 2pt; border: .5pt solid #e3e8ed; border-radius: 2pt; background: var(--soft); color: inherit; font-family: Consolas, "Courier New", monospace; font-size: .92em; font-weight: inherit; }
+  .mn-print .mn-print__page :not(pre) > code::before, .mn-print .mn-print__page :not(pre) > code::after { content: none; }
+  .mn-print p.mn-meta { display: inline-block; margin: 0 0 3mm !important; padding: .6mm 3mm; border: .5pt solid var(--line); border-radius: 99px; background: var(--soft); font-size: 8pt; color: var(--mut); break-after: avoid; }
+  .mn-print .mn-meta strong { color: var(--ink); }
+  .mn-print .mn-meta__sep { margin: 0 1.5mm; opacity: 1; }
+
+  /* tables */
+  .mn-print .mn-print__page div:has(> table) { margin: 2mm 0 4mm; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; }
+  .mn-print .mn-print__page table { display: table; width: 100%; margin: 0; border: 0; border-radius: 0; border-collapse: collapse; background: none; font-size: 8.4pt; line-height: 1.4; }
+  .mn-print .mn-print__page :is(th, td) { min-width: 0; text-align: left; color: var(--ink); font-size: inherit; line-height: inherit; word-break: normal; overflow-wrap: break-word; }
+  .mn-print .mn-print__page :is(th, td) :is(p, li) { overflow-wrap: break-word; }
+  .mn-print .mn-print__page :is(th, td) code { word-break: break-word; }
+  .mn-print .mn-print__page th { padding: 1.4mm 2mm; border: .5pt solid #c9d6e1; background: #e9f1f8; font-weight: 600; vertical-align: bottom; }
+  .mn-print .mn-print__page td { padding: 1.3mm 2mm; border: .5pt solid var(--line); background: #fff; vertical-align: top; }
+  .mn-print .mn-print__page tbody tr:nth-child(even) td { background: #fafbfc; }
+  .mn-print .mn-print__page td p { margin: 0; }
+
+  /* notes: Note and Tip blue, Important and Warning orange, Caution red */
+  .mn-print .mn-print__page div[style*="--callout-color"] { display: block; margin: 2.5mm 0 4mm; padding: 2mm 3mm; border: .5pt solid var(--line); border-left: 1.6pt solid var(--blue); border-radius: 1.5mm; background: #f4f8fb; box-shadow: none; font-size: 9pt; line-height: 1.5; break-inside: avoid; }
+  .mn-print .mn-print__page div[style*="fd-warning"] { border-left-color: var(--orange); background: #fff7ee; }
+  .mn-print .mn-print__page div[style*="fd-error"] { border-left-color: #c0392b; background: #fdf1ef; }
+  .mn-print .mn-print__page div[style*="--callout-color"] > :is(svg, [role="none"]) { display: none; }
+  .mn-print .mn-print__page div[style*="--callout-color"] > div { display: block; color: var(--ink); }
+  .mn-print .mn-print__page div[style*="--callout-color"] .prose-no-margin { color: var(--ink); }
+  .mn-print .mn-print__page div[style*="--callout-color"] p.font-medium { margin: 0 0 .8mm !important; font-weight: 600; }
+  .mn-print .mn-print__page div[style*="--callout-color"] .prose-no-margin > :last-child { margin-bottom: 0; }
+
+  /* commands and pictures */
+  .mn-print .mn-print__page figure.shiki { margin: 2mm 0 4mm; padding: 2.5mm 3mm; border: .5pt solid var(--line); border-left: 1.6pt solid var(--blue); border-radius: 1.5mm; background: var(--soft); box-shadow: none; }
+  /* the website's dark bar with the Copy button is for the screen */
+  .mn-print .mn-print__page figure.shiki::before, .mn-print .mn-print__page figure.shiki > div:has(> button) { display: none; }
+  .mn-print .mn-print__page figure.shiki :is(div, pre, code) { margin: 0; padding: 0; border: 0; max-height: none; background: none; font-family: Consolas, "Courier New", monospace; font-size: 8pt; line-height: 1.45; }
+  .mn-print .mn-print__page figure.shiki span { color: var(--ink) !important; }
+  .mn-print .mn-shot { margin: 3mm 0; }
+  .mn-print .mn-shot img { border: .5pt solid var(--line); border-radius: 1.5mm; margin: 0; }
+}

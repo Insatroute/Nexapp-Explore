@@ -110,14 +110,63 @@
 .mn-print__head { margin-bottom: 2rem; }
 .mn-print__page > h1 { margin: 2.5rem 0 0.5rem; font-size: 1.6rem; font-weight: 700; }
 .mn-print__desc { color: var(--color-fd-muted-foreground); }
+/* the whole manual's contents: chapters, with their sections beneath (each a link to where it starts) */
+.mn-print__toc { margin: 2rem 0; }
+.mn-print__toc > h1 { margin: 0 0 1rem; font-size: 1.6rem; font-weight: 700; }
+.mn-print__toc ol { list-style: none; margin: 0; padding: 0; }
+.mn-print__toc li { margin: 0; }
+.mn-print__toc a { display: flex; gap: 0.6rem; padding: 2px 0; color: var(--color-fd-foreground); text-decoration: none; }
+.mn-print__toc a:hover { color: var(--color-fd-primary); }
+.mn-toc__ch { margin-top: 0.7rem !important; break-after: avoid; }
+.mn-toc__ch a { font-weight: 700; border-bottom: 1px solid var(--mn-hair); padding-bottom: 3px; }
+.mn-toc__ch .mn-toc__n { color: var(--color-fd-primary); }
+.mn-toc__sec a { padding-left: 2.2rem; font-size: 0.92em; }
+.mn-toc__sec .mn-toc__n { color: var(--color-fd-muted-foreground); }
+.mn-toc__n { min-width: 2.6rem; font-variant-numeric: tabular-nums; }
 
-/* ---- Print / PDF: the document only ------------------------------------------------------ */
+/* ---- Print and Save as PDF --------------------------------------------------------------------
+   Every page prints from its own tools ("Export this page as PDF"), and the whole manual from the cover's
+   "Download PDF" (the print page). Both are the browser's own Save as PDF, so the PDF is always as current as
+   the pages (owner, 23 Dec 2026). A4, the text across the full width of the paper, tables that continue onto
+   the next page with their headings repeated, and "Page N of M" at the foot of every page. */
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm;
+  @bottom-left { content: "Nexapp 5G Router User Manual"; font-size: 8pt; color: #667085; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #667085; }
+}
 @media print {
-  .mn-sidebar, #nd-sidebar, #nd-nav, #nd-subnav, #nd-toc, #nd-tocnav, header, footer,
+  html { font-size: 13px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: transparent !important; } /* the white is the page's own (@page), so the cover page can be navy */
+  /* the screen's furniture (the manual's cover is a <header> too, and stays) */
+  .mn-sidebar, #nd-sidebar, #nd-nav, #nd-subnav, #nd-toc, #nd-tocnav, header:not(.mn-cover), footer,
   .mn-actions, .mn-printbtn, .mn-cover__acts, .mn-edtabs, .mn-noprint, [data-search] { display: none !important; }
-  #nd-docs-layout { --fd-sidebar-col: 0px !important; padding: 0 !important; }
-  .mn-print__page { break-before: page; }
-  .mn-chapter, .mn-shot, .mn-doc pre, .mn-doc table, tr { break-inside: avoid; }
+  /* the layout's grid keeps empty columns where the sidebar and the page contents were: none on paper */
+  #nd-docs-layout { --fd-sidebar-col: 0px !important; --fd-sidebar-width: 0px !important; padding: 0 !important; }
+  #nd-docs-layout, #nd-docs-layout > main { display: block !important; }
+  /* on paper only the page itself: the sidebar's sticky full-height wrapper and the contents column go */
+  #nd-docs-layout > :not(main):not(.mn-print) { display: none !important; }
+  #nd-docs-layout { min-height: 0 !important; }
+  #nd-page, .mn-print { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+  /* a page's own footer (previous / next page, last changed) is for the screen */
+  #nd-page > footer, #nd-page nav[aria-label="pagination"] { display: none !important; }
+
+  /* wide things fit the paper */
+  img, svg, video, figure { max-width: 100% !important; height: auto; }
+  .overflow-auto, .overflow-x-auto, [class*="overflow-"] { overflow: visible !important; }
+  pre, pre code { white-space: pre-wrap !important; word-break: break-word; overflow: visible !important; }
+  table { width: 100% !important; table-layout: auto; }
+  td, th { word-break: break-word; }
+
+  /* where pages break: a table may run on (its heading row repeats), a row, picture, note or code block may not */
+  table { break-inside: auto !important; }
+  thead { display: table-header-group; }
+  tr, .mn-shot, .mn-doc pre, figure, blockquote, [role="note"], .mn-chapter { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+
+  /* the whole manual on paper is designed in print/print.css; its cover stands in for the screen's */
+  .mn-print__cover { display: none !important; }
 }
 
 /* the page's list styling indents a <dd>; a fact's value sits under its label */

@@ -34,7 +34,8 @@
     "trustiq:generate": "node --experimental-strip-types ./trustiq/generate-docs.ts",
     "5g:menu": "node --experimental-strip-types ./nexapp-5g/extract-menu.private.ts",
     "5g:generate": "node --experimental-strip-types ./nexapp-5g/generate.ts",
-    "5g:check": "node --experimental-strip-types ./nexapp-5g/generate.ts --check"
+    "5g:check": "node --experimental-strip-types ./nexapp-5g/generate.ts --check",
+    "5g:pages": "node ./nexapp-5g/print-pages.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

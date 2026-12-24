@@ -20,6 +20,16 @@ npm run 5g:generate    # content/5g-router and the pages' Markdown twins
 npm run dev            # http://localhost:3001/kb/5g-router/
 ```
 
+The PDF is the browser's own Save as PDF of the print page (design: `app/5g-router/print/print.css`). The
+page numbers in its contents are measured, so after any change to the text or to that design, with the
+site running:
+
+```bash
+npm run 5g:pages       # writes print-pages.json: commit it
+```
+
+Until then the contents print without page numbers, never with wrong ones.
+
 After a firmware change that touches the menu (needs the private script):
 
 ```bash
