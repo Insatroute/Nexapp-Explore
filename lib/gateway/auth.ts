@@ -14,6 +14,7 @@
 import { randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { findUser } from '../accounts/users.ts';
+import { accountHandbooks } from './login.ts';
 import { findBundle } from '../bundles/config.ts';
 import { parseKey } from '../integration/keys.ts';
 import { authenticateKey, IntegrationError, keyStatus, type Platform } from '../integration/registry.ts';
@@ -71,7 +72,7 @@ export async function authenticateSession(g: Gateway, req: IncomingMessage): Pro
   if (claims.acct) {
     // A KB account's session lasts only while the account does, for its own platform.
     const user = g.users ? findUser(await g.users.get(), claims.sub) : undefined;
-    if (!user || !user.enabled || user.platform !== platform.id) invalidToken();
+    if (!user || !user.enabled || !user.platforms.includes(platform.id)) invalidToken();
   }
   return { claims, platform };
 }
@@ -184,6 +185,9 @@ export async function handleLaunch(g: Gateway, req: IncomingMessage, res: Server
 export async function handleSession(g: Gateway, req: IncomingMessage, res: ServerResponse): Promise<void> {
   const { claims, platform } = await authenticateSession(g, req);
   const bundle = findBundle(g.bundles, platform.bundle);
+  // A KB account given several platforms: all of them (this one included), each marked whether it can open now.
+  const account = claims.acct && !req.headers.authorization && g.users ? findUser(await g.users.get(), claims.sub) : undefined;
+  const choices = account ? await accountHandbooks(g, account) : [];
   sendJson(res, 200, {
     platform: { id: platform.id, name: platform.name },
     user: userView(claims),
@@ -195,6 +199,7 @@ export async function handleSession(g: Gateway, req: IncomingMessage, res: Serve
     // 'account': a session from the KB's own sign-in form (a KB account), which it can end.
     signed_in_by: req.headers.authorization?.startsWith('Bearer ') ? 'platform' : claims.acct ? 'account' : 'kb',
     home_url: `${g.bundles.basePath}/`,
+    ...(choices.length > 1 ? { platforms: choices.map((c) => ({ id: c.platform.id, name: c.platform.name, bundle_title: c.bundleTitle, available: c.available, url: c.url })) } : {}),
   });
 }
 

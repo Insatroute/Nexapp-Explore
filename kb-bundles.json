@@ -6,7 +6,8 @@
     "404",
     "404.html",
     "_not-found",
-    "icon.svg"
+    "icon.svg",
+    "brand"
   ],
   "bundles": [
     {
@@ -53,6 +54,6 @@
         "trustiq-md"
       ]
     },
-    { "id": "nexapp-5g", "title": "Nexapp 5G Router manual", "names": [], "routes": ["5g-router"] }
+    { "id": "nexapp-5g", "title": "Nexapp 5G Router manual", "names": [], "routes": ["5g-router"], "files": ["md"], "mentions": ["SD-WAN Lite", "Nexapp Controller"] }
   ]
 }

@@ -1,10 +1,12 @@
 /**
  * The email and password form on the KB's sign-in page (on with KB_LOGIN=on):
  *
- *   POST auth/login/   username + password → a KB session for the account's platform
+ *   POST auth/login/   username + password → a KB session for the account's first platform
+ *   POST auth/switch/  {platform} → the same account, on another of its platforms
  *
  * The accounts are the KB's own (lib/accounts, managed with `npm run kb:user`), not any
- * platform's logins. Each one opens exactly one platform's documentation.
+ * platform's logins. Each opens the documentation of the platforms it was given, one at a
+ * time: a session is for one platform, and auth/switch/ moves it to another of them.
  *
  * It takes an ordinary HTML form post and answers with a 303 into the KB with a session
  * cookie, or the form again with a message. The session is the same kind a launch link
@@ -19,12 +21,13 @@
 import { randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dummyPasswordHash, findUser, verifyPassword, type KbUser } from '../accounts/users.ts';
-import { isUsable } from '../integration/types.ts';
+import { isUsable, type Platform, type StoredKey } from '../integration/types.ts';
+import { authenticateSession } from './auth.ts';
 import { errorPage, type LoginView } from './error-page.ts';
 import { GatewayError } from './errors.ts';
-import { baseHeaders, clientIp, sessionCookie } from './http.ts';
+import { baseHeaders, clientIp, readJson, sendJson, sessionCookie } from './http.ts';
 import type { Gateway } from './server.ts';
-import { issueToken, type AccessClaims } from './tokens.ts';
+import { invalidToken, issueToken, type AccessClaims } from './tokens.ts';
 
 const MAX_FORM_BYTES = 8 * 1024;
 /** Wrong passwords allowed per account before it is locked for LOCK_SECONDS. */
@@ -100,32 +103,104 @@ async function checkAccount(g: Gateway, username: string, password: string): Pro
   return ok && user?.enabled ? user : undefined;
 }
 
-/** Opens a KB session for the account and sends the browser into the KB. */
-async function signedIn(g: Gateway, res: ServerResponse, user: KbUser): Promise<void> {
-  const platform = (await g.registry.get()).platforms.find((p) => p.id === user.platform);
+export interface Openable {
+  readonly platform: Platform;
+  readonly key: StoredKey;
+  readonly bundleTitle: string;
+}
+
+/** The account's platforms that can open now (enabled, a usable key, the bundle built), in the account's order. */
+export async function openablePlatforms(g: Gateway, user: KbUser): Promise<Openable[]> {
+  const { platforms } = await g.registry.get();
   const now = g.now();
-  const key = platform?.keys.filter((k) => isUsable(k, now)).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
-  if (!platform || !platform.enabled || !key) {
+  const out: Openable[] = [];
+  for (const id of user.platforms) {
+    const platform = platforms.find((p) => p.id === id);
+    const key = platform?.keys.filter((k) => isUsable(k, now)).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+    if (!platform || !platform.enabled || !key || !(await g.bundleReady(platform.bundle))) continue;
+    out.push({ platform, key, bundleTitle: g.bundles.bundles.find((b) => b.id === platform.bundle)?.title ?? platform.name });
+  }
+  return out;
+}
+
+/**
+ * A session cookie for the account on one of its platforms: the one asked for, or at
+ * sign-in the first that can open. A platform the account was not given never opens.
+ */
+/** A handbook an account was given, and whether it can open now (see openablePlatforms). */
+export interface AccountHandbook {
+  readonly platform: Platform;
+  readonly bundleTitle: string;
+  readonly available: boolean;
+  /** Where the handbook opens: its first documentation root, e.g. /kb/controller/. */
+  readonly url: string;
+}
+
+/**
+ * Every registered platform the account was given, in its order, each marked whether it
+ * can open now, so the KB home can show the ones that cannot (disabled, no usable key, or
+ * not built on this server) without offering to open them.
+ */
+export async function accountHandbooks(g: Gateway, user: KbUser): Promise<AccountHandbook[]> {
+  const { platforms } = await g.registry.get();
+  const open = new Set((await openablePlatforms(g, user)).map((o) => o.platform.id));
+  return user.platforms.flatMap((id) => {
+    const platform = platforms.find((p) => p.id === id);
+    if (!platform) return [];
+    const bundle = g.bundles.bundles.find((b) => b.id === platform.bundle);
+    const url = `${g.bundles.basePath}/${bundle?.routes[0] ?? ''}${bundle ? '/' : ''}`;
+    return [{ platform, bundleTitle: bundle?.title ?? platform.name, available: open.has(id), url }];
+  });
+}
+
+async function accountSession(g: Gateway, user: KbUser, via: 'login' | 'switch', wanted?: string): Promise<string> {
+  const openable = await openablePlatforms(g, user);
+  const pick = wanted === undefined ? openable[0] : openable.find((o) => o.platform.id === wanted);
+  if (!pick) {
+    if (wanted !== undefined && !user.platforms.includes(wanted)) {
+      throw new GatewayError(403, 'not_allowed', 'This account cannot open that documentation.');
+    }
     throw new GatewayError(503, 'login_unavailable', 'The Knowledge Base is not available for this account right now.');
   }
-  if (!(await g.bundleReady(platform.bundle))) {
-    throw new GatewayError(503, 'bundle_unavailable', 'The documentation for this account is not available right now.');
-  }
+  const now = g.now();
   const iat = Math.floor(now.getTime() / 1000);
   const claims: AccessClaims = {
-    v: 1, tid: randomBytes(16).toString('base64url'), pid: platform.id, kp: key.prefix,
+    v: 1, tid: randomBytes(16).toString('base64url'), pid: pick.platform.id, kp: pick.key.prefix,
     sub: user.username, name: user.name ?? user.username,
     ...(user.username.includes('@') ? { email: user.username } : {}),
     acct: true, iat, exp: iat + g.config.tokenTtlSeconds,
   };
-  await g.audit({ event: 'session_started', platform: platform.id, prefix: key.prefix, detail: { user: user.username, via: 'login', tid: claims.tid } });
-  res.writeHead(303, {
-    location: `${g.bundles.basePath}/`,
-    'set-cookie': sessionCookie(issueToken(claims, g.secret), g.config.tokenTtlSeconds, g.bundles.basePath, g.config.secureCookies),
-    'cache-control': 'no-store',
-    'referrer-policy': 'no-referrer',
-  });
+  await g.audit({ event: 'session_started', platform: pick.platform.id, prefix: pick.key.prefix, detail: { user: user.username, via, tid: claims.tid } });
+  return sessionCookie(issueToken(claims, g.secret), g.config.tokenTtlSeconds, g.bundles.basePath, g.config.secureCookies);
+}
+
+/** Opens a KB session for the account and sends the browser into the KB. */
+async function signedIn(g: Gateway, res: ServerResponse, user: KbUser): Promise<void> {
+  const cookie = await accountSession(g, user, 'login');
+  res.writeHead(303, { location: `${g.bundles.basePath}/`, 'set-cookie': cookie, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' });
   res.end();
+}
+
+/**
+ * POST auth/switch/ {"platform": "<id>"}: a signed-in KB account moves to another of
+ * its platforms. The old session ends and a new one, for that platform only, begins.
+ * JSON only, so another site cannot send it without the browser's CORS preflight.
+ */
+export async function handleSwitch(g: Gateway, req: IncomingMessage, res: ServerResponse): Promise<void> {
+  checkRequest(g, req);
+  const type = (req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
+  if (type !== 'application/json') throw new GatewayError(415, 'unsupported_media_type', 'Send {"platform": "<id>"} as application/json');
+  const { claims } = await authenticateSession(g, req);
+  if (!claims.acct || req.headers.authorization) throw new GatewayError(403, 'not_allowed', 'Only a Knowledge Base account can switch documentation.');
+  const body = await readJson(req);
+  const wanted = (body as { platform?: unknown } | null)?.platform;
+  if (typeof wanted !== 'string' || !wanted) throw new GatewayError(400, 'invalid_request', 'Say which platform: {"platform": "<id>"}');
+  const user = findUser(await g.users!.get(), claims.sub);
+  if (!user || !user.enabled) invalidToken();
+  const cookie = await accountSession(g, user, 'switch', wanted);
+  const now = g.now().getTime();
+  g.loggedOut.set(claims.tid, true, claims.exp * 1000, now);
+  sendJson(res, 200, { home_url: `${g.bundles.basePath}/` }, { 'set-cookie': cookie });
 }
 
 export async function handleLogin(g: Gateway, req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -151,7 +226,7 @@ export async function handleLogin(g: Gateway, req: IncomingMessage, res: ServerR
     } catch {
       // full of live entries under a flood: the per-IP limit still applies
     }
-    await g.audit({ event: 'login_failed', platform: findUser(await g.users!.get(), username)?.platform ?? 'unknown', detail: { user: lockKey.slice(0, 200), ip: clientIp(req, g.config.trustProxy) } });
+    await g.audit({ event: 'login_failed', platform: findUser(await g.users!.get(), username)?.platforms[0] ?? 'unknown', detail: { user: lockKey.slice(0, 200), ip: clientIp(req, g.config.trustProxy) } });
     sendPage(g, res, 401, loginView(g, { error: WRONG, username }));
     return;
   }

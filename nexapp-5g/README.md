@@ -10,7 +10,7 @@ the SSE manual: a cover with the model, firmware and issue date, numbered chapte
 |---|---|
 | The menu: groups and pages, in order, with the names the router shows | The router's web interface, read into `menu-manifest.json` (committed) by a private Nexapp script |
 | What each page does, its settings, limits and defaults, and the tasks | `manual/`: one Markdown file per section, written from the firmware's page source |
-| Pictures of the pages | `public/img/5g-router/<chapter>/<section>.png`, when taken (none yet) |
+| Pictures of the pages | `public/5g-router/img/<chapter>/<section>.png`, when taken (none yet) |
 
 ## Running it
 

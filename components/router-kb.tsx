@@ -17,6 +17,7 @@
  */
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import Link from 'next/link';
+import { NcUserMenu } from '@/components/controller-user-menu';
 import { usePathname } from 'next/navigation';
 import { Check, ChevronRight, Focus, House, Link2, List, Pin, Search, X } from 'lucide-react';
 import { useActiveAnchors, useTOCItems, TOCScrollArea } from 'fumadocs-ui/components/toc';
@@ -327,14 +328,18 @@ export function RouterToc() {
 /* ---------------------------------------------------------------- Breadcrumb and footer ---- */
 export function RouterBreadcrumb(props: ComponentProps<typeof PageBreadcrumb>) {
   return (
-    <div className="mn-noprint mn-crumbs">
-      <Link href="/5g-router" prefetch={false} className="mn-crumbs__home" aria-label="Manual home" title="Manual home">
-        <House size={14} />
-      </Link>
-      <span className="mn-crumbs__sep" aria-hidden="true">
-        ›
-      </span>
-      <PageBreadcrumb {...props} />
+    <div className="mn-noprint nc-topbar">
+      <div className="mn-crumbs">
+        <Link href="/5g-router" prefetch={false} className="mn-crumbs__home" aria-label="Manual home" title="Manual home">
+          <House size={14} />
+        </Link>
+        <span className="mn-crumbs__sep" aria-hidden="true">
+          ›
+        </span>
+        <PageBreadcrumb {...props} />
+      </div>
+      {/* who is reading, the same in every handbook */}
+      <NcUserMenu />
     </div>
   );
 }

@@ -89,6 +89,7 @@ interface Rule {
 
 function foreignRules(bundleId: string, config: BundleConfig): Rule[] {
   const rules: Rule[] = [];
+  const allowed = new Set(findBundle(config, bundleId).mentions.map((m) => m.toLowerCase()));
   for (const other of config.bundles.filter((b) => b.id !== bundleId)) {
     for (const route of other.routes) {
       rules.push({
@@ -98,6 +99,7 @@ function foreignRules(bundleId: string, config: BundleConfig): Rule[] {
       });
     }
     for (const name of new Set([...other.names, other.title])) {
+      if (allowed.has(name.toLowerCase())) continue;
       rules.push({
         pattern: new RegExp(escapeRegExp(name), 'i'),
         linksOnly: false,

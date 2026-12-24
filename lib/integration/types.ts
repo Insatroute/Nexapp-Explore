@@ -87,6 +87,7 @@ export type AuditEventName =
   | 'user_password_changed'
   | 'user_enabled'
   | 'user_disabled'
+  | 'user_platforms_changed'
   | 'session_ended';
 
 /** An audit record. Carries key prefixes only, never a key or a hash. */

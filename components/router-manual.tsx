@@ -15,9 +15,13 @@ import {
   AppWindow,
   BookA,
   BookOpen,
+  CalendarDays,
+  ChevronRight,
   CircleHelp,
+  Cpu,
   Globe,
   Info,
+  Layers,
   LifeBuoy,
   ListChecks,
   Lock,
@@ -57,20 +61,48 @@ export const CHAPTER_ICONS: Record<string, LucideIcon> = {
   Wifi,
 };
 
-/** The chapters on the cover, one tile each: its number, its title, how many sections. */
-export function ManualChapters({ items }: { items: { n: number | string; title: string; href: string; meta: string }[] }) {
+interface ChapterItem {
+  n: number | string;
+  title: string;
+  href: string;
+  meta: string;
+  /** A CHAPTER_ICONS name, from the chapter's _chapter.md. */
+  icon?: string;
+  /** How many sections it has. */
+  count?: number;
+}
+
+/**
+ * The chapters on the cover, in the Controller handbook's card (components/controller-manual.tsx
+ * ControllerChapters): each chapter's icon in its own colour, its title and number, how many
+ * sections, and an arrow on hover.
+ */
+export function ManualChapters({ items }: { items: ChapterItem[] }) {
   return (
-    <div className="mn-chapters">
-      {items.map((c) => (
-        <Link key={c.href} href={c.href} className="mn-chapter" prefetch={false}>
-          <span className="mn-chapter__n">{c.n}</span>
-          <span className="mn-chapter__t">
-            <span className="mn-chapter__title">{c.title}</span>
-            <span className="mn-chapter__meta">{c.meta}</span>
-          </span>
-        </Link>
-      ))}
-    </div>
+    <section aria-labelledby="mn-chapters-title" className="mn-cats">
+      <div className="mn-cats__head">
+        <h2 id="mn-chapters-title" className="mn-cats__title">Chapters</h2>
+        <p className="mn-cats__sub">Everything this manual documents, by chapter.</p>
+      </div>
+      <ul className="mn-cats__tiles">
+        {items.map((c, i) => {
+          const Icon = (c.icon && CHAPTER_ICONS[c.icon]) || BookOpen;
+          return (
+            <li key={c.href}>
+              <Link href={c.href} prefetch={false} className={`mn-cat mn-cat--${(i % 6) + 1}`}>
+                <span className="mn-cat__icon"><Icon aria-hidden /></span>
+                <span className="mn-cat__text">
+                  <span className="mn-cat__title">{c.title}</span>
+                  <span className="mn-cat__meta">Chapter {c.n}</span>
+                </span>
+                {c.count !== undefined ? <span className="mn-cat__count" title={c.meta}>{c.count}</span> : null}
+                <ChevronRight className="mn-cat__go" aria-hidden />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -80,6 +112,15 @@ export function ChapterIcon({ name }: { name: string }) {
 }
 
 /** The cover: what this manual is, the figures (model, firmware, issued, chapters, sections), and the way in. */
+/** Each cover figure's icon and the line under it, as the Controller handbook's cover has. */
+const FACT_META: Record<string, { icon: LucideIcon; caption: string }> = {
+  Model: { icon: Router, caption: 'Router this manual covers' },
+  Firmware: { icon: Cpu, caption: 'Firmware release documented' },
+  Issued: { icon: CalendarDays, caption: 'When this copy was built' },
+  Chapters: { icon: BookOpen, caption: 'Top-level chapters' },
+  Sections: { icon: Layers, caption: 'Pages you can open' },
+};
+
 export function ManualCover({ title, lede, start, print, facts }: { title: string; lede: string; start: string; print: string; facts: [string, string][] }) {
   return (
     <header className="mn-cover">
@@ -99,13 +140,21 @@ export function ManualCover({ title, lede, start, print, facts }: { title: strin
           Download PDF
         </Link>
       </div>
-      <dl className="mn-facts">
-        {facts.map(([k, v]) => (
-          <div key={k} className="mn-fact">
-            <dt>{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))}
+      {/* The figures in the Controller handbook's cards (components/controller-manual.tsx ControllerCover). */}
+      <dl className="mn-stats">
+        {facts.map(([k, v], i) => {
+          const { icon: Icon, caption } = FACT_META[k] ?? { icon: BookOpen, caption: '' };
+          return (
+            <div key={k} className={`mn-stat mn-stat--${(i % 6) + 1}`}>
+              <div className="mn-stat__top">
+                <dt className="mn-stat__label">{k}</dt>
+                <span className="mn-stat__icon" aria-hidden="true"><Icon /></span>
+              </div>
+              <dd className="mn-stat__value" title={v}>{v}</dd>
+              {caption ? <dd className="mn-stat__caption">{caption}</dd> : null}
+            </div>
+          );
+        })}
       </dl>
     </header>
   );
@@ -129,7 +178,7 @@ export function RouterMeta({ trails, who, label = 'Who can change it' }: { trail
   );
 }
 
-/** A page's picture, zoomable: public/img/5g-router/<chapter>/<section>.png, added by the generator once taken. */
+/** A page's picture, zoomable: public/5g-router/img/<chapter>/<section>.png, added by the generator once taken. */
 export function Shot({ src, alt, caption, eager }: { src: string; alt: string; caption?: ReactNode; eager?: boolean }) {
   return (
     <figure className="mn-shot">

@@ -45,8 +45,8 @@ export default function Layout({ children }: LayoutProps<'/trustiq'>) {
           ...base.nav,
           title: (
             <span className="tq-brand">
-              <img className="tq-brand__light" src="/kb/img/trustiq-brand/nexapp-logo.webp" alt="Nexapp" height={28} />
-              <img className="tq-brand__dark" src="/kb/img/trustiq-brand/nexapp-logo-white.webp" alt="Nexapp" height={28} />
+              <img className="tq-brand__light" src="/kb/brand/trustiq-nexapp-logo.webp" alt="Nexapp" height={28} />
+              <img className="tq-brand__dark" src="/kb/brand/trustiq-nexapp-logo-white.webp" alt="Nexapp" height={28} />
             </span>
           ),
           url: '/trustiq',
@@ -77,8 +77,8 @@ export default function Layout({ children }: LayoutProps<'/trustiq'>) {
               {/* the platform this manual is served from (owner, 3 Dec: "powered by Nexapp Explore, an integrated AI knowledge base platform") */}
               <a className="tq-powered" href="/kb/" title="Nexapp Explore, an integrated AI knowledge-base platform">
                 <span>Powered by</span>
-                <img className="tq-brand__light" src="/kb/img/trustiq-brand/nexapp-logo.webp" alt="Nexapp" height={14} />
-                <img className="tq-brand__dark" src="/kb/img/trustiq-brand/nexapp-logo-white.webp" alt="Nexapp" height={14} />
+                <img className="tq-brand__light" src="/kb/brand/trustiq-nexapp-logo.webp" alt="Nexapp" height={14} />
+                <img className="tq-brand__dark" src="/kb/brand/trustiq-nexapp-logo-white.webp" alt="Nexapp" height={14} />
                 <b>Explore</b>
               </a>
             </div>

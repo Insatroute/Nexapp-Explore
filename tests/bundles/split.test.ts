@@ -6,6 +6,7 @@ import { splitExport } from '../../lib/bundles/split.ts';
 import { checkBundle } from '../../lib/bundles/check.ts';
 import { readSearchDocs } from '../../lib/bundles/search.ts';
 import { CONFIG, LANDING_HTML, makeExport, SDWAN_ONLY_WORD } from './fixture.ts';
+import { parseBundleConfig } from '../../lib/bundles/config.ts';
 
 async function listFiles(dir: string, prefix = ''): Promise<string[]> {
   const out: string[] = [];
@@ -131,6 +132,34 @@ describe('checkBundle', () => {
     const { out, dist } = await makeExport({ '_next/static/chunks/a.js': 'const brand="Nexapp Controller"' });
     await splitExport({ outDir: out, distDir: dist, config: CONFIG });
     assert.match((await checkBundle(join(dist, 'sdwan-lite'), 'sdwan-lite', CONFIG)).errors.join('\n'), /"Nexapp Controller" \(controller\) is named in 1 file, e\.g\. _next\/static\/chunks\/a\.js/);
+  });
+
+  it('lets a bundle name a product it lists in "mentions", but still not link to it', async () => {
+    const config = parseBundleConfig({
+      version: 1,
+      basePath: '/kb',
+      shared: ['_next', '404', '404.html', '_not-found'],
+      bundles: [
+        { ...CONFIG.bundles[0], mentions: ['SD-WAN Lite'] },
+        CONFIG.bundles[1],
+      ],
+    });
+    const named = await makeExport({ 'controller/firmware/index.html': 'Join the router to SD-WAN Lite' });
+    await splitExport({ outDir: named.out, distDir: named.dist, config });
+    assert.deepEqual((await checkBundle(join(named.dist, 'controller'), 'controller', config)).errors, []);
+    // Only the names listed: SDWAN Lite's other name is still caught, and so is a link into its handbook.
+    const other = await makeExport({ 'controller/firmware/index.html': 'SDWAN Lite <a href="/kb/docs/">x</a>' });
+    await splitExport({ outDir: other.out, distDir: other.dist, config });
+    const errors = (await checkBundle(join(other.dist, 'controller'), 'controller', config)).errors.join('\n');
+    assert.match(errors, /"SDWAN Lite" \(sdwan-lite\) is named/);
+    assert.match(errors, /links to \/kb\/docs\/ \(sdwan-lite\)/);
+  });
+
+  it('refuses a "mentions" entry that is no other bundle\'s name', () => {
+    assert.throws(
+      () => parseBundleConfig({ version: 1, shared: [], bundles: [{ ...CONFIG.bundles[0], mentions: ['Nexapp Controller'] }, CONFIG.bundles[1]] }),
+      /mentions: "Nexapp Controller" is not the name of another bundle/,
+    );
   });
 
   it("fails a bundle holding another bundle's pages or files", async () => {

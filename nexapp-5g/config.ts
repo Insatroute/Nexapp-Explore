@@ -27,8 +27,8 @@ export const MANUAL = path.resolve(process.env.NEXAPP_5G_MANUAL ?? path.join(APP
 export const OUT = path.join(APP_ROOT, 'content', '5g-router');
 export const MD_OUT = path.join(APP_ROOT, 'public', 'md', '5g-router');
 
-/** Pictures of the router's pages: public/img/5g-router/<chapter>/<section>.png, when taken. */
-export const IMG = path.join(APP_ROOT, 'public', 'img', '5g-router');
+/** Pictures of the router's pages: public/5g-router/img/<chapter>/<section>.png, when taken (inside the manual's own folder, so they ship in its bundle). */
+export const IMG = path.join(APP_ROOT, 'public', '5g-router', 'img');
 
 /** URL prefix the handbook is served under (after the site's /kb base path). */
 export const URL_BASE = '/5g-router';

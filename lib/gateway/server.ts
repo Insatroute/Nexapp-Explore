@@ -24,7 +24,7 @@ import { authenticateSession, handleLaunch, handleLogout, handleSession, handleS
 import type { GatewayConfig } from './config.ts';
 import { GatewayError } from './errors.ts';
 import { createUserReader, type UserReader } from '../accounts/store.ts';
-import { handleLogin, loginView, wantsLoginForm } from './login.ts';
+import { handleLogin, handleSwitch, loginView, wantsLoginForm } from './login.ts';
 import { ExpiringMap } from './expiring.ts';
 import { baseHeaders, sendError, sendJson, wantsHtml } from './http.ts';
 import { RateLimiter, type Limit } from './ratelimit.ts';
@@ -86,6 +86,7 @@ const API: Record<string, Route> = {
   'auth/launch': { method: 'GET', handle: handleLaunch },
   'auth/logout': { method: 'POST', handle: handleLogout },
   'auth/login': { method: 'POST', handle: handleLogin },
+  'auth/switch': { method: 'POST', handle: handleSwitch },
   session: { method: 'GET', handle: handleSession },
 };
 

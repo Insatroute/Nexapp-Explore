@@ -13,11 +13,12 @@ type Gw = Awaited<ReturnType<typeof startGateway>>;
 const PASSWORD = 'correct horse battery staple';
 const NOW = new Date('2026-12-22T10:00:00Z');
 
-/** KB accounts held in memory: one per platform. Tests may swap the file. */
+/** KB accounts held in memory: one per platform, and one given both. Tests may swap the file. */
 async function accounts() {
   const hash = await hashPassword(PASSWORD);
-  let file: UserFile = addUser(EMPTY_USERS, { username: 'ops@nexapp.co.in', name: 'Asha Rao', platform: 'controller', passwordHash: hash }, NOW);
-  file = addUser(file, { username: 'rms-user', platform: 'rms', passwordHash: hash }, NOW);
+  let file: UserFile = addUser(EMPTY_USERS, { username: 'ops@nexapp.co.in', name: 'Asha Rao', platforms: ['controller'], passwordHash: hash }, NOW);
+  file = addUser(file, { username: 'rms-user', platforms: ['rms'], passwordHash: hash }, NOW);
+  file = addUser(file, { username: 'both@nexapp.co.in', platforms: ['controller', 'rms'], passwordHash: hash }, NOW);
   const reader: UserReader & { set(f: UserFile): void; file(): UserFile } = {
     get: async () => file,
     set: (f) => { file = f; },
@@ -197,6 +198,75 @@ describe('signing in with a KB account', () => {
       assert.match(log, /"via":"login"/);
       assert.ok(!log.includes('wrong-password'));
       assert.ok(!log.includes(PASSWORD));
+    });
+  });
+});
+
+describe('a KB account given several handbooks', () => {
+  withGateway((g, users) => {
+    const switchTo = (cookie: string, platform: string, headers: Record<string, string> = {}) =>
+      g().get('/kb/api/v1/auth/switch/', {
+        method: 'POST',
+        headers: { cookie, 'content-type': 'application/json', origin: g().base, 'sec-fetch-site': 'same-origin', ...headers },
+        body: JSON.stringify({ platform }),
+      });
+
+    it('opens the first, lists both, and switches to the other, ending the old session', async () => {
+      const first = cookieOf(await post(g(), { username: 'both@nexapp.co.in', password: PASSWORD }), 'kb_session')!;
+      assert.equal((await g().get('/kb/controller/', { headers: { cookie: first } })).status, 200);
+      assert.equal((await g().get('/kb/docs/', { headers: { cookie: first } })).status, 404, 'one handbook per session');
+      const who = await (await g().get('/kb/api/v1/session/', { headers: { cookie: first } })).json() as Record<string, any>;
+      assert.deepEqual(who.platforms.map((p: { id: string }) => p.id), ['controller', 'rms']);
+      assert.deepEqual(who.platforms.map((p: { url: string }) => p.url), ['/kb/controller/', '/kb/docs/'], 'each opens at its own handbook');
+
+      const res = await switchTo(first, 'rms');
+      assert.equal(res.status, 200);
+      const second = cookieOf(res, 'kb_session')!;
+      assert.equal((await g().get('/kb/docs/', { headers: { cookie: second } })).status, 200);
+      assert.equal((await g().get('/kb/controller/', { headers: { cookie: second } })).status, 404);
+      assert.equal((await g().get('/kb/controller/', { headers: { cookie: first } })).status, 401, 'the old session ended');
+    });
+
+    it('lists a handbook it was given that cannot open right now, marked unavailable, and never switches to it', async () => {
+      const cookie = cookieOf(await post(g(), { username: 'both@nexapp.co.in', password: PASSWORD }), 'kb_session')!;
+      await g().update((r, c) => setPlatformEnabled(r, 'rms', false, c));
+      try {
+        const who = await (await g().get('/kb/api/v1/session/', { headers: { cookie } })).json() as Record<string, any>;
+        assert.deepEqual(who.platforms.map((p: { id: string; available: boolean }) => [p.id, p.available]), [['controller', true], ['rms', false]]);
+        assert.equal((await switchTo(cookie, 'rms')).status, 503);
+      } finally {
+        await g().update((r, c) => setPlatformEnabled(r, 'rms', true, c));
+      }
+    });
+
+    it('never switches to a handbook the account was not given', async () => {
+      const cookie = cookieOf(await post(g(), { username: 'ops@nexapp.co.in', password: PASSWORD }), 'kb_session')!;
+      assert.equal((await switchTo(cookie, 'rms')).status, 403);
+      const who = await (await g().get('/kb/api/v1/session/', { headers: { cookie } })).json() as Record<string, any>;
+      assert.equal(who.platforms, undefined, 'one handbook: nothing to switch to');
+    });
+
+    it('takes only JSON from the KB page, and only for a KB account', async () => {
+      const cookie = cookieOf(await post(g(), { username: 'both@nexapp.co.in', password: PASSWORD }), 'kb_session')!;
+      assert.equal((await switchTo(cookie, 'rms', { 'sec-fetch-site': 'cross-site' })).status, 403);
+      assert.equal((await switchTo(cookie, 'rms', { 'content-type': 'text/plain' })).status, 415);
+      const { access_token: bearer } = await g().token('controller');
+      const viaPlatform = await g().get('/kb/api/v1/auth/switch/', {
+        method: 'POST', bearer, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ platform: 'rms' }),
+      });
+      assert.equal(viaPlatform.status, 403);
+    });
+
+    it('ends a session on a handbook the account no longer has', async () => {
+      const first = cookieOf(await post(g(), { username: 'both@nexapp.co.in', password: PASSWORD }), 'kb_session')!;
+      const onRms = cookieOf(await switchTo(first, 'rms'), 'kb_session')!;
+      const before = users().file();
+      users().set({ ...before, users: before.users.map((u) => (u.username === 'both@nexapp.co.in' ? { ...u, platforms: ['controller'] } : u)) });
+      try {
+        assert.equal((await g().get('/kb/docs/', { headers: { cookie: onRms } })).status, 401);
+      } finally {
+        users().set(before);
+      }
     });
   });
 });

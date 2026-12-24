@@ -2,8 +2,10 @@
  * Knowledge Base sign-in accounts, for the form on the KB's sign-in page.
  *
  * The KB's own accounts, separate from any platform's logins. They are kept in a JSON
- * file (no database), written only by `npm run kb:user`, and each one is tied to one
- * registered platform: it opens that platform's documentation and nothing else.
+ * file (no database), written only by `npm run kb:user`, and each one is given one or
+ * more registered platforms: it opens those platforms' documentation and nothing else,
+ * one at a time (a session is always for one platform; the reader can switch).
+ * Older files with a single "platform" still load.
  *
  * Passwords are never stored: only a scrypt hash with a per-user random salt.
  * The file is plain data and every change returns a new copy.
@@ -18,8 +20,8 @@ export interface KbUser {
   readonly username: string;
   /** Shown on the KB dashboard. */
   readonly name?: string;
-  /** The registered platform whose documentation this account opens. */
-  readonly platform: string;
+  /** The registered platforms whose documentation this account may open; the first opens at sign-in. */
+  readonly platforms: readonly string[];
   readonly passwordHash: string;
   readonly enabled: boolean;
   readonly createdAt: string;
@@ -103,8 +105,11 @@ function checkUser(u: unknown, at: string): KbUser {
   const str = (k: string) => (typeof o[k] === 'string' ? (o[k] as string) : undefined);
   const username = str('username');
   if (!username || !USERNAME_PATTERN.test(username)) throw new UserError(`${at}.username is not a valid username`);
-  const platform = str('platform');
-  if (!platform || !ID_PATTERN.test(platform)) throw new UserError(`${at}.platform is not a platform id`);
+  // "platforms" (a list); an older file has one "platform".
+  const raw = Array.isArray(o.platforms) ? o.platforms : typeof o.platform === 'string' ? [o.platform] : undefined;
+  if (!raw || raw.length === 0) throw new UserError(`${at}.platforms must list at least one platform id`);
+  if (raw.some((p) => typeof p !== 'string' || !ID_PATTERN.test(p))) throw new UserError(`${at}.platforms must hold platform ids`);
+  const platforms = Object.freeze([...new Set(raw as string[])]);
   const passwordHash = str('passwordHash');
   if (!passwordHash || !HASH_PATTERN.test(passwordHash)) throw new UserError(`${at}.passwordHash is not a password hash`);
   if (typeof o.enabled !== 'boolean') throw new UserError(`${at}.enabled must be true or false`);
@@ -114,7 +119,7 @@ function checkUser(u: unknown, at: string): KbUser {
   const updatedAt = str('updatedAt');
   if (!createdAt || Number.isNaN(Date.parse(createdAt))) throw new UserError(`${at}.createdAt must be a date`);
   if (!updatedAt || Number.isNaN(Date.parse(updatedAt))) throw new UserError(`${at}.updatedAt must be a date`);
-  return Object.freeze({ username, ...(name ? { name } : {}), platform, passwordHash, enabled: o.enabled, createdAt, updatedAt });
+  return Object.freeze({ username, ...(name ? { name } : {}), platforms, passwordHash, enabled: o.enabled, createdAt, updatedAt });
 }
 
 export function parseUsers(json: unknown): UserFile {
@@ -140,20 +145,22 @@ export function findUser(file: UserFile, username: string): KbUser | undefined {
 
 export function addUser(
   file: UserFile,
-  input: { username: string; platform: string; passwordHash: string; name?: string },
+  input: { username: string; platforms: readonly string[]; passwordHash: string; name?: string },
   now: Date,
 ): UserFile {
   const username = normalizeUsername(input.username);
   if (!USERNAME_PATTERN.test(username)) throw new UserError('A username is 2-100 characters: letters, digits and . _ @ + -, starting with a letter or digit');
-  if (!ID_PATTERN.test(input.platform)) throw new UserError(`"${input.platform}" is not a platform id`);
+  const bad = input.platforms.find((p) => !ID_PATTERN.test(p));
+  if (bad !== undefined) throw new UserError(`"${bad}" is not a platform id`);
+  if (input.platforms.length === 0) throw new UserError('Give the account at least one platform');
   if (input.name !== undefined && !NAME_PATTERN.test(input.name)) throw new UserError('A name is 1-100 printable characters');
   if (findUser(file, username)) throw new UserError(`The username "${username}" is already taken`);
   const at = now.toISOString();
-  const user = checkUser({ username, ...(input.name ? { name: input.name } : {}), platform: input.platform, passwordHash: input.passwordHash, enabled: true, createdAt: at, updatedAt: at }, 'user');
+  const user = checkUser({ username, ...(input.name ? { name: input.name } : {}), platforms: input.platforms, passwordHash: input.passwordHash, enabled: true, createdAt: at, updatedAt: at }, 'user');
   return Object.freeze({ version: USERS_VERSION, users: Object.freeze([...file.users, user]) });
 }
 
-function changeUser(file: UserFile, username: string, change: Partial<Pick<KbUser, 'passwordHash' | 'enabled'>>, now: Date): UserFile {
+function changeUser(file: UserFile, username: string, change: Partial<Pick<KbUser, 'passwordHash' | 'enabled' | 'platforms'>>, now: Date): UserFile {
   const target = findUser(file, username);
   if (!target) throw new UserError(`No user "${normalizeUsername(username)}"`);
   const next = Object.freeze({ ...target, ...change, updatedAt: now.toISOString() });
@@ -162,6 +169,24 @@ function changeUser(file: UserFile, username: string, change: Partial<Pick<KbUse
 
 export const setPassword = (file: UserFile, username: string, passwordHash: string, now: Date) => changeUser(file, username, { passwordHash }, now);
 export const setEnabled = (file: UserFile, username: string, enabled: boolean, now: Date) => changeUser(file, username, { enabled }, now);
+
+/** Lets the account open these platforms' documentation too. */
+export function grantPlatforms(file: UserFile, username: string, platforms: readonly string[], now: Date): UserFile {
+  const target = findUser(file, username);
+  if (!target) throw new UserError(`No user "${normalizeUsername(username)}"`);
+  const bad = platforms.find((p) => !ID_PATTERN.test(p));
+  if (bad !== undefined) throw new UserError(`"${bad}" is not a platform id`);
+  return changeUser(file, username, { platforms: Object.freeze([...new Set([...target.platforms, ...platforms])]) }, now);
+}
+
+/** Takes platforms away from the account; it keeps at least one. */
+export function revokePlatforms(file: UserFile, username: string, platforms: readonly string[], now: Date): UserFile {
+  const target = findUser(file, username);
+  if (!target) throw new UserError(`No user "${normalizeUsername(username)}"`);
+  const left = target.platforms.filter((p) => !platforms.includes(p));
+  if (left.length === 0) throw new UserError('An account keeps at least one platform; remove the account instead');
+  return changeUser(file, username, { platforms: Object.freeze(left) }, now);
+}
 
 export function removeUser(file: UserFile, username: string): UserFile {
   const target = findUser(file, username);

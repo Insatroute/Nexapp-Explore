@@ -105,8 +105,8 @@ export default function Layout({ children }: LayoutProps<'/sse'>) {
         title: (
           <span className="mn-brand">
             {/* The Nexapp logo drawn for each theme, as every Nexapp manual shows it. */}
-            <img key="light" className="mn-brand__light" src="/kb/img/sse-brand/nexapp-logo.webp" alt="Nexapp" height={28} />
-            <img key="dark" className="mn-brand__dark" src="/kb/img/sse-brand/nexapp-logo-white.webp" alt="Nexapp" height={28} />
+            <img key="light" className="mn-brand__light" src="/kb/brand/nexapp-logo.webp" alt="Nexapp" height={28} />
+            <img key="dark" className="mn-brand__dark" src="/kb/brand/nexapp-logo-white.webp" alt="Nexapp" height={28} />
           </span>
         ),
         url: '/sse',
@@ -134,8 +134,8 @@ export default function Layout({ children }: LayoutProps<'/sse'>) {
             {/* the platform this manual is served from, as the TrustIQ manual says it */}
             <a className="mn-powered" href="/kb/" title="Nexapp Explore, an integrated AI knowledge-base platform">
               <span>Powered by</span>
-              <img className="mn-brand__light" src="/kb/img/sse-brand/nexapp-logo.webp" alt="Nexapp" height={14} />
-              <img className="mn-brand__dark" src="/kb/img/sse-brand/nexapp-logo-white.webp" alt="Nexapp" height={14} />
+              <img className="mn-brand__light" src="/kb/brand/nexapp-logo.webp" alt="Nexapp" height={14} />
+              <img className="mn-brand__dark" src="/kb/brand/nexapp-logo-white.webp" alt="Nexapp" height={14} />
               <b>Explore</b>
             </a>
           </div>

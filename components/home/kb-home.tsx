@@ -1,13 +1,25 @@
 'use client';
-import { ArrowRight, LogOut, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, Fingerprint, LogOut, Network, LayoutDashboard, Router, ShieldCheck, ShieldHalf, type LucideIcon } from 'lucide-react';
 import './kb-home.css';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import type { Catalog } from '@/lib/catalog-types';
-import { loadKb, signedInLabel, signOutOfKb, type KbSession, type KbState } from './data';
+import { loadKb, signedInLabel, signOutOfKb, switchHandbook, type KbChoice, type KbSession, type KbState } from './data';
 import { stillSignedIn } from './session-check';
 import { HeroArt } from './hero-art';
 import { ErrorState, HomeSkeleton, SignedOut } from './states';
+
+/**
+ * Runs `reset` when the browser shows this page again from its back/forward cache
+ * (the Back button after a handbook opened), so no button is left saying "Opening…".
+ */
+export function useShownAgain(reset: () => void) {
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) reset(); };
+    window.addEventListener('pageshow', onShow);
+    return () => window.removeEventListener('pageshow', onShow);
+  });
+}
 
 /**
  * Ends a session the KB keeps itself (its sign-in form or a launch link), then shows
@@ -16,31 +28,90 @@ import { ErrorState, HomeSkeleton, SignedOut } from './states';
  */
 function SignOut() {
   const [busy, setBusy] = useState(false);
+  useShownAgain(() => setBusy(false));
   const signOut = () => {
     setBusy(true);
     void signOutOfKb();
   };
   return (
-    <button type="button" className="kc-btn" onClick={signOut} disabled={busy}>
-      <LogOut aria-hidden /> {busy ? 'Signing out…' : 'Sign out'}
+    <button type="button" className="kc-btn kc-signout" onClick={signOut} disabled={busy} aria-label={busy ? 'Signing out' : 'Sign out'} title="Sign out">
+      <LogOut aria-hidden />
     </button>
+  );
+}
+
+/** Each product's own icon in "Your handbooks"; a handbook not listed gets a book. */
+const HANDBOOK_ICONS: Readonly<Record<string, LucideIcon>> = {
+  controller: LayoutDashboard,
+  rms: Network,
+  'nexapp-5g': Router,
+  sse: ShieldHalf,
+  trustiq: Fingerprint,
+};
+
+/**
+ * A KB account given several handbooks: every one of them, side by side and alike, the
+ * one open now included. Each opens its handbook; another than the open one moves the
+ * session to it first. One not published on this KB says so when chosen.
+ */
+function Handbooks({ session }: { session: KbSession }) {
+  const [busy, setBusy] = useState<string>();
+  const [error, setError] = useState<string>();
+  useShownAgain(() => { setBusy(undefined); setError(undefined); });
+  const open = (p: KbChoice) => {
+    setError(undefined);
+    if (!p.available) {
+      setError(`${p.bundleTitle} is not published on this Knowledge Base yet.`);
+      return;
+    }
+    if (p.id === session.platform.id) {
+      window.location.assign(p.url);
+      return;
+    }
+    setBusy(p.id);
+    switchHandbook(p.id, p.url).catch((err: Error) => {
+      setBusy(undefined);
+      setError(err.message);
+    });
+  };
+  return (
+    <div className="kc-switch">
+      <span className="kc-switch__label">Your handbooks</span>
+      <div className="kc-switch__list">
+        {(session.platforms ?? []).map((p) => {
+          const Icon = HANDBOOK_ICONS[p.id] ?? BookOpen;
+          return (
+          <button key={p.id} type="button" className="kc-btn kc-switch__book" disabled={busy !== undefined} onClick={() => open(p)}>
+            <Icon aria-hidden /> <span>{busy === p.id ? 'Opening…' : p.bundleTitle}</span> <ArrowRight aria-hidden />
+          </button>
+          );
+        })}
+      </div>
+      {error ? <p className="kc-switch__err" role="alert">{error}</p> : null}
+    </div>
   );
 }
 
 function Welcome({ session, catalog }: { session: KbSession; catalog: Catalog }) {
   const first = session.user.name?.trim().split(/\s+/)[0];
   const home = catalog.roots[0];
+  const many = (session.platforms ?? []).length > 1;
   return (
     <section className="kc-hero kc-hero--split">
+      {session.signedInBy !== 'platform' ? <SignOut /> : null}
       <div className="kc-hero__art"><HeroArt /></div>
       <div className="kc-hero__main">
         <span className="kc-via"><ShieldCheck aria-hidden /> {signedInLabel(session)}</span>
         <h1 className="kc-hero__title">Welcome back{first ? `, ${first}` : ''}</h1>
-        <p className="kc-hero__sub">Find documentation, guides and technical resources for {session.platform.name}.</p>
-        <div className="kc-hero__actions">
-          {home ? <Link href={home.url} className="kc-btn kc-btn--primary">Open {session.bundle.title} <ArrowRight aria-hidden /></Link> : null}
-          {session.signedInBy !== 'platform' ? <SignOut /> : null}
-        </div>
+        <p className="kc-hero__sub">
+          {many ? 'Find documentation, guides and technical resources for every product you use.' : `Find documentation, guides and technical resources for ${session.platform.name}.`}
+        </p>
+        {home && !many ? (
+          <div className="kc-hero__actions">
+            <Link href={home.url} className="kc-btn kc-btn--primary">Open {session.bundle.title} <ArrowRight aria-hidden /></Link>
+          </div>
+        ) : null}
+        {many ? <Handbooks session={session} /> : null}
       </div>
     </section>
   );

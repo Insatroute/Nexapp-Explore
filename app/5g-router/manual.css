@@ -76,10 +76,50 @@
 .mn-btn--primary { background: var(--color-fd-primary); border-color: var(--color-fd-primary); color: var(--color-fd-primary-foreground) !important; }
 .mn-btn:hover { filter: brightness(0.96); }
 .mn-btn:focus-visible, .mn-chapter:focus-visible, .mn-edtab:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; }
+/* The cover's figures, as the Controller handbook's cards (app/controller/manual.css .nc-stats). */
+.mn-stats { --mn-cat-1: #2a78d6; --mn-cat-2: #eb6834; --mn-cat-3: #1baf7a; --mn-cat-4: #eda100; --mn-cat-5: #e87ba4; --mn-cat-6: #008300;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin: 24px 0 0 !important; padding: 0 !important; }
+.mn-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 14px 16px 13px; border: 1px solid var(--mn-hair); border-radius: 10px;
+  background: var(--color-fd-card); box-shadow: 0 1px 2px rgba(11, 22, 40, .04); }
+.mn-stat--1 { --tone: var(--mn-cat-1); } .mn-stat--2 { --tone: var(--mn-cat-2); } .mn-stat--3 { --tone: var(--mn-cat-3); }
+.mn-stat--4 { --tone: var(--mn-cat-4); } .mn-stat--5 { --tone: var(--mn-cat-5); } .mn-stat--6 { --tone: var(--mn-cat-6); }
+.mn-stat__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mn-stat__label { font-size: 0.85rem; font-weight: 600; color: var(--color-fd-foreground); }
+.mn-stat__icon { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: color-mix(in srgb, var(--tone) 12%, transparent); color: var(--tone); }
+.mn-stat__icon svg { width: 15px; height: 15px; }
+.mn-layout .mn-stat dd, .mn-layout .mn-stat dt { margin: 0 !important; padding: 0 !important; }
+.mn-layout .mn-stat .mn-stat__value { margin-top: 6px !important; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; color: var(--color-fd-foreground);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mn-stat__caption { font-size: 0.75rem; line-height: 1.35; color: var(--color-fd-muted-foreground); }
 .mn-facts { display: flex; flex-wrap: wrap; margin: 4px 0 32px; padding-top: 18px; border-top: 1px solid var(--mn-hair); }
 .mn-fact { padding: 0 28px 0 0; margin: 0 28px 12px 0; border-right: 1px solid var(--mn-hair); } .mn-fact:last-child { border-right: 0; }
 .mn-fact dt { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-fd-muted-foreground); }
 .mn-fact dd { margin: 6px 0 0; font-weight: 600; color: var(--color-fd-foreground); }
+/* Chapters, as the Controller handbook draws them (app/controller/manual.css .nc-cats). */
+.mn-cats { --mn-cat-1: #2a78d6; --mn-cat-2: #eb6834; --mn-cat-3: #1baf7a; --mn-cat-4: #eda100; --mn-cat-5: #e87ba4; --mn-cat-6: #008300;
+  margin: 4px 0 28px; border: 1px solid var(--mn-hair); border-radius: 10px; background: var(--color-fd-card); box-shadow: 0 1px 2px rgba(11, 22, 40, .04); overflow: hidden; }
+.mn-cats__head { padding: 14px 16px; border-bottom: 1px solid var(--mn-hair); }
+.mn-cats__title { margin: 0 !important; font-size: 1rem; font-weight: 600; color: var(--color-fd-foreground); }
+.mn-cats__sub { margin: 2px 0 0 !important; font-size: 0.8rem; color: var(--color-fd-muted-foreground); }
+.mn-cats__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 10px; margin: 0 !important; padding: 14px !important; list-style: none !important; }
+.mn-cats__tiles > li { margin: 0 !important; padding: 0 !important; }
+.mn-cat { position: relative; display: flex; align-items: center; gap: 10px; height: 100%; padding: 10px 12px; border: 1px solid var(--mn-hair); border-radius: 10px;
+  background: var(--color-fd-card); color: inherit; text-decoration: none !important; transition: border-color .12s, background-color .12s, box-shadow .12s; }
+.mn-cat:hover { border-color: var(--color-fd-primary); background: var(--color-fd-muted); box-shadow: 0 4px 12px rgba(11, 22, 40, .06); }
+.mn-cat--1 { --tone: var(--mn-cat-1); } .mn-cat--2 { --tone: var(--mn-cat-2); } .mn-cat--3 { --tone: var(--mn-cat-3); }
+.mn-cat--4 { --tone: var(--mn-cat-4); } .mn-cat--5 { --tone: var(--mn-cat-5); } .mn-cat--6 { --tone: var(--mn-cat-6); }
+.mn-cat__icon { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: color-mix(in srgb, var(--tone) 12%, transparent); color: var(--tone); }
+.mn-cat__icon svg { width: 16px; height: 16px; }
+.mn-cat__text { flex: 1; min-width: 0; }
+.mn-cat__title { display: block; font-size: 0.875rem; font-weight: 600; color: var(--color-fd-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mn-cat:hover .mn-cat__title { color: var(--color-fd-primary); }
+.mn-cat__meta { display: block; font-size: 0.75rem; color: var(--color-fd-muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mn-cat__count { flex: none; min-width: 24px; height: 20px; padding: 0 6px; display: grid; place-items: center; border-radius: 6px; background: var(--color-fd-muted);
+  color: var(--color-fd-foreground); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mn-cat__go { flex: none; width: 14px; height: 14px; color: var(--color-fd-muted-foreground); opacity: 0; transform: translateX(-4px); transition: opacity .12s, transform .12s; }
+.mn-cat:hover .mn-cat__go { opacity: 1; transform: none; color: var(--color-fd-primary); }
+@media (prefers-reduced-motion: reduce) { .mn-cat, .mn-cat__go { transition: none; } }
+.mn-cat:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 2px; }
 .mn-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 8px 0 28px; }
 .mn-chapter { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--mn-hair); border-radius: 10px; background: var(--color-fd-card); text-decoration: none !important; color: inherit; transition: border-color .15s, background-color .15s; }
 .mn-chapter:hover { border-color: var(--color-fd-primary); background: var(--mn-soft); }

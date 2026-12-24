@@ -271,7 +271,7 @@ async function main() {
       if (trail.length)
         head.push(`<RouterMeta trails=${jsx(trail)} who=${jsx(s.front.who || (flow ? 'Administrators.' : 'Administrators. Guest accounts can look but not change.'))}${flow ? ` label=${jsx('Who can do it')}` : ''} />`);
       const img = path.join(IMG, c.slug, `${s.slug}.png`);
-      if (await exists(img)) head.push(`<Shot src=${jsx(`/kb/img/5g-router/${c.slug}/${s.slug}.png`)} alt=${jsx(s.front.alt ?? `The ${s.front.title} page`)} eager />`);
+      if (await exists(img)) head.push(`<Shot src=${jsx(`/kb/5g-router/img/${c.slug}/${s.slug}.png`)} alt=${jsx(s.front.alt ?? `The ${s.front.title} page`)} eager />`);
       await writeFile(
         path.join(cdir, `${s.slug}.mdx`),
         yaml({ title, description: s.front.description, kind: flow ? 'flow' : trail.length ? 'screen' : 'topic', updated: today, minutes: minutes(s.body), markdown: `/md/5g-router/${c.slug}/${s.slug}.md` }) +
@@ -291,12 +291,15 @@ async function main() {
     ['Chapters', String(chapters.length)],
     ['Sections', String(total)],
   ];
-  const items = chapters.map((c) => ({ n: c.label, title: c.front.title, href: pageUrl(c), meta: `${c.sections.length} section${c.sections.length === 1 ? '' : 's'}` }));
+  const items = chapters.map((c) => ({
+    n: c.label, title: c.front.title, href: pageUrl(c), icon: c.front.icon,
+    count: c.sections.length, meta: `${c.sections.length} section${c.sections.length === 1 ? '' : 's'}`,
+  }));
   await writeFile(
     path.join(OUT, 'index.mdx'),
     yaml({ title: `${PRODUCT} User Manual`, description: lede, kind: 'cover' }) +
       `\n<ManualCover title=${jsx(`${PRODUCT} User Manual`)} lede=${jsx(lede)} start=${jsx(pageUrl(chapters[0]))} print=${jsx(`${URL_BASE}/print/?print=1`)} facts=${jsx(facts)} />\n\n` +
-      `## Chapters\n\n<ManualChapters items=${jsx(items)} />\n\n` +
+      `<ManualChapters items=${jsx(items)} />\n\n` +
       `<small>For the ${PRODUCT} (${MODEL}) with firmware ${version}. The menu it follows is read from that firmware, so every page matches what the router shows.</small>\n`,
   );
   await writeFile(path.join(OUT, 'meta.json'), JSON.stringify({ title: PRODUCT, pages: ['index', ...chapters.map((c) => c.slug)] }, null, 2) + '\n');

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runUserCli } from '../../lib/accounts/cli.ts';
 import { loadUsers } from '../../lib/accounts/store.ts';
-import { addUser, EMPTY_USERS, findUser, hashPassword, parseUsers, removeUser, setEnabled, UserError, verifyPassword } from '../../lib/accounts/users.ts';
+import { addUser, EMPTY_USERS, findUser, grantPlatforms, hashPassword, parseUsers, removeUser, revokePlatforms, setEnabled, UserError, verifyPassword } from '../../lib/accounts/users.ts';
 import { EMPTY_REGISTRY, registerPlatform } from '../../lib/integration/registry.ts';
 import { saveRegistry } from '../../lib/integration/store.ts';
 
@@ -32,15 +32,31 @@ describe('KB account passwords', () => {
 describe('the accounts file', () => {
   it('adds, finds, disables and removes accounts without changing the original', async () => {
     const hash = await hashPassword(PASSWORD);
-    const one = addUser(EMPTY_USERS, { username: ' Ops@Nexapp.co.in ', platform: 'controller', passwordHash: hash }, NOW);
+    const one = addUser(EMPTY_USERS, { username: ' Ops@Nexapp.co.in ', platforms: ['controller'], passwordHash: hash }, NOW);
     assert.equal(EMPTY_USERS.users.length, 0);
     assert.equal(findUser(one, 'OPS@nexapp.co.in')?.username, 'ops@nexapp.co.in');
-    assert.throws(() => addUser(one, { username: 'ops@nexapp.co.in', platform: 'rms', passwordHash: hash }, NOW), /already taken/);
+    assert.throws(() => addUser(one, { username: 'ops@nexapp.co.in', platforms: ['rms'], passwordHash: hash }, NOW), /already taken/);
     const off = setEnabled(one, 'ops@nexapp.co.in', false, NOW);
     assert.equal(findUser(one, 'ops@nexapp.co.in')?.enabled, true);
     assert.equal(findUser(off, 'ops@nexapp.co.in')?.enabled, false);
     assert.equal(removeUser(one, 'ops@nexapp.co.in').users.length, 0);
     assert.deepEqual(parseUsers(JSON.parse(JSON.stringify(one))), one);
+  });
+
+  it('grants and revokes handbooks, keeping at least one', async () => {
+    const hash = await hashPassword(PASSWORD);
+    const one = addUser(EMPTY_USERS, { username: 'a@b.co', platforms: ['controller'], passwordHash: hash }, NOW);
+    const both = grantPlatforms(one, 'a@b.co', ['rms', 'controller'], NOW);
+    assert.deepEqual(findUser(both, 'a@b.co')?.platforms, ['controller', 'rms']);
+    assert.deepEqual(findUser(one, 'a@b.co')?.platforms, ['controller'], 'the original is unchanged');
+    assert.deepEqual(findUser(revokePlatforms(both, 'a@b.co', ['controller'], NOW), 'a@b.co')?.platforms, ['rms']);
+    assert.throws(() => revokePlatforms(one, 'a@b.co', ['controller'], NOW), /at least one platform/);
+  });
+
+  it('still reads an older file with one "platform"', async () => {
+    const hash = await hashPassword(PASSWORD);
+    const old = { version: 1, users: [{ username: 'a@b.co', platform: 'controller', passwordHash: hash, enabled: true, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }] };
+    assert.deepEqual(findUser(parseUsers(old), 'a@b.co')?.platforms, ['controller']);
   });
 
   it('refuses a broken file', () => {
@@ -74,7 +90,7 @@ describe('npm run kb:user', () => {
     const file = join(s.root, 'kb-users.json');
     assert.equal((await stat(file)).mode & 0o777, 0o600);
     const user = findUser(await loadUsers(file), 'ops@nexapp.co.in')!;
-    assert.equal(user.platform, 'controller');
+    assert.deepEqual(user.platforms, ['controller']);
     assert.equal(user.name, 'Asha Rao');
     assert.equal(await verifyPassword(PASSWORD, user.passwordHash), true);
     assert.ok(!(await readFile(file, 'utf8')).includes(PASSWORD));
@@ -98,6 +114,16 @@ describe('npm run kb:user', () => {
     s.setPassword(undefined);
     assert.equal(await s.run('password', 'a@b.co'), 1);
     assert.match(s.err.join(''), /do not match/);
+  });
+
+  it('adds an account with several handbooks, and grants and revokes them', async () => {
+    const s = await setup();
+    assert.equal(await s.run('add', 'a@b.co', '--platform', 'controller', '--platform', 'controller'), 0);
+    const file = join(s.root, 'kb-users.json');
+    assert.deepEqual(findUser(await loadUsers(file), 'a@b.co')!.platforms, ['controller']);
+    assert.equal(await s.run('grant', 'a@b.co', '--platform', 'nope'), 1, 'only a registered platform');
+    assert.equal(await s.run('revoke', 'a@b.co', '--platform', 'controller'), 1, 'keeps at least one');
+    assert.match(await readFile(join(s.root, 'logs', 'kb-integration-audit.log'), 'utf8'), /"user_added"/);
   });
 
   it('changes passwords, disables, enables and removes', async () => {

@@ -22,6 +22,12 @@ export interface BundleDef {
    * them anywhere (checkBundle), so one platform's readers never see another's name.
    */
   readonly names: readonly string[];
+  /**
+   * Other bundles' names this bundle's own text may say, e.g. a router manual's chapter
+   * "Connect the router to SD-WAN Lite". Each must be another bundle's name; links into
+   * that bundle stay forbidden, and its other names are still caught.
+   */
+  readonly mentions: readonly string[];
 }
 
 export interface BundleConfig {
@@ -85,6 +91,7 @@ function parseBundle(raw: unknown, i: number): BundleDef {
     routes: Object.freeze(entries(raw.routes, `${at} routes`, true)),
     files: Object.freeze(entries(raw.files, `${at} files`, false)),
     names: Object.freeze(names(raw.names, `${at} names`)),
+    mentions: Object.freeze(names(raw.mentions, `${at} mentions`)),
   });
 }
 
@@ -117,6 +124,12 @@ export function parseBundleConfig(input: unknown): BundleConfig {
       const other = named.get(key);
       if (other && other !== b.id) fail(`name "${n}" is claimed by both ${other} and ${b.id}`);
       named.set(key, b.id);
+    }
+  }
+  for (const b of bundles) {
+    for (const m of b.mentions) {
+      const owner = named.get(m.toLowerCase()) ?? bundles.find((o) => o.title.toLowerCase() === m.toLowerCase())?.id;
+      if (!owner || owner === b.id) fail(`bundle "${b.id}" mentions: "${m}" is not the name of another bundle`);
     }
   }
   return Object.freeze({ basePath, shared: Object.freeze(shared), bundles: Object.freeze(bundles) });

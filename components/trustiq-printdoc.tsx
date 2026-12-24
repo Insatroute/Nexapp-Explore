@@ -26,7 +26,7 @@ export function TqPrintDoc({ title, description, chapter, version, build, update
       <style media="print" dangerouslySetInnerHTML={{ __html: page }} />
       <div className="tq-printdoc" aria-hidden="true">
         <div className="tq-printdoc__bar">
-          <img src="/kb/img/trustiq-brand/nexapp-logo.webp" alt="" height={30} />
+          <img src="/kb/brand/trustiq-nexapp-logo.webp" alt="" height={30} />
           <span>{manual}</span>
         </div>
         {chapter ? <p className="tq-printdoc__chapter">{chapter}</p> : null}

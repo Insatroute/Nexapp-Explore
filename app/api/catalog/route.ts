@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { buildCatalog } from '@/lib/catalog-build';
-import { controllerSource, source } from '@/lib/source';
+import { controllerSource, routerSource, source, sseSource } from '@/lib/source';
+import { trustiqSource } from '@/lib/trustiq-source';
 
 /**
  * The documentation catalog the landing dashboard reads: every handbook's sections,
@@ -17,6 +18,10 @@ export async function GET(): Promise<Response> {
     [
       { loader: controllerSource, contentDir: 'content/controller' },
       { loader: source, contentDir: 'content/docs' },
+      // The product manuals, each its own bundle. One not generated on this server has no pages and adds nothing.
+      { loader: sseSource, contentDir: 'content/sse' },
+      { loader: trustiqSource, contentDir: 'content/trustiq' },
+      { loader: routerSource, contentDir: 'content/5g-router' },
     ],
     join(process.cwd(), 'public'),
   );

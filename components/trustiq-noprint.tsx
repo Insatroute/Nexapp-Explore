@@ -6,15 +6,20 @@
 import { PageBreadcrumb, PageFooter } from 'fumadocs-ui/layouts/docs/page';
 import type { ComponentProps } from 'react';
 import Link from 'next/link';
+import { NcUserMenu } from '@/components/controller-user-menu';
 import { House } from 'lucide-react';
 
 export function TqBreadcrumb(props: ComponentProps<typeof PageBreadcrumb>) {
   return (
     /* the way back to the manual's front page comes first (owner, 2 Dec, after a Cato knowledge-base article) */
-    <div className="tq-noprint tq-crumbs">
-      <Link href="/trustiq" prefetch={false} className="tq-crumbs__home" aria-label="Manual home" title="Manual home"><House size={14} /></Link>
-      <span className="tq-crumbs__sep" aria-hidden="true">›</span>
-      <PageBreadcrumb {...props} />
+    <div className="tq-noprint nc-topbar">
+      <div className="tq-crumbs">
+        <Link href="/trustiq" prefetch={false} className="tq-crumbs__home" aria-label="Manual home" title="Manual home"><House size={14} /></Link>
+        <span className="tq-crumbs__sep" aria-hidden="true">›</span>
+        <PageBreadcrumb {...props} />
+      </div>
+      {/* who is reading, the same in every handbook */}
+      <NcUserMenu />
     </div>
   );
 }

@@ -32,6 +32,18 @@ export interface KbSession {
    * KB keeps itself, from a launch link. 'account': the KB's own sign-in form.
    */
   readonly signedInBy: 'platform' | 'kb' | 'account';
+  /** A KB account given several platforms: every handbook it was given, this one included. */
+  readonly platforms?: readonly KbChoice[];
+}
+
+export interface KbChoice {
+  readonly id: string;
+  readonly name: string;
+  readonly bundleTitle: string;
+  /** False when the account was given it but it cannot open now (disabled, or not on this server). */
+  readonly available: boolean;
+  /** Where it opens, e.g. /kb/controller/. */
+  readonly url: string;
 }
 
 export type SignedOutReason = 'no-session';
@@ -56,7 +68,11 @@ export function parseSession(raw: unknown): KbSession {
     && isText(bundle.id) && isText(bundle.title) && isText(access.status) && isText(access.expires_at);
   if (!valid) throw new Error('The knowledge base sent an unexpected answer');
   const signedInBy = raw.signed_in_by === 'platform' || raw.signed_in_by === 'account' ? raw.signed_in_by : 'kb';
-  return { platform, user, bundle, access, signedInBy } as unknown as KbSession;
+  const platforms = Array.isArray(raw.platforms)
+    ? raw.platforms.filter(isObject).filter((p) => isText(p.id) && isText(p.name) && isText(p.bundle_title) && isText(p.url) && (p.url as string).startsWith(`${BASE_PATH}/`))
+      .map((p) => ({ id: p.id as string, name: p.name as string, bundleTitle: p.bundle_title as string, available: p.available !== false, url: p.url as string }))
+    : [];
+  return { platform, user, bundle, access, signedInBy, ...(platforms.length > 1 ? { platforms } : {}) } as unknown as KbSession;
 }
 
 export function parseCatalogResponse(raw: unknown): Catalog {
@@ -99,4 +115,17 @@ export async function signOutOfKb(): Promise<void> {
     // KB unreachable: the sign-in page asks for the session again and shows what it finds.
   }
   window.location.replace(`${BASE_PATH}/?signed-out`);
+}
+
+/** A KB account moves to another of its handbooks, then opens it (`url`, or the KB home). */
+export async function switchHandbook(platformId: string, url = `${BASE_PATH}/`): Promise<void> {
+  const res = await fetch(`${BASE_PATH}/api/v1/auth/switch/`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ platform: platformId }),
+  });
+  if (!res.ok) throw new Error('That documentation could not be opened. Try again in a moment.');
+  window.location.assign(url.startsWith(`${BASE_PATH}/`) ? url : `${BASE_PATH}/`);
 }

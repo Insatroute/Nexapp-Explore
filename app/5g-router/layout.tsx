@@ -1,7 +1,7 @@
 import { routerSource } from '@/lib/router-source';
 import './manual.css';
+import '@/components/kb-shell.css';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { ThemeRow } from '@/components/router-theme-row';
 import { readFileSync } from 'node:fs';
 import { RouterFilter, RouterQuickHelp, type FilterPage, type QuickLink } from '@/components/router-kb';
 import { Inter } from 'next/font/google';
@@ -75,8 +75,8 @@ export default function Layout({ children }: LayoutProps<'/5g-router'>) {
         title: (
           <span className="mn-brand">
             {/* The Nexapp logo drawn for each theme, as every Nexapp manual shows it. */}
-            <img key="light" className="mn-brand__light" src="/kb/img/sse-brand/nexapp-logo.webp" alt="Nexapp" height={28} />
-            <img key="dark" className="mn-brand__dark" src="/kb/img/sse-brand/nexapp-logo-white.webp" alt="Nexapp" height={28} />
+            <img key="light" className="mn-brand__light" src="/kb/brand/nexapp-logo.webp" alt="Nexapp" height={28} />
+            <img key="dark" className="mn-brand__dark" src="/kb/brand/nexapp-logo-white.webp" alt="Nexapp" height={28} />
           </span>
         ),
         url: '/5g-router',
@@ -92,22 +92,18 @@ export default function Layout({ children }: LayoutProps<'/5g-router'>) {
           </>
         ),
         footer: (
-          <div key="brand" className="mn-brandfoot">
-            <b>
-              Nexapp <span>5G Router</span>
-            </b>
-            <small>User Manual{v ? ` · firmware ${v}` : ''}</small>
-            <a className="mn-powered" href="/kb/" title="Nexapp Explore, an integrated AI knowledge-base platform">
-              <span>Powered by</span>
-              <img className="mn-brand__light" src="/kb/img/sse-brand/nexapp-logo.webp" alt="Nexapp" height={14} />
-              <img className="mn-brand__dark" src="/kb/img/sse-brand/nexapp-logo-white.webp" alt="Nexapp" height={14} />
-              <b>Explore</b>
-            </a>
+          <div key="brand" className="nc-brandfoot">
+            {/* The Controller handbook's sidebar lockup (app/controller/layout.tsx): the qualifier in the accent. */}
+            <span className="nc-brandfoot__product">
+              Nexapp <em>5G Router</em>
+            </span>
+            <small className="nc-brandfoot__version">User Manual{v ? ` · firmware ${v}` : ''}</small>
           </div>
         ),
       }}
       containerProps={{ className: `mn-layout ${inter.variable}` }}
-      slots={{ themeSwitch: ThemeRow }}
+      /* the theme is chosen in the account menu (top bar), as in the Controller handbook */
+      themeSwitch={{ enabled: false }}
     >
       {children}
     </DocsLayout>
